@@ -614,10 +614,28 @@ def generar_recomendaciones(datos, rendimiento):
     # 5. Sanidad vegetal
     sanidad = BASE_CONOCIMIENTO["sanidad_vegetal"]
 
+    
     for plaga in sanidad["plagas"].values():
+
         recomendaciones.append(
-            f"**Monitoreo de {plaga['nombre']}:** "
-            f"{plaga['manejo']}"
+            f"**{plaga['nombre']} ({plaga['nombre_cientifico']}):** "
+            f"{plaga['identificacion']}"
+        )
+
+        recomendaciones.append(
+            f"**Daños:** {plaga['danos']}"
+        )
+
+        recomendaciones.append(
+            f"**Monitoreo:** {plaga['monitoreo']}"
+        )
+
+        recomendaciones.append(
+            f"**Manejo integrado:** {plaga['manejo']}"
+        )
+
+        recomendaciones.append(
+            f"**Fuente:** {plaga['fuente']}"
         )
 
     for enfermedad in sanidad["enfermedades"].values():
