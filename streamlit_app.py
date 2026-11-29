@@ -702,48 +702,6 @@ resultados_individuales = pd.DataFrame({
 })
 
 
-            resultados_individuales = pd.DataFrame({
-                "Resultado": ["Rendimiento estimado"],
-                "Valor (t/ha)": [round(prediccion, 2)]
-            })
-
-            st.markdown("### 📥 Descargar informe")
-
-            excel_individual = generar_excel(
-                datos,
-                resultados_individuales,
-                "Predicción individual"
-            )
-
-            pdf_individual = generar_pdf(
-                datos,
-                resultados_individuales,
-                "Informe de predicción individual"
-            )
-
-            col_excel, col_pdf = st.columns(2)
-
-            with col_excel:
-                st.download_button(
-                    "📊 Descargar Excel",
-                    data=excel_individual,
-                    file_name="ArvejaAI_prediccion.xlsx",
-                    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                    key="descargar_excel_individual"
-                )
-
-            with col_pdf:
-                st.download_button(
-                    "📄 Descargar PDF",
-                    data=pdf_individual,
-                    file_name="ArvejaAI_prediccion.pdf",
-                    mime="application/pdf",
-                    key="descargar_pdf_individual"
-                )
-
-        except Exception as error:
-            st.error(f"No fue posible realizar la predicción: {error}")
-
 # =====================================================
 # 9. COMPARACION DE ESCENARIOS
 # =====================================================
