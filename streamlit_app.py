@@ -17,6 +17,7 @@ from reportlab.platypus import (
     Table,
     TableStyle
 )
+
 from recomendaciones_arveja import BASE_CONOCIMIENTO
 # =====================================================
 # 1. CONFIGURACION GENERAL
