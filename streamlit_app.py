@@ -561,6 +561,7 @@ tab1, tab2, tab3, tab4 = st.tabs([
     "📚 Historial"
 ])
 
+
 # =====================================================
 # 8. PREDICCION INDIVIDUAL
 # =====================================================
@@ -602,104 +603,150 @@ with tab1:
                 registro
             )
 
-            
-st.success("Predicción calculada correctamente")
+            st.success("Predicción calculada correctamente")
 
-st.markdown("### 🌱 Resultado de la predicción")
+            st.markdown("### 🌱 Resultado de la predicción")
 
-# Indicador principal
-col1, col2 = st.columns([1, 2])
+            # Indicador principal
+            col1, col2 = st.columns([1, 2])
 
-with col1:
-    st.metric(
-        label="Rendimiento estimado",
-        value=f"{prediccion:.2f} t/ha"
-    )
+            with col1:
+                st.metric(
+                    label="Rendimiento estimado",
+                    value=f"{prediccion:.2f} t/ha"
+                )
 
-with col2:
-    st.markdown("#### ¿Qué significa este resultado?")
+            with col2:
+                st.markdown("#### ¿Qué significa este resultado?")
 
-    st.write(
-        f"Para las características seleccionadas, "
-        f"el modelo estima un rendimiento de "
-        f"**{prediccion:.2f} toneladas por hectárea**."
-    )
+                st.write(
+                    f"Para las características seleccionadas, "
+                    f"el modelo estima un rendimiento de "
+                    f"**{prediccion:.2f} toneladas por hectárea**."
+                )
 
-    st.caption(
-        "Es una estimación del modelo, no una garantía "
-        "de la producción que se obtendrá en campo."
-    )
+                st.caption(
+                    "Es una estimación del modelo, no una garantía "
+                    "de la producción que se obtendrá en campo."
+                )
 
-# Comparación descriptiva con el conjunto de evaluación
-st.markdown("### 📊 Referencia del conjunto de evaluación")
+            # Comparación descriptiva con el conjunto de evaluación
+            st.markdown(
+                "### 📊 Referencia del conjunto de evaluación"
+            )
 
-limite_inferior = 5.27
-limite_superior = 8.56
+            limite_inferior = 5.27
+            limite_superior = 8.56
 
-st.write(
-    f"En el conjunto de evaluación utilizado para revisar "
-    f"el modelo, los rendimientos observados estuvieron "
-    f"entre **{limite_inferior:.2f} y "
-    f"{limite_superior:.2f} t/ha**."
-)
+            st.write(
+                f"En el conjunto de evaluación utilizado para revisar "
+                f"el modelo, los rendimientos observados estuvieron "
+                f"entre **{limite_inferior:.2f} y "
+                f"{limite_superior:.2f} t/ha**."
+            )
 
-if prediccion < limite_inferior:
-    st.info(
-        "La estimación se encuentra por debajo del rango "
-        "observado en el conjunto de evaluación."
-    )
-elif prediccion > limite_superior:
-    st.info(
-        "La estimación se encuentra por encima del rango "
-        "observado en el conjunto de evaluación."
-    )
-else:
-    st.success(
-        "La estimación se encuentra dentro del rango "
-        "observado en el conjunto de evaluación."
-    )
+            if prediccion < limite_inferior:
+                st.info(
+                    "La estimación se encuentra por debajo del rango "
+                    "observado en el conjunto de evaluación."
+                )
 
-st.caption(
-    "Este rango es una referencia descriptiva de 24 registros "
-    "de evaluación. No representa un intervalo de confianza, "
-    "un rendimiento óptimo ni un límite biológico del cultivo."
-)
+            elif prediccion > limite_superior:
+                st.info(
+                    "La estimación se encuentra por encima del rango "
+                    "observado en el conjunto de evaluación."
+                )
 
-# Resumen de las características ingresadas
-st.markdown("### 📋 Resumen del cultivo")
+            else:
+                st.success(
+                    "La estimación se encuentra dentro del rango "
+                    "observado en el conjunto de evaluación."
+                )
 
-resumen = datos.copy()
+            st.caption(
+                "Este rango es una referencia descriptiva de 24 registros "
+                "de evaluación. No representa un intervalo de confianza, "
+                "un rendimiento óptimo ni un límite biológico del cultivo."
+            )
 
-resumen["Mes_siembra"] = resumen["Mes_siembra"].map({
-    1: "Enero", 2: "Febrero", 3: "Marzo",
-    4: "Abril", 5: "Mayo", 6: "Junio",
-    7: "Julio", 8: "Agosto", 9: "Septiembre",
-    10: "Octubre", 11: "Noviembre", 12: "Diciembre"
-})
+            # Resumen de las características ingresadas
+            st.markdown("### 📋 Resumen del cultivo")
 
-resumen = resumen.T.reset_index()
-resumen.columns = ["Característica", "Valor"]
+            resumen = datos.copy()
 
-st.dataframe(
-    resumen,
-    use_container_width=True,
-    hide_index=True
-)
+            resumen["Mes_siembra"] = resumen["Mes_siembra"].map({
+                1: "Enero", 2: "Febrero", 3: "Marzo",
+                4: "Abril", 5: "Mayo", 6: "Junio",
+                7: "Julio", 8: "Agosto",
+                9: "Septiembre", 10: "Octubre",
+                11: "Noviembre", 12: "Diciembre"
+            })
 
-# Advertencia metodológica
-st.warning(
-    "Importante: ArvejaAI fue desarrollado con una base de "
-    "datos simulados. Por tanto, sus resultados son "
-    "experimentales y orientativos. Se requiere validación "
-    "con registros reales de producción de Ipiales y Pupiales "
-    "antes de utilizar las predicciones como soporte para "
-    "decisiones productivas."
-)
+            resumen = resumen.T.reset_index()
+            resumen.columns = ["Característica", "Valor"]
 
-resultados_individuales = pd.DataFrame({
-    "Resultado": ["Rendimiento estimado"],
-    "Valor (t/ha)": [round(prediccion, 2)]
-})
+            st.dataframe(
+                resumen,
+                use_container_width=True,
+                hide_index=True
+            )
+
+            # Advertencia metodológica
+            st.warning(
+                "Importante: ArvejaAI fue desarrollado con una base de "
+                "datos simulados. Por tanto, sus resultados son "
+                "experimentales y orientativos. Se requiere validación "
+                "con registros reales de producción de Ipiales y Pupiales "
+                "antes de utilizar las predicciones como soporte para "
+                "decisiones productivas."
+            )
+
+            # Preparar resultados para los archivos
+            resultados_individuales = pd.DataFrame({
+                "Resultado": ["Rendimiento estimado"],
+                "Valor (t/ha)": [round(prediccion, 2)]
+            })
+
+            # Descargas
+            st.markdown("### 📥 Descargar informe")
+
+            excel_individual = generar_excel(
+                datos,
+                resultados_individuales,
+                "Predicción individual"
+            )
+
+            pdf_individual = generar_pdf(
+                datos,
+                resultados_individuales,
+                "Informe de predicción individual"
+            )
+
+            col_excel, col_pdf = st.columns(2)
+
+            with col_excel:
+                st.download_button(
+                    "📊 Descargar Excel",
+                    data=excel_individual,
+                    file_name="ArvejaAI_prediccion.xlsx",
+                    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    key="descargar_excel_individual"
+                )
+
+            with col_pdf:
+                st.download_button(
+                    "📄 Descargar PDF",
+                    data=pdf_individual,
+                    file_name="ArvejaAI_prediccion.pdf",
+                    mime="application/pdf",
+                    key="descargar_pdf_individual"
+                )
+
+        except Exception as error:
+            st.error(
+                f"No fue posible realizar la predicción: {error}"
+            )
+
 
 
 # =====================================================
