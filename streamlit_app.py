@@ -637,12 +637,37 @@ def generar_recomendaciones(datos, rendimiento):
         recomendaciones.append(
             f"**Fuente:** {plaga['fuente']}"
         )
+for enfermedad in sanidad["enfermedades"].values():
 
-    for enfermedad in sanidad["enfermedades"].values():
-        recomendaciones.append(
-            f"**Monitoreo de {enfermedad['nombre']}:** "
-            f"{enfermedad['manejo']}"
-        )
+    recomendaciones.append(
+        f"**{enfermedad['nombre']} ({enfermedad['nombre_cientifico']}):** "
+        f"{enfermedad['identificacion']}"
+    )
+
+    recomendaciones.append(
+        f"**Síntomas:** {enfermedad['sintomas']}"
+    )
+
+    recomendaciones.append(
+        f"**Condiciones favorables:** {enfermedad['condiciones_favorables']}"
+    )
+
+    recomendaciones.append(
+        f"**Daños:** {enfermedad['danos']}"
+    )
+
+    recomendaciones.append(
+        f"**Monitoreo:** {enfermedad['monitoreo']}"
+    )
+
+    recomendaciones.append(
+        f"**Manejo integrado:** {enfermedad['manejo']}"
+    )
+
+    recomendaciones.append(
+        f"**Fuente:** {enfermedad['fuente']}"
+    )
+    
 
     # 6. Manejo productivo
     manejo = BASE_CONOCIMIENTO["manejo_productivo"]
