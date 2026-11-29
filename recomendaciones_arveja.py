@@ -6,74 +6,89 @@
 
 BASE_CONOCIMIENTO = {
 
-      "variedades": {
+          "variedades": {
 
-        "Santa Isabel": {
-            "tipo": "Variedad regional",
-            "descripcion": (
-                "Material tradicional de amplia utilización en Colombia. "
-                "Presenta crecimiento voluble."
-            ),
-            "manejo": (
-                "Verificar la necesidad de tutorado y realizar seguimiento "
-                "al desarrollo de la planta y formación de vainas."
-            ),
-            "fuente": "DANE (2015)"
-        },
-
-        "Obonuco San Isidro": {
+        "Alcalá": {
             "tipo": "Variedad mejorada",
             "descripcion": (
-                "Material desarrollado mediante procesos de mejoramiento "
-                "genético para las condiciones productivas de Nariño."
+                "Material de arveja incluido en las opciones "
+                "del modelo ArvejaAI."
             ),
             "manejo": (
-                "Utilizar semilla de procedencia confiable, verificar su "
-                "identidad varietal y realizar seguimiento fitosanitario."
+                "Verificar la procedencia de la semilla, "
+                "el hábito de crecimiento y su adaptación "
+                "a las condiciones del lote."
             ),
-            "fuente": "AGROSAVIA"
+            "fuente": "Pendiente de documentación específica"
+        },
+
+        "Andina": {
+            "tipo": "Variedad de arveja",
+            "descripcion": (
+                "Opción de variedad registrada en el formulario "
+                "de ArvejaAI."
+            ),
+            "manejo": (
+                "Confirmar la identidad varietal antes de definir "
+                "las prácticas de tutorado y manejo."
+            ),
+            "fuente": "Pendiente de documentación específica"
+        },
+
+        "ICA-Tominé": {
+            "tipo": "Variedad mejorada",
+            "descripcion": (
+                "Material de arveja incluido en las opciones "
+                "del modelo ArvejaAI."
+            ),
+            "manejo": (
+                "Consultar las características técnicas del material "
+                "y utilizar semilla de procedencia confiable."
+            ),
+            "fuente": "Pendiente de documentación específica"
         },
 
         "Obonuco Andina": {
             "tipo": "Variedad mejorada",
             "descripcion": (
-                "Variedad desarrollada para las condiciones de la región "
-                "andina y reconocida por sus características comerciales."
+                "Material desarrollado para las condiciones "
+                "de la región andina."
             ),
             "manejo": (
-                "Utilizar semilla de calidad y verificar las condiciones "
-                "de adaptación del cultivo en el lote."
+                "Utilizar semilla de calidad y verificar "
+                "las condiciones de adaptación del cultivo."
             ),
             "fuente": "AGROSAVIA"
         },
 
-        "Sureña": {
-            "tipo": "Variedad mejorada",
+        "San Isidro": {
+            "tipo": "Variedad de arveja",
             "descripcion": (
-                "Material mejorado utilizado en sistemas productivos "
-                "de arveja del departamento de Nariño."
+                "Nombre utilizado en el formulario para identificar "
+                "el material San Isidro."
             ),
             "manejo": (
-                "Verificar la procedencia de la semilla y realizar "
-                "seguimiento al crecimiento y desarrollo del cultivo."
+                "Confirmar que corresponda a Obonuco San Isidro "
+                "y verificar la identidad de la semilla."
             ),
-            "fuente": "Universidad de Nariño"
+            "fuente": "AGROSAVIA, identidad por confirmar"
         },
 
-        "Sindamanoy": {
-            "tipo": "Variedad mejorada",
+        "Santa Isabel": {
+            "tipo": "Variedad regional",
             "descripcion": (
-                "Material mejorado de arveja utilizado en la región "
-                "andina colombiana."
+                "Material tradicional de amplia utilización "
+                "en sistemas productivos de arveja."
             ),
             "manejo": (
-                "Considerar su hábito de crecimiento voluble y evaluar "
-                "la necesidad de un sistema de tutorado."
+                "Verificar el hábito de crecimiento y evaluar "
+                "la necesidad de tutorado."
             ),
-            "fuente": "Universidad de Nariño"
+            "fuente": "Pendiente de documentación específica"
         }
 
     },
+
 
         "suelos": {
 
