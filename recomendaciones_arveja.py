@@ -136,28 +136,49 @@ BASE_CONOCIMIENTO = {
     # 4. SANIDAD VEGETAL
     "sanidad_vegetal": {
 
-        "plagas": {
+        
+"plagas": {
 
-            "minador_de_hojas": {
-                "nombre": "Minador de hojas",
-                "manejo": "Inspeccionar periódicamente las hojas para identificar galerías y daños. Registrar la incidencia y evaluar la necesidad de medidas de manejo."
-            },
+    "minador_de_hojas": {
+        "nombre": "Minador de hojas",
+        "nombre_cientifico": "Liriomyza spp.",
+        "identificacion": "Larvas que se desarrollan dentro de las hojas y producen galerías visibles en el tejido foliar.",
+        "danos": "Reducción del área fotosintética cuando la infestación es elevada.",
+        "monitoreo": "Inspeccionar periódicamente las hojas, identificar galerías y observar la presencia de larvas.",
+        "manejo": "Registrar la incidencia, retirar hojas muy afectadas cuando sea viable y conservar los enemigos naturales. Evaluar las medidas de control según el nivel de infestación.",
+        "fuente": "AGROSAVIA. Información técnica sobre manejo integrado de plagas en arveja."
+    },
 
-            "trips": {
-                "nombre": "Trips",
-                "manejo": "Revisar flores, brotes y hojas jóvenes. Monitorear la presencia de insectos y los síntomas de daño."
-            },
+    "trips": {
+        "nombre": "Trips",
+        "nombre_cientifico": "Frankliniella spp.",
+        "identificacion": "Insectos pequeños que pueden encontrarse en flores, brotes y hojas jóvenes.",
+        "danos": "Raspaduras, manchas y deformaciones en tejidos jóvenes y estructuras florales.",
+        "monitoreo": "Revisar flores, brotes y hojas jóvenes. Registrar la presencia de insectos y los síntomas de daño.",
+        "manejo": "Favorecer el monitoreo periódico y conservar los organismos benéficos. Evaluar las medidas de manejo de acuerdo con la incidencia observada.",
+        "fuente": "Documentación técnica de manejo fitosanitario de arveja; identificación específica pendiente de confirmación."
+    },
 
-            "afidos": {
-                "nombre": "Áfidos o pulgones",
-                "manejo": "Inspeccionar brotes y envés de las hojas. Observar la presencia de colonias y posibles síntomas asociados a la transmisión de virus."
-            },
+    "afidos": {
+        "nombre": "Áfidos o pulgones",
+        "nombre_cientifico": "Aphis spp. y Myzus spp.",
+        "identificacion": "Insectos pequeños que suelen formar colonias en brotes y en el envés de las hojas.",
+        "danos": "Succión de savia, debilitamiento de brotes y posible transmisión de virus.",
+        "monitoreo": "Inspeccionar brotes y envés de las hojas. Observar colonias, presencia de hormigas y síntomas de deformación.",
+        "manejo": "Conservar enemigos naturales, monitorear las colonias y evaluar medidas de manejo integrado según la incidencia.",
+        "fuente": "Documentación técnica de manejo fitosanitario de arveja; especies presentes por confirmar."
+    },
 
-            "trozadores": {
-                "nombre": "Gusanos trozadores",
-                "manejo": "Revisar las plántulas y la base de los tallos para identificar cortes y daños durante el establecimiento."
-            }
-        },
+    "trozadores": {
+        "nombre": "Gusanos trozadores",
+        "nombre_cientifico": "Agrotis spp.",
+        "identificacion": "Larvas que pueden permanecer en el suelo y alimentarse cerca de la base de las plantas.",
+        "danos": "Corte de plántulas a nivel del suelo y pérdida de plantas durante el establecimiento.",
+        "monitoreo": "Revisar las plántulas y la base de los tallos. Buscar plantas cortadas y larvas en el suelo cercano.",
+        "manejo": "Monitorear el lote durante el establecimiento, controlar malezas hospederas y evaluar medidas de manejo integrado.",
+        "fuente": "Manual técnico de producción de semilla de arveja en Nariño."
+    }
+},
 
         "enfermedades": {
 
