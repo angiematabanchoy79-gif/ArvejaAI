@@ -661,6 +661,19 @@ def generar_recomendaciones(datos, rendimiento):
             "prácticas asociadas al desarrollo del cultivo."
         )
 
+    # 8. Sistemas de produccion
+    sistemas = BASE_CONOCIMIENTO["sistemas_produccion"]
+
+    for sistema in sistemas.values():
+        recomendaciones.append(
+            f"**{sistema['nombre']}:** {sistema['objetivo']}"
+        )
+
+        for actividad in sistema["monitoreo"]:
+            recomendaciones.append(
+                f"- {actividad}"
+            )
+
     return recomendaciones
 
 # =====================================================
