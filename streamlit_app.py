@@ -586,6 +586,21 @@ with tab1:
         try:
             prediccion = float(modelo.predict(datos)[0])
 
+            # Guardar predicción en el historial
+            registro = datos.copy()
+
+            registro["Fecha y hora"] = datetime.now().strftime(
+                "%d/%m/%Y %H:%M:%S"
+            )
+
+            registro["Rendimiento estimado (t/ha)"] = round(
+                prediccion, 2
+            )
+
+            st.session_state.historial_predicciones.append(
+                registro
+            )
+
             st.success("Predicción calculada correctamente")
 
             st.markdown("### Resultado de la predicción")
