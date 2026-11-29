@@ -133,62 +133,97 @@ def generar_pdf(datos, resultados, titulo):
         pagesize=A4,
         rightMargin=40,
         leftMargin=40,
-        topMargin=40,
-        bottomMargin=40
+        topMargin=45,
+        bottomMargin=45
     )
 
     estilos = getSampleStyleSheet()
 
+    verde_oscuro = colors.HexColor("#174D32")
+    verde = colors.HexColor("#287A48")
+    verde_claro = colors.HexColor("#EAF3EC")
+    gris = colors.HexColor("#F4F6F4")
+    gris_texto = colors.HexColor("#53635A")
+
     estilo_titulo = ParagraphStyle(
         "TituloArvejaAI",
         parent=estilos["Title"],
-        textColor=colors.HexColor("#174D32"),
+        fontName="Helvetica-Bold",
+        fontSize=25,
+        leading=30,
+        textColor=verde_oscuro,
         alignment=TA_CENTER,
-        fontSize=20,
-        spaceAfter=12
+        spaceAfter=5
     )
 
     estilo_subtitulo = ParagraphStyle(
         "SubtituloArvejaAI",
+        parent=estilos["Normal"],
+        fontSize=10,
+        leading=15,
+        textColor=gris_texto,
+        alignment=TA_CENTER,
+        spaceAfter=15
+    )
+
+    estilo_seccion = ParagraphStyle(
+        "SeccionArvejaAI",
         parent=estilos["Heading2"],
-        textColor=colors.HexColor("#287A48"),
+        fontName="Helvetica-Bold",
         fontSize=13,
-        spaceBefore=12,
+        textColor=verde,
+        spaceBefore=16,
         spaceAfter=8
+    )
+
+    estilo_nota = ParagraphStyle(
+        "NotaArvejaAI",
+        parent=estilos["Normal"],
+        fontSize=9,
+        leading=13,
+        textColor=gris_texto
     )
 
     contenido = []
 
-    contenido.append(
-        Paragraph("ArvejaAI", estilo_titulo)
+    # ENCABEZADO
+    encabezado = Table(
+        [[Paragraph("ArvejaAI", estilo_titulo)]],
+        colWidths=[515]
     )
 
-    contenido.append(
-        Paragraph(titulo, estilos["Heading2"])
-    )
+    encabezado.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, -1), verde_claro),
+        ("BOX", (0, 0), (-1, -1), 1, verde),
+        ("TOPPADDING", (0, 0), (-1, -1), 18),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 18),
+    ]))
 
-    contenido.append(
-        Paragraph(
-            "Sistema inteligente de predicción del rendimiento de arveja",
-            estilos["Normal"]
-        )
-    )
-
+    contenido.append(encabezado)
     contenido.append(Spacer(1, 12))
 
     contenido.append(
-        Paragraph("Fecha de generación", estilo_subtitulo)
-    )
-
-    contenido.append(
         Paragraph(
-            datetime.now().strftime("%d/%m/%Y %H:%M"),
-            estilos["Normal"]
+            "SISTEMA INTELIGENTE DE PREDICCIÓN DEL RENDIMIENTO DE ARVEJA",
+            estilo_subtitulo
         )
     )
 
     contenido.append(
-        Paragraph("Características del cultivo", estilo_subtitulo)
+        Paragraph(titulo, estilo_seccion)
+    )
+
+    contenido.append(
+        Paragraph(
+            f"<b>Fecha de generación:</b> "
+            f"{datetime.now().strftime('%d/%m/%Y - %H:%M')}",
+            estilos["Normal"]
+        )
+    )
+
+    # DATOS DEL CULTIVO
+    contenido.append(
+        Paragraph("1. Características del cultivo", estilo_seccion)
     )
 
     datos_tabla = [["Variable", "Valor"]]
@@ -202,23 +237,26 @@ def generar_pdf(datos, resultados, titulo):
 
     tabla_datos = Table(
         datos_tabla,
-        colWidths=[180, 280]
+        colWidths=[230, 285],
+        repeatRows=1
     )
 
     tabla_datos.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, 0),
-         colors.HexColor("#174D32")),
+        ("BACKGROUND", (0, 0), (-1, 0), verde_oscuro),
         ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
-        ("GRID", (0, 0), (-1, -1), 0.5,
-         colors.HexColor("#DCE8DE")),
-        ("PADDING", (0, 0), (-1, -1), 7),
-        ("VALIGN", (0, 0), (-1, -1), "MIDDLE")
+        ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+        ("BACKGROUND", (0, 1), (-1, -1), gris),
+        ("TEXTCOLOR", (0, 1), (-1, -1), verde_oscuro),
+        ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#D5E1D7")),
+        ("PADDING", (0, 0), (-1, -1), 8),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
     ]))
 
     contenido.append(tabla_datos)
 
+    # RESULTADOS
     contenido.append(
-        Paragraph("Resultados de la predicción", estilo_subtitulo)
+        Paragraph("2. Resultados de la predicción", estilo_seccion)
     )
 
     tabla_resultados = [
@@ -232,45 +270,131 @@ def generar_pdf(datos, resultados, titulo):
 
     tabla_resultados_pdf = Table(
         tabla_resultados,
-        repeatRows=1
+        repeatRows=1,
+        hAlign="CENTER"
     )
 
     tabla_resultados_pdf.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, 0),
-         colors.HexColor("#287A48")),
+        ("BACKGROUND", (0, 0), (-1, 0), verde),
         ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
-        ("GRID", (0, 0), (-1, -1), 0.5,
-         colors.HexColor("#DCE8DE")),
-        ("PADDING", (0, 0), (-1, -1), 7),
-        ("VALIGN", (0, 0), (-1, -1), "MIDDLE")
+        ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+        ("BACKGROUND", (0, 1), (-1, -1), verde_claro),
+        ("TEXTCOLOR", (0, 1), (-1, -1), verde_oscuro),
+        ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#D5E1D7")),
+        ("PADDING", (0, 0), (-1, -1), 8),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
     ]))
 
     contenido.append(tabla_resultados_pdf)
 
+    # GRÁFICO PARA COMPARACIÓN DE ESCENARIOS
+    if len(resultados) >= 2:
+
+        from reportlab.graphics.shapes import Drawing
+        from reportlab.graphics.charts.barcharts import VerticalBarChart
+
+        # Buscar una columna numérica de rendimiento
+        columnas_numericas = resultados.select_dtypes(
+            include="number"
+        ).columns.tolist()
+
+        if columnas_numericas:
+
+            columna_rendimiento = columnas_numericas[-1]
+
+            valores = resultados[columna_rendimiento].tolist()
+
+            nombres = [
+                f"Escenario {i + 1}"
+                for i in range(len(valores))
+            ]
+
+            grafico = Drawing(450, 230)
+
+            barras = VerticalBarChart()
+            barras.x = 55
+            barras.y = 45
+            barras.width = 350
+            barras.height = 145
+
+            barras.data = [valores]
+            barras.categoryAxis.categoryNames = nombres
+            barras.categoryAxis.labels.fontSize = 8
+            barras.valueAxis.valueMin = 0
+            barras.valueAxis.labels.fontSize = 8
+
+            barras.bars[0].fillColor = verde
+            barras.bars[0].strokeColor = verde_oscuro
+
+            grafico.add(barras)
+
+            contenido.append(
+                Paragraph(
+                    "3. Comparación gráfica de escenarios",
+                    estilo_seccion
+                )
+            )
+
+            contenido.append(grafico)
+
     contenido.append(Spacer(1, 18))
 
+    # NOTA METODOLÓGICA
+    nota = Table(
+        [[Paragraph(
+            "<b>Consideraciones:</b> Los resultados presentados "
+            "son estimaciones generadas mediante un modelo de "
+            "Machine Learning entrenado con datos históricos. "
+            "No representan garantías del rendimiento real del "
+            "cultivo ni demuestran relaciones de causa y efecto. "
+            "Su interpretación debe considerar las condiciones "
+            "particulares de cada sistema productivo.",
+            estilo_nota
+        )]],
+        colWidths=[515]
+    )
+
+    nota.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, -1), verde_claro),
+        ("BOX", (0, 0), (-1, -1), 0.8, verde),
+        ("PADDING", (0, 0), (-1, -1), 12),
+    ]))
+
+    contenido.append(nota)
+    contenido.append(Spacer(1, 15))
+
     contenido.append(
         Paragraph(
-            "<b>Nota:</b> Los resultados son estimaciones generadas "
-            "por un modelo de Machine Learning entrenado con datos "
-            "históricos. No garantizan el rendimiento real del cultivo.",
-            estilos["Normal"]
+            "<b>ArvejaAI</b> | Proyecto de inteligencia artificial "
+            "aplicada a la agricultura<br/>"
+            "Ipiales y Pupiales, Nariño, Colombia",
+            estilo_subtitulo
         )
     )
 
-    contenido.append(Spacer(1, 12))
-
-    contenido.append(
-        Paragraph(
-            "ArvejaAI | Ipiales y Pupiales, Nariño, Colombia",
-            estilos["Normal"]
+    # PIE DE PÁGINA
+    def pie_pagina(canvas, documento):
+        canvas.saveState()
+        canvas.setStrokeColor(verde)
+        canvas.line(40, 32, 555, 32)
+        canvas.setFont("Helvetica", 8)
+        canvas.setFillColor(gris_texto)
+        canvas.drawString(40, 20, "ArvejaAI | Informe de predicción")
+        canvas.drawRightString(
+            555, 20, f"Página {documento.page}"
         )
-    )
+        canvas.restoreState()
 
-    documento.build(contenido)
+    documento.build(
+        contenido,
+        onFirstPage=pie_pagina,
+        onLaterPages=pie_pagina
+    )
 
     salida.seek(0)
+
     return salida.getvalue()
+
 
 # =====================================================
 # 3. CARGAR MODELO
