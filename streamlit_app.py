@@ -549,7 +549,79 @@ def crear_formulario(prefijo):
         "Tipo_suelo": tipo_suelo,
         "Mes_siembra": mes
     }])
+# =====================================================
+# FUNCION: RECOMENDACIONES AGRONOMICAS
+# =====================================================
 
+def generar_recomendaciones(datos, rendimiento):
+
+    recomendaciones = []
+
+    municipio = datos["Municipio"].iloc[0]
+    variedad = datos["Variedad"].iloc[0]
+    tipo_suelo = datos["Tipo_suelo"].iloc[0]
+    mes = int(datos["Mes_siembra"].iloc[0])
+
+    recomendaciones.append(
+        f"**Ubicación:** considera las condiciones climáticas "
+        f"y agrícolas particulares de {municipio} para planificar "
+        f"el manejo del cultivo."
+    )
+
+    recomendaciones.append(
+        f"**Variedad:** realiza seguimiento al desarrollo de la "
+        f"variedad {variedad}, teniendo en cuenta sus características "
+        f"y requerimientos agronómicos."
+    )
+
+    recomendaciones.append(
+        f"**Tipo de suelo:** para el suelo clasificado como "
+        f"{tipo_suelo}, verifica drenaje, estructura y humedad "
+        f"antes de establecer prácticas de manejo."
+    )
+
+    nombres_meses = [
+        "enero", "febrero", "marzo", "abril",
+        "mayo", "junio", "julio", "agosto",
+        "septiembre", "octubre", "noviembre", "diciembre"
+    ]
+
+    recomendaciones.append(
+        f"**Época de siembra:** la siembra está registrada "
+        f"para el mes de {nombres_meses[mes - 1]}. "
+        f"Considera la distribución de las lluvias y la "
+        f"disponibilidad de agua."
+    )
+
+    recomendaciones.append(
+        "**Sanidad vegetal:** realiza monitoreos periódicos "
+        "para identificar oportunamente plagas, enfermedades "
+        "y síntomas de deficiencias nutricionales."
+    )
+
+    if rendimiento < 5:
+        recomendaciones.append(
+            "**Seguimiento del rendimiento:** la estimación es "
+            "inferior a 5 t/ha. Revisa los registros de manejo, "
+            "la fertilidad del suelo y las condiciones del cultivo."
+        )
+
+    elif rendimiento < 7:
+        recomendaciones.append(
+            "**Seguimiento del rendimiento:** la estimación se "
+            "encuentra entre 5 y 7 t/ha. Identifica prácticas "
+            "que puedan optimizar el desarrollo y la producción."
+        )
+
+    else:
+        recomendaciones.append(
+            "**Seguimiento del rendimiento:** la estimación es "
+            "igual o superior a 7 t/ha. Mantén el monitoreo "
+            "del cultivo y registra las prácticas que favorecen "
+            "su desarrollo."
+        )
+
+    return recomendaciones
 # =====================================================
 # 7. PESTAÑAS PRINCIPALES
 # =====================================================
