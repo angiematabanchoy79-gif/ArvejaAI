@@ -287,55 +287,49 @@ def generar_pdf(datos, resultados, titulo):
 
     contenido.append(tabla_resultados_pdf)
 
+    
     # GRÁFICO PARA COMPARACIÓN DE ESCENARIOS
-    if len(resultados) >= 2:
+    if (
+        len(resultados) >= 2
+        and "Rendimiento estimado (t/ha)" in resultados.columns
+    ):
 
         from reportlab.graphics.shapes import Drawing
         from reportlab.graphics.charts.barcharts import VerticalBarChart
 
-        # Buscar una columna numérica de rendimiento
-        columnas_numericas = resultados.select_dtypes(
-            include="number"
-        ).columns.tolist()
+        valores = resultados[
+            "Rendimiento estimado (t/ha)"
+        ].tolist()
 
-        if columnas_numericas:
+        nombres = resultados["Escenario"].astype(str).tolist()
 
-            columna_rendimiento = columnas_numericas[-1]
+        grafico = Drawing(450, 230)
 
-            valores = resultados[columna_rendimiento].tolist()
+        barras = VerticalBarChart()
+        barras.x = 55
+        barras.y = 45
+        barras.width = 350
+        barras.height = 145
 
-            nombres = [
-                f"Escenario {i + 1}"
-                for i in range(len(valores))
-            ]
+        barras.data = [valores]
+        barras.categoryAxis.categoryNames = nombres
+        barras.categoryAxis.labels.fontSize = 10
+        barras.valueAxis.valueMin = 0
+        barras.valueAxis.labels.fontSize = 9
 
-            grafico = Drawing(450, 230)
+        barras.bars[0].fillColor = colors.HexColor("#287A48")
+        barras.bars[0].strokeColor = colors.HexColor("#174D32")
 
-            barras = VerticalBarChart()
-            barras.x = 55
-            barras.y = 45
-            barras.width = 350
-            barras.height = 145
+        grafico.add(barras)
 
-            barras.data = [valores]
-            barras.categoryAxis.categoryNames = nombres
-            barras.categoryAxis.labels.fontSize = 8
-            barras.valueAxis.valueMin = 0
-            barras.valueAxis.labels.fontSize = 8
-
-            barras.bars[0].fillColor = verde
-            barras.bars[0].strokeColor = verde_oscuro
-
-            grafico.add(barras)
-
-            contenido.append(
-                Paragraph(
-                    "3. Comparación gráfica de escenarios",
-                    estilo_seccion
-                )
+        contenido.append(
+            Paragraph(
+                "3. Comparación gráfica de escenarios",
+                estilo_seccion
             )
+        )
 
-            contenido.append(grafico)
+        contenido.append(grafico)
 
     contenido.append(Spacer(1, 18))
 
