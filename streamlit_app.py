@@ -22,7 +22,12 @@ def cargar_modelo():
     with open("ArvejaAI_modelo_rendimiento.pkl", "rb") as archivo:
         return pickle.load(archivo)
 
-modelo = cargar_modelo()
+try:
+    modelo = cargar_modelo()
+except Exception as error:
+    st.error("Error al cargar el modelo:")
+    st.exception(error)
+    st.stop()
 
 # ==========================================
 # VARIABLES DEL MODELO
