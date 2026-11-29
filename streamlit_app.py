@@ -695,7 +695,16 @@ with tab1:
                 f"por hectárea**."
             )
 
-     
+                 st.warning(
+                "⚠️ **Importante:** este resultado es una estimación "
+                "generada por un modelo de aprendizaje automático. "
+                "Su valor depende de los datos utilizados para entrenarlo "
+                "y de las características ingresadas. Como el modelo se "
+                "desarrolló con datos simulados, la predicción es "
+                "orientativa y debe validarse con registros reales "
+                "de producción antes de utilizarse para tomar decisiones "
+                "agronómicas."
+            )
 
             # Comparación descriptiva con el conjunto de evaluación
             st.markdown(
