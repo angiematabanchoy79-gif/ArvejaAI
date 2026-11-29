@@ -2,7 +2,6 @@
 import streamlit as st
 import pandas as pd
 import pickle
-import matplotlib.pyplot as plt
 
 # ==========================================
 # CONFIGURACION GENERAL
@@ -206,20 +205,16 @@ with tab2:
             col2.metric("Escenario B", f"{pred_B:.2f} t/ha")
             col3.metric("Diferencia B - A", f"{diferencia:+.2f} t/ha")
 
-            figura, ax = plt.subplots(figsize=(8, 4))
+            grafico = pd.DataFrame({
+    "Escenario": ["Escenario A", "Escenario B"],
+    "Rendimiento estimado (t/ha)": [pred_A, pred_B]
+})
 
-            ax.bar(
-                ["Escenario A", "Escenario B"],
-                [pred_A, pred_B]
-            )
-
-            ax.set_ylabel("Rendimiento estimado (t/ha)")
-            ax.set_title("Comparación de rendimiento")
-
-            st.pyplot(figura)
-
-        except Exception as error:
-            st.error(f"Error al comparar: {error}")
+st.bar_chart(
+    grafico,
+    x="Escenario",
+    y="Rendimiento estimado (t/ha)"
+)
 
 # ==========================================
 # INFORMACION DEL PROYECTO
