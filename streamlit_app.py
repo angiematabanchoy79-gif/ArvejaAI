@@ -891,13 +891,14 @@ with tab3:
 # HISTORIAL DE PREDICCIONES
 # =====================================================
 
+
 with tab4:
 
     st.markdown("## 📚 Historial de predicciones")
 
     st.write(
-        "Consulta las predicciones individuales realizadas "
-        "durante la sesión actual de ArvejaAI."
+        "Consulta y descarga las predicciones individuales "
+        "realizadas durante la sesión actual de ArvejaAI."
     )
 
     if st.session_state.historial_predicciones:
@@ -913,11 +914,41 @@ with tab4:
             hide_index=True
         )
 
+        st.markdown("### 📥 Descargar historial")
+
+        archivo_excel = generar_excel(
+            historial,
+            pd.DataFrame({
+                "Total de predicciones": [len(historial)]
+            }),
+            "Historial de predicciones"
+        )
+
+        col1, col2 = st.columns(2)
+
+        with col1:
+            st.download_button(
+                "📊 Descargar historial Excel",
+                data=archivo_excel,
+                file_name="ArvejaAI_historial.xlsx",
+                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                key="descargar_historial"
+            )
+
+        with col2:
+            if st.button(
+                "🗑️ Limpiar historial",
+                key="limpiar_historial"
+            ):
+                st.session_state.historial_predicciones = []
+                st.rerun()
+
     else:
         st.info(
             "Todavía no hay predicciones registradas. "
             "Realiza una predicción individual para comenzar."
         )
+
 
 # =====================================================
 # 11. PIE DE PAGINA
