@@ -191,6 +191,7 @@ with tab2:
         st.subheader("Escenario B")
         datos_B = crear_formulario("B")
 
+    
     if st.button("Comparar escenarios", type="primary"):
 
         try:
@@ -206,15 +207,18 @@ with tab2:
             col3.metric("Diferencia B - A", f"{diferencia:+.2f} t/ha")
 
             grafico = pd.DataFrame({
-    "Escenario": ["Escenario A", "Escenario B"],
-    "Rendimiento estimado (t/ha)": [pred_A, pred_B]
-})
+                "Escenario": ["Escenario A", "Escenario B"],
+                "Rendimiento estimado (t/ha)": [pred_A, pred_B]
+            })
 
-st.bar_chart(
-    grafico,
-    x="Escenario",
-    y="Rendimiento estimado (t/ha)"
-)
+            st.bar_chart(
+                grafico,
+                x="Escenario",
+                y="Rendimiento estimado (t/ha)"
+            )
+
+        except Exception as error:
+            st.error(f"Error al comparar: {error}")
 
 # ==========================================
 # INFORMACION DEL PROYECTO
