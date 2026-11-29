@@ -297,6 +297,63 @@ BASE_CONOCIMIENTO = {
 
     },
 
-    "manejo_productivo": {}
+        "manejo_productivo": {
 
-}
+        "preparacion_suelo": {
+            "recomendacion": (
+                "Preparar el terreno procurando conservar "
+                "su estructura, evitar la compactación y "
+                "garantizar condiciones adecuadas de drenaje."
+            )
+        },
+
+        "semilla": {
+            "recomendacion": (
+                "Utilizar semillas de buena calidad, con "
+                "identidad varietal conocida y procedencia confiable."
+            )
+        },
+
+        "tutorado": {
+            "recomendacion": (
+                "Evaluar el hábito de crecimiento de la variedad "
+                "y establecer un sistema de tutorado cuando "
+                "sea necesario para favorecer el desarrollo "
+                "y facilitar las labores del cultivo."
+            )
+        },
+
+        "nutricion": {
+            "recomendacion": (
+                "Realizar el manejo nutricional considerando "
+                "las características del suelo, los requerimientos "
+                "del cultivo y su etapa de desarrollo."
+            )
+        },
+
+        "control_malezas": {
+            "recomendacion": (
+                "Mantener un monitoreo de malezas y evitar "
+                "la competencia durante las etapas iniciales "
+                "de establecimiento y crecimiento."
+            )
+        },
+
+        "cosecha": {
+            "recomendacion": (
+                "Realizar seguimiento al desarrollo de las vainas "
+                "y definir el momento de cosecha de acuerdo "
+                "con el destino comercial de la producción."
+            )
+        },
+
+        "registros": {
+            "recomendacion": (
+                "Registrar fechas de siembra y cosecha, variedad, "
+                "manejo realizado y producción obtenida. "
+                "Estos registros permitirán mejorar la calidad "
+                "de los datos utilizados por ArvejaAI."
+            )
+        }
+
+    }
