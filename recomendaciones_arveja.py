@@ -212,7 +212,90 @@ BASE_CONOCIMIENTO = {
 
     },
 
-    "sanidad_vegetal": {},
+        "sanidad_vegetal": {
+
+        "plagas": {
+
+            "minador_de_hojas": {
+                "nombre": "Minador de hojas",
+                "manejo": (
+                    "Inspeccionar periódicamente las hojas para "
+                    "identificar galerías y daños. Registrar la "
+                    "incidencia y evaluar la necesidad de medidas "
+                    "de manejo."
+                )
+            },
+
+            "trips": {
+                "nombre": "Trips",
+                "manejo": (
+                    "Revisar flores, brotes y hojas jóvenes. "
+                    "Monitorear la presencia de insectos y los "
+                    "síntomas de daño."
+                )
+            },
+
+            "afidos": {
+                "nombre": "Áfidos o pulgones",
+                "manejo": (
+                    "Inspeccionar brotes y envés de las hojas. "
+                    "Observar la presencia de colonias y posibles "
+                    "síntomas asociados a la transmisión de virus."
+                )
+            },
+
+            "trozadores": {
+                "nombre": "Gusanos trozadores",
+                "manejo": (
+                    "Revisar las plántulas y la base de los tallos "
+                    "para identificar cortes y daños durante "
+                    "el establecimiento."
+                )
+            }
+
+        },
+
+        "enfermedades": {
+
+            "ascochyta": {
+                "nombre": "Ascochyta",
+                "manejo": (
+                    "Utilizar semilla de calidad, favorecer la "
+                    "ventilación del cultivo y monitorear manchas "
+                    "en hojas, tallos y vainas."
+                )
+            },
+
+            "mildeo_velloso": {
+                "nombre": "Mildeo velloso",
+                "manejo": (
+                    "Evitar condiciones de humedad prolongada "
+                    "sobre el follaje y realizar inspecciones "
+                    "periódicas de las hojas."
+                )
+            },
+
+            "oidio": {
+                "nombre": "Oídio",
+                "manejo": (
+                    "Monitorear la aparición de crecimiento "
+                    "blanquecino sobre las hojas y realizar "
+                    "seguimiento a su evolución."
+                )
+            },
+
+            "antracnosis": {
+                "nombre": "Antracnosis",
+                "manejo": (
+                    "Utilizar semilla sana, retirar residuos "
+                    "vegetales afectados y monitorear lesiones "
+                    "en hojas, tallos y vainas."
+                )
+            }
+
+        }
+
+    },
 
     "manejo_productivo": {}
 
