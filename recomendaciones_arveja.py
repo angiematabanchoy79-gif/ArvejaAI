@@ -75,7 +75,53 @@ BASE_CONOCIMIENTO = {
 
     },
 
-    "suelos": {},
+        "suelos": {
+
+        "Arcilloso": {
+            "caracteristicas": (
+                "Presenta predominio de partículas finas, "
+                "mayor retención de agua y drenaje potencialmente lento."
+            ),
+            "manejo": (
+                "Verificar el drenaje, evitar el tránsito de maquinaria "
+                "cuando el suelo esté demasiado húmedo y prevenir "
+                "el encharcamiento."
+            )
+        },
+
+        "Franco": {
+            "caracteristicas": (
+                "Presenta una proporción relativamente equilibrada "
+                "de arena, limo y arcilla."
+            ),
+            "manejo": (
+                "Conservar la materia orgánica, monitorear la humedad "
+                "y mantener una adecuada estructura del suelo."
+            )
+        },
+
+        "Franco arcilloso": {
+            "caracteristicas": (
+                "Contiene una proporción importante de arcilla, "
+                "por lo que puede retener bastante humedad."
+            ),
+            "manejo": (
+                "Revisar el drenaje y evitar labores de preparación "
+                "cuando el suelo presente exceso de humedad."
+            )
+        },
+
+        "Franco arenoso": {
+            "caracteristicas": (
+                "Presenta mayor proporción de arena y generalmente "
+                "menor retención de agua que los suelos arcillosos."
+            ),
+            "manejo": (
+                "Monitorear la humedad con mayor frecuencia y "
+                "favorecer la incorporación de materia orgánica."
+            )
+        },
+
 
     "siembra": {},
 
