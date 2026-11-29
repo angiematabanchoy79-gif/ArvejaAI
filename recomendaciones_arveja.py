@@ -214,4 +214,28 @@ BASE_CONOCIMIENTO = {
             "recomendacion": "Registrar fechas de siembra y cosecha, variedad, manejo realizado y producción obtenida."
         }
     }
-}
+
+    "sistemas_produccion": {
+
+        "vaina_verde": {
+            "nombre": "Producción de arveja para vaina verde",
+            "objetivo": "Obtener vainas tiernas con buen llenado, tamaño, color y uniformidad comercial.",
+            "monitoreo": [
+                "Revisar el llenado de las vainas.",
+                "Verificar la uniformidad y apariencia de las vainas.",
+                "Realizar cosechas oportunas para evitar la sobremadurez.",
+                "Registrar la cantidad de vainas cosechadas y su calidad."
+            ]
+        },
+
+        "grano_seco": {
+            "nombre": "Producción de arveja para grano seco",
+            "objetivo": "Obtener granos maduros, sanos y uniformes, con condiciones adecuadas para el secado y almacenamiento.",
+            "monitoreo": [
+                "Observar el desarrollo y maduración de las vainas.",
+                "Identificar el momento de madurez fisiológica.",
+                "Verificar el secado y la humedad del grano antes del almacenamiento.",
+                "Registrar el rendimiento de grano seco y las pérdidas durante la cosecha."
+            ]
+        }
+    }
