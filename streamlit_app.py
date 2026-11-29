@@ -610,11 +610,9 @@ def generar_recomendaciones(datos, rendimiento):
             f"**Época de siembra: {nombre_mes}.** "
             f"{ficha_siembra['recomendacion']}"
         )
-
     # 5. Sanidad vegetal
     sanidad = BASE_CONOCIMIENTO["sanidad_vegetal"]
 
-    
     for plaga in sanidad["plagas"].values():
 
         recomendaciones.append(
@@ -637,37 +635,37 @@ def generar_recomendaciones(datos, rendimiento):
         recomendaciones.append(
             f"**Fuente:** {plaga['fuente']}"
         )
-for enfermedad in sanidad["enfermedades"].values():
 
-    recomendaciones.append(
-        f"**{enfermedad['nombre']} ({enfermedad['nombre_cientifico']}):** "
-        f"{enfermedad['identificacion']}"
-    )
+    for enfermedad in sanidad["enfermedades"].values():
 
-    recomendaciones.append(
-        f"**Síntomas:** {enfermedad['sintomas']}"
-    )
+        recomendaciones.append(
+            f"**{enfermedad['nombre']} ({enfermedad['nombre_cientifico']}):** "
+            f"{enfermedad['identificacion']}"
+        )
 
-    recomendaciones.append(
-        f"**Condiciones favorables:** {enfermedad['condiciones_favorables']}"
-    )
+        recomendaciones.append(
+            f"**Síntomas:** {enfermedad['sintomas']}"
+        )
 
-    recomendaciones.append(
-        f"**Daños:** {enfermedad['danos']}"
-    )
+        recomendaciones.append(
+            f"**Condiciones favorables:** {enfermedad['condiciones_favorables']}"
+        )
 
-    recomendaciones.append(
-        f"**Monitoreo:** {enfermedad['monitoreo']}"
-    )
+        recomendaciones.append(
+            f"**Daños:** {enfermedad['danos']}"
+        )
 
-    recomendaciones.append(
-        f"**Manejo integrado:** {enfermedad['manejo']}"
-    )
+        recomendaciones.append(
+            f"**Monitoreo:** {enfermedad['monitoreo']}"
+        )
 
-    recomendaciones.append(
-        f"**Fuente:** {enfermedad['fuente']}"
-    )
-    
+        recomendaciones.append(
+            f"**Manejo integrado:** {enfermedad['manejo']}"
+        )
+
+        recomendaciones.append(
+            f"**Fuente:** {enfermedad['fuente']}"
+        )
 
     # 6. Manejo productivo
     manejo = BASE_CONOCIMIENTO["manejo_productivo"]
@@ -718,6 +716,7 @@ for enfermedad in sanidad["enfermedades"].values():
             )
 
     return recomendaciones
+    
 
 # =====================================================
 # 7. PESTAÑAS PRINCIPALES
