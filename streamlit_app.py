@@ -406,6 +406,13 @@ except Exception as error:
     st.stop()
 
 # =====================================================
+# HISTORIAL TEMPORAL DE PREDICCIONES
+# =====================================================
+
+if "historial_predicciones" not in st.session_state:
+    st.session_state.historial_predicciones = []
+
+# =====================================================
 # 4. VARIABLES DEL MODELO
 # =====================================================
 
