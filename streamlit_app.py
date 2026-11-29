@@ -17,7 +17,7 @@ from reportlab.platypus import (
     Table,
     TableStyle
 )
-
+from recomendaciones_arveja import BASE_CONOCIMIENTO
 # =====================================================
 # 1. CONFIGURACION GENERAL
 # =====================================================
@@ -561,66 +561,107 @@ def generar_recomendaciones(datos, rendimiento):
     tipo_suelo = datos["Tipo_suelo"].iloc[0]
     mes = int(datos["Mes_siembra"].iloc[0])
 
-    recomendaciones.append(
-        f"**Ubicación:** considera las condiciones climáticas "
-        f"y agrícolas particulares de {municipio} para planificar "
-        f"el manejo del cultivo."
-    )
-
-    recomendaciones.append(
-        f"**Variedad:** realiza seguimiento al desarrollo de la "
-        f"variedad {variedad}, teniendo en cuenta sus características "
-        f"y requerimientos agronómicos."
-    )
-
-    recomendaciones.append(
-        f"**Tipo de suelo:** para el suelo clasificado como "
-        f"{tipo_suelo}, verifica drenaje, estructura y humedad "
-        f"antes de establecer prácticas de manejo."
-    )
-
+    # Obtener el nombre del mes
     nombres_meses = [
-        "enero", "febrero", "marzo", "abril",
-        "mayo", "junio", "julio", "agosto",
-        "septiembre", "octubre", "noviembre", "diciembre"
+        "Enero", "Febrero", "Marzo", "Abril",
+        "Mayo", "Junio", "Julio", "Agosto",
+        "Septiembre", "Octubre", "Noviembre", "Diciembre"
     ]
 
+    nombre_mes = nombres_meses[mes - 1]
+
+    # 1. Ubicación
     recomendaciones.append(
-        f"**Época de siembra:** la siembra está registrada "
-        f"para el mes de {nombres_meses[mes - 1]}. "
-        f"Considera la distribución de las lluvias y la "
-        f"disponibilidad de agua."
+        f"**Ubicación:** considera las condiciones climáticas "
+        f"y agrícolas particulares de {municipio}."
     )
 
-    recomendaciones.append(
-        "**Sanidad vegetal:** realiza monitoreos periódicos "
-        "para identificar oportunamente plagas, enfermedades "
-        "y síntomas de deficiencias nutricionales."
-    )
+    # 2. Variedad
+    ficha_variedad = BASE_CONOCIMIENTO["variedades"].get(variedad)
 
-    if rendimiento < 5:
+    if ficha_variedad:
         recomendaciones.append(
-            "**Seguimiento del rendimiento:** la estimación es "
-            "inferior a 5 t/ha. Revisa los registros de manejo, "
-            "la fertilidad del suelo y las condiciones del cultivo."
+            f"**Variedad: {variedad}.** "
+            f"{ficha_variedad['descripcion']} "
+            f"{ficha_variedad['manejo']}"
+        )
+    else:
+        recomendaciones.append(
+            f"**Variedad:** no existe una ficha específica "
+            f"para {variedad} en la base de conocimiento."
+        )
+
+    # 3. Tipo de suelo
+    ficha_suelo = BASE_CONOCIMIENTO["suelos"].get(tipo_suelo)
+
+    if ficha_suelo:
+        recomendaciones.append(
+            f"**Suelo: {tipo_suelo}.** "
+            f"{ficha_suelo['caracteristicas']} "
+            f"{ficha_suelo['manejo']}"
+        )
+
+    # 4. Época de siembra
+    ficha_siembra = BASE_CONOCIMIENTO["siembra"].get(nombre_mes)
+
+    if ficha_siembra:
+        recomendaciones.append(
+            f"**Época de siembra: {nombre_mes}.** "
+            f"{ficha_siembra['recomendacion']}"
+        )
+
+    # 5. Sanidad vegetal
+    sanidad = BASE_CONOCIMIENTO["sanidad_vegetal"]
+
+    for plaga in sanidad["plagas"].values():
+        recomendaciones.append(
+            f"**Monitoreo de {plaga['nombre']}:** "
+            f"{plaga['manejo']}"
+        )
+
+    for enfermedad in sanidad["enfermedades"].values():
+        recomendaciones.append(
+            f"**Monitoreo de {enfermedad['nombre']}:** "
+            f"{enfermedad['manejo']}"
+        )
+
+    # 6. Manejo productivo
+    manejo = BASE_CONOCIMIENTO["manejo_productivo"]
+
+    for componente, informacion in manejo.items():
+        nombre = componente.replace("_", " ").capitalize()
+
+        recomendaciones.append(
+            f"**{nombre}:** {informacion['recomendacion']}"
+        )
+
+    # 7. Seguimiento del rendimiento
+    if rendimiento < 5:
+
+        recomendaciones.append(
+            "**Seguimiento del rendimiento:** la estimación "
+            "es inferior a 5 t/ha. Revisa los registros de "
+            "manejo y las condiciones del cultivo."
         )
 
     elif rendimiento < 7:
+
         recomendaciones.append(
-            "**Seguimiento del rendimiento:** la estimación se "
-            "encuentra entre 5 y 7 t/ha. Identifica prácticas "
-            "que puedan optimizar el desarrollo y la producción."
+            "**Seguimiento del rendimiento:** la estimación "
+            "se encuentra entre 5 y 7 t/ha. Registra las "
+            "prácticas de manejo y evalúa su comportamiento."
         )
 
     else:
+
         recomendaciones.append(
-            "**Seguimiento del rendimiento:** la estimación es "
-            "igual o superior a 7 t/ha. Mantén el monitoreo "
-            "del cultivo y registra las prácticas que favorecen "
-            "su desarrollo."
+            "**Seguimiento del rendimiento:** la estimación "
+            "es igual o superior a 7 t/ha. Registra las "
+            "prácticas asociadas al desarrollo del cultivo."
         )
 
     return recomendaciones
+
 # =====================================================
 # 7. PESTAÑAS PRINCIPALES
 # =====================================================
