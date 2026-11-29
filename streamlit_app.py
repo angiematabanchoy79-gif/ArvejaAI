@@ -694,8 +694,7 @@ with tab1:
                 f"**{rendimiento_kg:,.0f} kilogramos de arveja "
                 f"por hectárea**."
             )
-
-                 st.warning(
+            st.warning(
                 "⚠️ **Importante:** este resultado es una estimación "
                 "generada por un modelo de aprendizaje automático. "
                 "Su valor depende de los datos utilizados para entrenarlo "
