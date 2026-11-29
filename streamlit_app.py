@@ -630,15 +630,37 @@ with tab1:
                     "de la producción que se obtendrá en campo."
                 )
                 
-
             # Escala visual del rendimiento
             st.markdown("### 📈 Escala visual del rendimiento")
 
             escala_maxima = 10.0
 
-            valor_visual = min(max(prediccion, 0), escala_maxima)
+            valor_visual = min(
+                max(prediccion, 0),
+                escala_maxima
+            )
 
-            st.progress(valor_visual / escala_maxima)
+            porcentaje = (valor_visual / escala_maxima) * 100
+
+            st.markdown(
+                f"""
+                <div style="
+                    width: 100%;
+                    background-color: #DCE8DE;
+                    border-radius: 10px;
+                    height: 22px;
+                    overflow: hidden;
+                ">
+                    <div style="
+                        width: {porcentaje:.2f}%;
+                        background-color: #287A48;
+                        height: 22px;
+                        border-radius: 10px;
+                    "></div>
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
 
             col_escala1, col_escala2 = st.columns(2)
 
@@ -649,15 +671,14 @@ with tab1:
                 st.caption("10 t/ha")
 
             st.write(
-                f"**Ubicación de la estimación: "
-                f"{prediccion:.2f} t/ha**"
+                f"**Rendimiento estimado: {prediccion:.2f} t/ha**"
             )
 
             if prediccion > escala_maxima:
                 st.caption(
-                    "La estimación supera el límite visual de la escala. "
-                    "El valor numérico real se conserva."
+                    "La estimación supera el límite visual de 10 t/ha."
                 )
+     
 
             # Comparación descriptiva con el conjunto de evaluación
             st.markdown(
