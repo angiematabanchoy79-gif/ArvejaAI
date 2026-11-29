@@ -180,29 +180,58 @@ BASE_CONOCIMIENTO = {
     }
 },
 
-        "enfermedades": {
+        
+"enfermedades": {
 
-            "ascochyta": {
-                "nombre": "Ascochyta",
-                "manejo": "Utilizar semilla de calidad, favorecer la ventilación del cultivo y monitorear manchas en hojas, tallos y vainas."
-            },
-
-            "mildeo_velloso": {
-                "nombre": "Mildeo velloso",
-                "manejo": "Evitar condiciones de humedad prolongada sobre el follaje y realizar inspecciones periódicas de las hojas."
-            },
-
-            "oidio": {
-                "nombre": "Oídio",
-                "manejo": "Monitorear la aparición de crecimiento blanquecino sobre las hojas y realizar seguimiento a su evolución."
-            },
-
-            "antracnosis": {
-                "nombre": "Antracnosis",
-                "manejo": "Utilizar semilla sana, retirar residuos vegetales afectados y monitorear lesiones en hojas, tallos y vainas."
-            }
-        }
+    "ascochyta": {
+        "nombre": "Mancha de Ascochyta",
+        "nombre_cientifico": "Complejo de Ascochyta spp.",
+        "identificacion": "Se manifiesta mediante manchas necróticas en hojas, tallos y vainas. La apariencia puede variar según el agente causal.",
+        "sintomas": "Lesiones de color pardo o café, que pueden presentar bordes definidos y pequeños puntos oscuros.",
+        "condiciones_favorables": "La humedad elevada y la presencia de residuos vegetales infectados pueden favorecer el desarrollo y dispersión de la enfermedad.",
+        "danos": "Puede ocasionar pérdida de tejido foliar, lesiones en tallos y deterioro de las vainas.",
+        "monitoreo": "Inspeccionar hojas inferiores, tallos y vainas. Registrar la aparición, distribución y evolución de las lesiones.",
+        "manejo": "Utilizar semilla de calidad, favorecer la ventilación del cultivo, realizar rotación de cultivos y manejar adecuadamente los residuos vegetales afectados.",
+        "fuente": "Universidad de Nariño. Documentación técnica sobre enfermedades del cultivo de arveja."
     },
+
+    "mildeo_velloso": {
+        "nombre": "Mildeo velloso",
+        "nombre_cientifico": "Peronospora viciae",
+        "identificacion": "Puede presentar manchas amarillentas en la superficie de las hojas y crecimiento de aspecto algodonoso en el envés.",
+        "sintomas": "Clorosis, manchas foliares y crecimiento de estructuras del patógeno en condiciones de humedad elevada.",
+        "condiciones_favorables": "Humedad relativa elevada, follaje mojado durante periodos prolongados y temperaturas frescas.",
+        "danos": "Puede reducir el área fotosintética y afectar el desarrollo de las plantas.",
+        "monitoreo": "Revisar especialmente las hojas inferiores y el envés, buscando manchas amarillentas y crecimiento algodonoso.",
+        "manejo": "Favorecer la ventilación del cultivo, evitar el exceso de humedad sobre el follaje y utilizar semilla de calidad.",
+        "fuente": "Documentación fitopatológica sobre mildeo velloso en leguminosas; especie causal por confirmar."
+    },
+
+    "oidio": {
+        "nombre": "Oídio o mildeo polvoso",
+        "nombre_cientifico": "Erysiphe pisi",
+        "identificacion": "Se reconoce por la aparición de un crecimiento superficial blanquecino y pulverulento sobre hojas y otros tejidos.",
+        "sintomas": "Manchas blancas que pueden extenderse y cubrir parte de la superficie foliar.",
+        "condiciones_favorables": "Condiciones de humedad relativa elevada, temperaturas moderadas y circulación de aire limitada pueden favorecer su desarrollo.",
+        "danos": "Puede reducir la capacidad fotosintética y afectar el vigor de las plantas.",
+        "monitoreo": "Inspeccionar hojas, tallos y vainas para identificar la aparición y expansión del crecimiento blanquecino.",
+        "manejo": "Realizar inspecciones periódicas, favorecer la ventilación y evitar densidades de siembra excesivas.",
+        "fuente": "Documentación fitopatológica sobre oídio en arveja; identificación específica por verificar."
+    },
+
+    "antracnosis": {
+        "nombre": "Antracnosis",
+        "nombre_cientifico": "Colletotrichum spp.",
+        "identificacion": "Puede producir lesiones oscuras y hundidas en tallos, hojas y vainas.",
+        "sintomas": "Manchas necróticas que pueden presentar bordes definidos y afectar diferentes órganos de la planta.",
+        "condiciones_favorables": "La humedad elevada, las lluvias y la presencia de residuos vegetales infectados pueden favorecer la enfermedad.",
+        "danos": "Puede ocasionar lesiones en vainas y deteriorar la calidad comercial de la cosecha.",
+        "monitoreo": "Inspeccionar hojas, tallos y vainas, prestando atención a lesiones oscuras y hundidas.",
+        "manejo": "Utilizar semilla sana, realizar rotación de cultivos, retirar residuos vegetales afectados y favorecer la ventilación.",
+        "fuente": "Documentación fitopatológica sobre antracnosis en leguminosas; especie causal por confirmar."
+    }
+},
+
 
     # 5. MANEJO PRODUCTIVO
     "manejo_productivo": {
