@@ -554,10 +554,11 @@ def crear_formulario(prefijo):
 # 7. PESTAÑAS PRINCIPALES
 # =====================================================
 
-tab1, tab2, tab3 = st.tabs([
+tab1, tab2, tab3, tab4 = st.tabs([
     "🔍 Predicción",
     "📊 Comparar escenarios",
-    "ℹ️ Proyecto"
+    "ℹ️ Proyecto",
+    "📚 Historial"
 ])
 
 # =====================================================
@@ -885,6 +886,38 @@ with tab3:
         "entrenamiento. No garantizan el rendimiento real del "
         "cultivo y deben interpretarse como información de apoyo."
     )
+
+# =====================================================
+# HISTORIAL DE PREDICCIONES
+# =====================================================
+
+with tab4:
+
+    st.markdown("## 📚 Historial de predicciones")
+
+    st.write(
+        "Consulta las predicciones individuales realizadas "
+        "durante la sesión actual de ArvejaAI."
+    )
+
+    if st.session_state.historial_predicciones:
+
+        historial = pd.concat(
+            st.session_state.historial_predicciones,
+            ignore_index=True
+        )
+
+        st.dataframe(
+            historial,
+            use_container_width=True,
+            hide_index=True
+        )
+
+    else:
+        st.info(
+            "Todavía no hay predicciones registradas. "
+            "Realiza una predicción individual para comenzar."
+        )
 
 # =====================================================
 # 11. PIE DE PAGINA
