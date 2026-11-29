@@ -239,3 +239,4 @@ BASE_CONOCIMIENTO = {
             ]
         }
     }
+}
