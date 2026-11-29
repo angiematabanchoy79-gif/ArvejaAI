@@ -655,7 +655,6 @@ with tab1:
                         width: {porcentaje:.2f}%;
                         background-color: #287A48;
                         height: 22px;
-                        border-radius: 10px;
                     "></div>
                 </div>
                 """,
@@ -674,10 +673,6 @@ with tab1:
                 f"**Rendimiento estimado: {prediccion:.2f} t/ha**"
             )
 
-            if prediccion > escala_maxima:
-                st.caption(
-                    "La estimación supera el límite visual de 10 t/ha."
-                )
      
 
             # Comparación descriptiva con el conjunto de evaluación
