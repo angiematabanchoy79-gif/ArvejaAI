@@ -19,8 +19,9 @@ st.set_page_config(
 
 @st.cache_resource
 def cargar_modelo():
-    with open("ArvejaAI_modelo_rendimiento.pkl", "rb") as archivo:
-        return pickle.load(archivo)
+    return joblib.load("ArvejaAI_modelo_rendimiento.pkl")
+
+modelo = cargar_modelo()
 
 try:
     modelo = cargar_modelo()
