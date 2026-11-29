@@ -8,50 +8,84 @@
 BASE_CONOCIMIENTO = {
 
     # 1. VARIEDADES
-    "variedades": {
+    
+"variedades": {
 
-        "Alcalá": {
-            "tipo": "Variedad mejorada",
-            "descripcion": "Material de arveja incluido en las opciones del modelo ArvejaAI.",
-            "manejo": "Verificar la procedencia de la semilla, el hábito de crecimiento y su adaptación a las condiciones del lote.",
-            "fuente": "Pendiente de documentación específica"
-        },
-
-        "Andina": {
-            "tipo": "Variedad de arveja",
-            "descripcion": "Opción de variedad registrada en el formulario de ArvejaAI.",
-            "manejo": "Confirmar la identidad varietal antes de definir las prácticas de tutorado y manejo.",
-            "fuente": "Pendiente de documentación específica"
-        },
-
-        "ICA-Tominé": {
-            "tipo": "Variedad mejorada",
-            "descripcion": "Material de arveja incluido en las opciones del modelo ArvejaAI.",
-            "manejo": "Consultar las características técnicas del material y utilizar semilla de procedencia confiable.",
-            "fuente": "Pendiente de documentación específica"
-        },
-
-        "Obonuco Andina": {
-            "tipo": "Variedad mejorada",
-            "descripcion": "Material desarrollado para las condiciones de la región andina.",
-            "manejo": "Utilizar semilla de calidad y verificar las condiciones de adaptación del cultivo.",
-            "fuente": "AGROSAVIA"
-        },
-
-        "San Isidro": {
-            "tipo": "Variedad de arveja",
-            "descripcion": "Nombre utilizado en el formulario para identificar el material San Isidro.",
-            "manejo": "Confirmar que corresponda a Obonuco San Isidro y verificar la identidad de la semilla.",
-            "fuente": "AGROSAVIA, identidad por confirmar"
-        },
-
-        "Santa Isabel": {
-            "tipo": "Variedad regional",
-            "descripcion": "Material tradicional de amplia utilización en sistemas productivos de arveja.",
-            "manejo": "Verificar el hábito de crecimiento y evaluar la necesidad de tutorado.",
-            "fuente": "Pendiente de documentación específica"
-        }
+    "Alcalá": {
+        "tipo": "Variedad mejorada",
+        "descripcion": "Material de arveja incluido en las opciones del modelo ArvejaAI. Sus características agronómicas específicas deben verificarse mediante documentación varietal.",
+        "habito_crecimiento": "Pendiente de verificación",
+        "adaptacion": "Pendiente de documentación para Ipiales y Pupiales.",
+        "ciclo": "Sin dato técnico verificado",
+        "rendimiento": "Sin dato experimental verificado",
+        "sanidad": "Sin información varietal verificada sobre resistencia o susceptibilidad.",
+        "manejo": "Verificar la procedencia de la semilla, el hábito de crecimiento y su adaptación a las condiciones del lote.",
+        "fuente": "Documentación técnica específica pendiente de verificación."
     },
+
+    "Andina": {
+        "tipo": "Variedad de arveja",
+        "descripcion": "Material reportado en sistemas productivos de arveja del sur de Nariño. Se requiere confirmar su identidad varietal y correspondencia con Obonuco Andina.",
+        "habito_crecimiento": "Pendiente de verificación",
+        "adaptacion": "Reportada en sistemas productivos del sur de Nariño.",
+        "ciclo": "Sin dato técnico verificado",
+        "rendimiento": "Sin dato experimental verificado",
+        "sanidad": "Sin información varietal verificada sobre resistencia o susceptibilidad.",
+        "manejo": "Confirmar la identidad varietal antes de definir las prácticas de tutorado y manejo.",
+        "fuente": "Estudio de producción y comercialización de arveja en el sur de Nariño; identidad varietal pendiente de confirmación."
+    },
+
+    "ICA-Tominé": {
+        "tipo": "Variedad de arveja",
+        "descripcion": "Material incluido en las opciones del modelo ArvejaAI. Se requiere documentación específica para establecer sus características agronómicas.",
+        "habito_crecimiento": "Pendiente de verificación",
+        "adaptacion": "Pendiente de documentación para el contexto de Nariño.",
+        "ciclo": "Sin dato técnico verificado",
+        "rendimiento": "Sin dato experimental verificado",
+        "sanidad": "Sin información varietal verificada sobre resistencia o susceptibilidad.",
+        "manejo": "Consultar las características técnicas del material y utilizar semilla de procedencia confiable.",
+        "fuente": "Documentación técnica específica pendiente de verificación."
+    },
+
+    "Obonuco Andina": {
+        "tipo": "Variedad mejorada",
+        "descripcion": "Material de arveja asociado con los procesos de mejoramiento y evaluación de cultivares para la región andina de Nariño.",
+        "habito_crecimiento": "Pendiente de confirmar en ficha técnica.",
+        "adaptacion": "Consultar las condiciones agroclimáticas de evaluación y adaptación reportadas por la entidad desarrolladora.",
+        "ciclo": "Sin dato técnico verificado",
+        "rendimiento": "Sin dato experimental verificado",
+        "sanidad": "Pendiente de documentación específica.",
+        "manejo": "Utilizar semilla de calidad y verificar las recomendaciones de siembra, tutorado y manejo agronómico de la ficha técnica.",
+        "fuente": "AGROSAVIA; ficha técnica específica pendiente de incorporación."
+    },
+
+    "San Isidro": {
+        "tipo": "Variedad de arveja",
+        "descripcion": "Nombre utilizado en el formulario de ArvejaAI para identificar el material San Isidro. Se debe confirmar si corresponde a Obonuco San Isidro.",
+        "habito_crecimiento": "Pendiente de verificación",
+        "adaptacion": "Pendiente de confirmar mediante documentación varietal.",
+        "ciclo": "Sin dato técnico verificado",
+        "rendimiento": "Sin dato experimental verificado",
+        "sanidad": "Sin información varietal verificada sobre resistencia o susceptibilidad.",
+        "manejo": "Confirmar la identidad de la semilla y consultar las recomendaciones técnicas correspondientes antes de establecer el cultivo.",
+        "fuente": "AGROSAVIA; identidad varietal pendiente de confirmación."
+    },
+
+    "Santa Isabel": {
+        "tipo": "Variedad de arveja",
+        "descripcion": "Material incluido en las opciones del modelo ArvejaAI. Se requiere verificar su identificación y características agronómicas mediante documentación técnica.",
+        "habito_crecimiento": "Pendiente de verificación",
+        "adaptacion": "Sin información local verificada.",
+        "ciclo": "Sin dato técnico verificado",
+        "rendimiento": "Sin dato experimental verificado",
+        "sanidad": "Sin información varietal verificada sobre resistencia o susceptibilidad.",
+        "manejo": "Verificar el hábito de crecimiento, la calidad de la semilla y la necesidad de tutorado.",
+        "fuente": "Documentación técnica específica pendiente de verificación."
+    }
+
+},
+
+    
 
     # 2. SUELOS
     "suelos": {
