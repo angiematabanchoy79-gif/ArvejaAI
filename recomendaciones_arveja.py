@@ -122,7 +122,6 @@ BASE_CONOCIMIENTO = {
             )
         },
 
-
         "siembra": {
 
         "Enero": {
