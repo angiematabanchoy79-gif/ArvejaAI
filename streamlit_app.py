@@ -776,7 +776,18 @@ with tab1:
                 "de producción antes de utilizarse para tomar decisiones "
                 "agronómicas."
             )
+            # Recomendaciones agronomicas
+            st.divider()
 
+            st.subheader("🌱 Recomendaciones agronómicas")
+
+            recomendaciones = generar_recomendaciones(
+                datos,
+                prediccion
+            )
+
+            for recomendacion in recomendaciones:
+                st.markdown(f"- {recomendacion}")
             # Comparación descriptiva con el conjunto de evaluación
             st.markdown(
                 "### 📊 Referencia del conjunto de evaluación"
