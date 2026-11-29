@@ -3,6 +3,21 @@ import streamlit as st
 import pandas as pd
 import joblib
 
+from io import BytesIO
+from datetime import datetime
+
+from reportlab.lib import colors
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+from reportlab.lib.enums import TA_CENTER
+from reportlab.platypus import (
+    SimpleDocTemplate,
+    Paragraph,
+    Spacer,
+    Table,
+    TableStyle
+)
+
 # =====================================================
 # 1. CONFIGURACION GENERAL
 # =====================================================
@@ -66,6 +81,196 @@ hr {
 
 </style>
 """, unsafe_allow_html=True)
+
+
+# =====================================================
+# FUNCIONES PARA EXPORTAR RESULTADOS
+# =====================================================
+
+def generar_excel(datos, resultados, titulo):
+
+    salida = BytesIO()
+
+    with pd.ExcelWriter(salida, engine="openpyxl") as writer:
+
+        datos.to_excel(
+            writer,
+            sheet_name="Datos del cultivo",
+            index=False
+        )
+
+        resultados.to_excel(
+            writer,
+            sheet_name="Resultados",
+            index=False
+        )
+
+        # Mejorar presentación de las hojas
+        for hoja in writer.sheets.values():
+            hoja.freeze_panes = "A2"
+
+            for columna in hoja.columns:
+                longitud = max(
+                    len(str(celda.value or ""))
+                    for celda in columna
+                )
+
+                letra = columna[0].column_letter
+                hoja.column_dimensions[letra].width = min(
+                    longitud + 4, 40
+                )
+
+    salida.seek(0)
+    return salida.getvalue()
+
+
+def generar_pdf(datos, resultados, titulo):
+
+    salida = BytesIO()
+
+    documento = SimpleDocTemplate(
+        salida,
+        pagesize=A4,
+        rightMargin=40,
+        leftMargin=40,
+        topMargin=40,
+        bottomMargin=40
+    )
+
+    estilos = getSampleStyleSheet()
+
+    estilo_titulo = ParagraphStyle(
+        "TituloArvejaAI",
+        parent=estilos["Title"],
+        textColor=colors.HexColor("#174D32"),
+        alignment=TA_CENTER,
+        fontSize=20,
+        spaceAfter=12
+    )
+
+    estilo_subtitulo = ParagraphStyle(
+        "SubtituloArvejaAI",
+        parent=estilos["Heading2"],
+        textColor=colors.HexColor("#287A48"),
+        fontSize=13,
+        spaceBefore=12,
+        spaceAfter=8
+    )
+
+    contenido = []
+
+    contenido.append(
+        Paragraph("ArvejaAI", estilo_titulo)
+    )
+
+    contenido.append(
+        Paragraph(titulo, estilos["Heading2"])
+    )
+
+    contenido.append(
+        Paragraph(
+            "Sistema inteligente de predicción del rendimiento de arveja",
+            estilos["Normal"]
+        )
+    )
+
+    contenido.append(Spacer(1, 12))
+
+    contenido.append(
+        Paragraph("Fecha de generación", estilo_subtitulo)
+    )
+
+    contenido.append(
+        Paragraph(
+            datetime.now().strftime("%d/%m/%Y %H:%M"),
+            estilos["Normal"]
+        )
+    )
+
+    contenido.append(
+        Paragraph("Características del cultivo", estilo_subtitulo)
+    )
+
+    datos_tabla = [["Variable", "Valor"]]
+
+    for _, fila in datos.iterrows():
+        for variable, valor in fila.items():
+            datos_tabla.append([
+                str(variable),
+                str(valor)
+            ])
+
+    tabla_datos = Table(
+        datos_tabla,
+        colWidths=[180, 280]
+    )
+
+    tabla_datos.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, 0),
+         colors.HexColor("#174D32")),
+        ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+        ("GRID", (0, 0), (-1, -1), 0.5,
+         colors.HexColor("#DCE8DE")),
+        ("PADDING", (0, 0), (-1, -1), 7),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE")
+    ]))
+
+    contenido.append(tabla_datos)
+
+    contenido.append(
+        Paragraph("Resultados de la predicción", estilo_subtitulo)
+    )
+
+    tabla_resultados = [
+        [str(columna) for columna in resultados.columns]
+    ]
+
+    for _, fila in resultados.iterrows():
+        tabla_resultados.append([
+            str(valor) for valor in fila
+        ])
+
+    tabla_resultados_pdf = Table(
+        tabla_resultados,
+        repeatRows=1
+    )
+
+    tabla_resultados_pdf.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, 0),
+         colors.HexColor("#287A48")),
+        ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+        ("GRID", (0, 0), (-1, -1), 0.5,
+         colors.HexColor("#DCE8DE")),
+        ("PADDING", (0, 0), (-1, -1), 7),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE")
+    ]))
+
+    contenido.append(tabla_resultados_pdf)
+
+    contenido.append(Spacer(1, 18))
+
+    contenido.append(
+        Paragraph(
+            "<b>Nota:</b> Los resultados son estimaciones generadas "
+            "por un modelo de Machine Learning entrenado con datos "
+            "históricos. No garantizan el rendimiento real del cultivo.",
+            estilos["Normal"]
+        )
+    )
+
+    contenido.append(Spacer(1, 12))
+
+    contenido.append(
+        Paragraph(
+            "ArvejaAI | Ipiales y Pupiales, Nariño, Colombia",
+            estilos["Normal"]
+        )
+    )
+
+    documento.build(contenido)
+
+    salida.seek(0)
+    return salida.getvalue()
 
 # =====================================================
 # 3. CARGAR MODELO
@@ -275,6 +480,45 @@ with tab1:
                     "según las características seleccionadas."
                 )
 
+            resultados_individuales = pd.DataFrame({
+                "Resultado": ["Rendimiento estimado"],
+                "Valor (t/ha)": [round(prediccion, 2)]
+            })
+
+            st.markdown("### 📥 Descargar informe")
+
+            excel_individual = generar_excel(
+                datos,
+                resultados_individuales,
+                "Predicción individual"
+            )
+
+            pdf_individual = generar_pdf(
+                datos,
+                resultados_individuales,
+                "Informe de predicción individual"
+            )
+
+            col_excel, col_pdf = st.columns(2)
+
+            with col_excel:
+                st.download_button(
+                    "📊 Descargar Excel",
+                    data=excel_individual,
+                    file_name="ArvejaAI_prediccion.xlsx",
+                    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    key="descargar_excel_individual"
+                )
+
+            with col_pdf:
+                st.download_button(
+                    "📄 Descargar PDF",
+                    data=pdf_individual,
+                    file_name="ArvejaAI_prediccion.pdf",
+                    mime="application/pdf",
+                    key="descargar_pdf_individual"
+                )
+
         except Exception as error:
             st.error(f"No fue posible realizar la predicción: {error}")
 
@@ -369,6 +613,58 @@ with tab2:
                 st.info(
                     "Los dos escenarios presentan el mismo "
                     "rendimiento estimado."
+                )
+
+            # Preparar los datos de ambos escenarios
+            datos_comparacion = pd.concat([
+                datos_A.assign(Escenario="A"),
+                datos_B.assign(Escenario="B")
+            ], ignore_index=True)
+
+            resultados_comparacion = pd.DataFrame({
+                "Escenario": ["A", "B"],
+                "Rendimiento estimado (t/ha)": [
+                    round(pred_A, 2),
+                    round(pred_B, 2)
+                ],
+                "Diferencia B - A (t/ha)": [
+                    round(diferencia, 2),
+                    round(diferencia, 2)
+                ]
+            })
+
+            st.markdown("### 📥 Descargar informe comparativo")
+
+            excel_comparacion = generar_excel(
+                datos_comparacion,
+                resultados_comparacion,
+                "Comparación de escenarios"
+            )
+
+            pdf_comparacion = generar_pdf(
+                datos_comparacion,
+                resultados_comparacion,
+                "Informe de comparación de escenarios"
+            )
+
+            col_excel, col_pdf = st.columns(2)
+
+            with col_excel:
+                st.download_button(
+                    "📊 Descargar Excel",
+                    data=excel_comparacion,
+                    file_name="ArvejaAI_comparacion.xlsx",
+                    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    key="descargar_excel_comparacion"
+                )
+
+            with col_pdf:
+                st.download_button(
+                    "📄 Descargar PDF",
+                    data=pdf_comparacion,
+                    file_name="ArvejaAI_comparacion.pdf",
+                    mime="application/pdf",
+                    key="descargar_pdf_comparacion"
                 )
 
             st.caption(
