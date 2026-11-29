@@ -669,8 +669,30 @@ with tab1:
             with col_escala2:
                 st.caption("10 t/ha")
 
-            st.write(
-                f"**Rendimiento estimado: {prediccion:.2f} t/ha**"
+            
+            # Conversión del rendimiento a kg/ha
+            rendimiento_kg = prediccion * 1000
+
+            st.markdown("### 🌾 Interpretación del rendimiento")
+
+            col_toneladas, col_kilos = st.columns(2)
+
+            with col_toneladas:
+                st.metric(
+                    "Rendimiento estimado",
+                    f"{prediccion:.2f} t/ha"
+                )
+
+            with col_kilos:
+                st.metric(
+                    "Equivalente en kilogramos",
+                    f"{rendimiento_kg:,.0f} kg/ha"
+                )
+
+            st.info(
+                f"El modelo estima una producción equivalente a "
+                f"**{rendimiento_kg:,.0f} kilogramos de arveja "
+                f"por hectárea**."
             )
 
      
