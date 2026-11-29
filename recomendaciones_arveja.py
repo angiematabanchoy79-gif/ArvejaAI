@@ -123,7 +123,95 @@ BASE_CONOCIMIENTO = {
         },
 
 
-    "siembra": {},
+        "siembra": {
+
+        "Enero": {
+            "recomendacion": (
+                "Consultar las condiciones de humedad del suelo "
+                "y el comportamiento reciente de las lluvias "
+                "antes de establecer el cultivo."
+            )
+        },
+
+        "Febrero": {
+            "recomendacion": (
+                "Verificar la disponibilidad de agua y evitar "
+                "la siembra en suelos saturados."
+            )
+        },
+
+        "Marzo": {
+            "recomendacion": (
+                "Evaluar las condiciones de precipitación, "
+                "drenaje y humedad del terreno."
+            )
+        },
+
+        "Abril": {
+            "recomendacion": (
+                "Monitorear las lluvias y las condiciones de "
+                "humedad para planificar las labores de siembra."
+            )
+        },
+
+        "Mayo": {
+            "recomendacion": (
+                "Verificar la humedad del suelo y la disponibilidad "
+                "de agua durante el establecimiento del cultivo."
+            )
+        },
+
+        "Junio": {
+            "recomendacion": (
+                "Revisar las condiciones climáticas y la humedad "
+                "del terreno antes de realizar la siembra."
+            )
+        },
+
+        "Julio": {
+            "recomendacion": (
+                "Evaluar la disponibilidad de agua y las condiciones "
+                "de temperatura durante la emergencia."
+            )
+        },
+
+        "Agosto": {
+            "recomendacion": (
+                "Planificar la siembra considerando la humedad "
+                "del suelo y el comportamiento de las lluvias."
+            )
+        },
+
+        "Septiembre": {
+            "recomendacion": (
+                "Monitorear las condiciones de humedad y drenaje "
+                "durante la germinación y emergencia."
+            )
+        },
+
+        "Octubre": {
+            "recomendacion": (
+                "Verificar la distribución de las lluvias y evitar "
+                "el establecimiento en terrenos encharcados."
+            )
+        },
+
+        "Noviembre": {
+            "recomendacion": (
+                "Revisar las condiciones de humedad y drenaje "
+                "antes de establecer el cultivo."
+            )
+        },
+
+        "Diciembre": {
+            "recomendacion": (
+                "Considerar la variabilidad de las lluvias y "
+                "planificar el establecimiento según la humedad "
+                "disponible en el terreno."
+            )
+        }
+
+    },
 
     "sanidad_vegetal": {},
 
