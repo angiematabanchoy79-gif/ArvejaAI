@@ -446,8 +446,7 @@ tipos_suelo = [
     "Arcilloso",
     "Franco",
     "Franco arcilloso",
-    "Franco arenoso",
-    "Orgánico"
+    "Franco arenoso"
 ]
 
 # =====================================================
