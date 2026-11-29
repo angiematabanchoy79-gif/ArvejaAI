@@ -213,7 +213,7 @@ BASE_CONOCIMIENTO = {
         "registros": {
             "recomendacion": "Registrar fechas de siembra y cosecha, variedad, manejo realizado y producción obtenida."
         }
-    }
+    },
 
     "sistemas_produccion": {
 
