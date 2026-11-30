@@ -398,6 +398,7 @@ def generar_pdf(datos, resultados, titulo):
 @st.cache_resource
 def cargar_modelo():
     return joblib.load("ArvejaAI_modelo_rendimiento.pkl")
+    
 # =====================================================
 # CARGAR BASE DE DATOS HISTÓRICA
 # =====================================================
@@ -424,12 +425,6 @@ except Exception as error:
     st.stop()
 
 
-# =====================================================
-# COMPROBAR CARGA DE DATOS
-# =====================================================
-
-st.write("Registros históricos:", len(datos_historicos))
-st.write("Columnas:", datos_historicos.columns.tolist())
 
 # =====================================================
 # HISTORIAL TEMPORAL DE PREDICCIONES
