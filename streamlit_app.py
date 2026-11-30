@@ -725,13 +725,13 @@ def generar_recomendaciones(datos, rendimiento):
 # 7. PESTAÑAS PRINCIPALES
 # =====================================================
 
-tab1, tab2, tab3, tab4 = st.tabs([
+tab1, tab2, tab3, tab4, tab5 = st.tabs([
     "🔍 Predicción",
     "📊 Comparar escenarios",
     "ℹ️ Proyecto",
-    "📚 Historial"
+    "📚 Historial",
+    "🌱 Explorador agrícola"
 ])
-
 
 # =====================================================
 # 8. PREDICCION INDIVIDUAL
