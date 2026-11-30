@@ -413,23 +413,7 @@ def cargar_datos_historicos():
 
 try:
     datos_historicos = cargar_datos_historicos()
-    
-# Verificar datos faltantes
-faltantes = datos_historicos.isnull().sum()
-total_faltantes = faltantes.sum()
 
-if total_faltantes > 0:
-    st.warning(
-        f"Se encontraron {total_faltantes} datos faltantes."
-    )
-    st.write(
-        faltantes[faltantes > 0]
-    )
-else:
-    st.success(
-        "La base de datos no contiene datos faltantes."
-    )
-    
     # Verificar registros duplicados
     duplicados = datos_historicos.duplicated().sum()
 
@@ -441,6 +425,20 @@ else:
     else:
         st.success(
             "La base de datos no contiene registros duplicados."
+        )
+
+    # Verificar datos faltantes
+    faltantes = datos_historicos.isnull().sum()
+    total_faltantes = faltantes.sum()
+
+    if total_faltantes > 0:
+        st.warning(
+            f"Se encontraron {total_faltantes} datos faltantes."
+        )
+        st.write(faltantes[faltantes > 0])
+    else:
+        st.success(
+            "La base de datos no contiene datos faltantes."
         )
 
 except Exception as error:
@@ -455,8 +453,6 @@ except Exception as error:
     st.error("No fue posible cargar el modelo predictivo.")
     st.exception(error)
     st.stop()
-
-
 
 # =====================================================
 # HISTORIAL TEMPORAL DE PREDICCIONES
