@@ -410,13 +410,29 @@ def cargar_datos_historicos():
     )
     return datos
 
+
 try:
     datos_historicos = cargar_datos_historicos()
+
+    # Verificar registros duplicados
+    duplicados = datos_historicos.duplicated().sum()
+
+    if duplicados > 0:
+        st.warning(
+            f"Se encontraron {duplicados} registros duplicados "
+            "en la base de datos."
+        )
+    else:
+        st.success(
+            "La base de datos no contiene registros duplicados."
+        )
+
 except Exception as error:
     st.error("No fue posible cargar la base de datos agrícola.")
     st.exception(error)
     st.stop()
-    
+
+
 try:
     modelo = cargar_modelo()
 except Exception as error:
