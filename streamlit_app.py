@@ -516,11 +516,21 @@ def crear_formulario(prefijo):
             key=f"{prefijo}_municipio"
         )
 
-        vereda = st.selectbox(
-            "Vereda",
-            veredas,
-            key=f"{prefijo}_vereda"
+                opciones_veredas = veredas_por_municipio.get(
+            municipio, []
         )
+
+        if not opciones_veredas:
+            st.warning(
+                "No hay veredas registradas para este municipio."
+            )
+            vereda = None
+        else:
+            vereda = st.selectbox(
+                "Vereda",
+                opciones_veredas,
+                key=f"{prefijo}_vereda"
+            )
 
     with col2:
         temporada = st.selectbox(
