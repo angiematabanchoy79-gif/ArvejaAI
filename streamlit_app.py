@@ -1184,30 +1184,70 @@ with tab2:
 # 10. INFORMACION DEL PROYECTO
 # =====================================================
 
+
 with tab3:
 
     st.header("Acerca de ArvejaAI")
 
     st.write("""
-    ArvejaAI es un proyecto de inteligencia artificial aplicada
-    a la agricultura, enfocado en la estimación del rendimiento
-    del cultivo de arveja en los municipios de Ipiales y Pupiales,
-    departamento de Nariño, Colombia.
+    ArvejaAI es un proyecto de inteligencia artificial aplicada a la
+    agricultura, enfocado en la estimación del rendimiento del cultivo
+    de arveja (*Pisum sativum L.*) en los municipios de Ipiales y
+    Pupiales, departamento de Nariño, Colombia.
+
+    La herramienta integra datos históricos de producción agrícola
+    con técnicas de aprendizaje automático para identificar patrones
+    relacionados con el rendimiento del cultivo y generar estimaciones
+    que apoyen el análisis y la toma de decisiones agrícolas.
     """)
 
     st.markdown("### 🎯 Objetivo")
 
-    st.write(
-        "Desarrollar una herramienta predictiva basada en datos "
-        "históricos agrícolas que permita estimar el rendimiento "
-        "del cultivo de arveja mediante técnicas de Machine Learning."
-    )
+    st.write("""
+    Desarrollar una herramienta predictiva basada en datos históricos
+    agrícolas que permita estimar el rendimiento del cultivo de arveja
+    mediante técnicas de Machine Learning, considerando variables
+    relacionadas con la ubicación geográfica, las características
+    del cultivo y el establecimiento de la siembra.
+    """)
 
     st.markdown("### 🤖 Modelo de Machine Learning")
 
-    st.write("**Algoritmo utilizado:** Gradient Boosting Regressor.")
+    st.write("""
+    **Algoritmo utilizado: Gradient Boosting Regressor.**
+
+    Este algoritmo combina varios árboles de decisión que se construyen
+    de manera secuencial. Cada nuevo árbol busca corregir los errores
+    de los anteriores, mejorando progresivamente la capacidad del
+    modelo para realizar estimaciones.
+
+    El modelo fue entrenado con 120 registros históricos y utiliza
+    seis variables predictoras.
+    """)
+
+    st.write("**Resultados de la validación del modelo:**")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.metric("MAE", "0,4345 t/ha")
+
+    with col2:
+        st.metric("R²", "0,6159")
+
+    st.caption(
+        "Resultados obtenidos mediante validación cronológica "
+        "con 24 registros de prueba."
+    )
 
     st.markdown("### 📋 Variables predictoras")
+
+    st.write("""
+    El modelo utiliza seis variables de entrada que describen
+    características geográficas y productivas del cultivo.
+    Estas permiten identificar patrones presentes en los
+    registros históricos y utilizarlos para estimar el rendimiento.
+    """)
 
     variables = pd.DataFrame({
         "Variable": [
@@ -1221,9 +1261,9 @@ with tab3:
         "Descripción": [
             "Municipio donde se establece el cultivo.",
             "Vereda de ubicación del cultivo.",
-            "Temporada agrícola.",
-            "Variedad de arveja cultivada.",
-            "Clasificación del tipo de suelo.",
+            "Periodo agrícola registrado (Primera, Segunda o Intermedia).",
+            "Material vegetal de arveja cultivado.",
+            "Clasificación del suelo donde se establece el cultivo.",
             "Mes en el que se realiza la siembra."
         ]
     })
@@ -1236,19 +1276,35 @@ with tab3:
 
     st.markdown("### 📈 Variable estimada")
 
-    st.info(
-        "Rendimiento del cultivo de arveja, expresado "
-        "en toneladas por hectárea (t/ha)."
-    )
+    st.info("""
+    **Rendimiento del cultivo de arveja, expresado en toneladas
+    por hectárea (t/ha).**
+
+    Representa la cantidad de arveja producida en relación con
+    una hectárea de superficie cultivada. El modelo utiliza las
+    características ingresadas para generar una estimación del
+    rendimiento y facilitar la comparación de escenarios productivos.
+    """)
 
     st.markdown("### ⚠️ Consideraciones")
 
-    st.warning(
-        "Las predicciones son estimaciones generadas por el modelo "
-        "a partir de los datos históricos utilizados en su "
-        "entrenamiento. No garantizan el rendimiento real del "
-        "cultivo y deben interpretarse como información de apoyo."
-    )
+    st.warning("""
+    - Las predicciones se generan a partir de patrones identificados
+      en los registros históricos utilizados para entrenar el modelo.
+    - Los resultados son estimaciones y no garantizan el rendimiento
+      real del cultivo.
+    - La calidad de las predicciones depende de la cantidad,
+      calidad y representatividad de los datos disponibles.
+    - El modelo no incorpora directamente todos los factores que
+      pueden afectar la producción, como el clima, el manejo
+      agronómico, la fertilización y la incidencia de plagas
+      y enfermedades.
+    - Las estimaciones deben utilizarse como información de apoyo
+      y no como sustituto de la evaluación técnica en campo.
+    - La aplicación está orientada a los registros de Ipiales y
+      Pupiales. Su utilización en otras zonas requiere validación
+      adicional.
+    """)
 
 # =====================================================
 # HISTORIAL DE PREDICCIONES
