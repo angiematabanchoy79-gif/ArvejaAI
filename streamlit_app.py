@@ -398,13 +398,32 @@ def generar_pdf(datos, resultados, titulo):
 @st.cache_resource
 def cargar_modelo():
     return joblib.load("ArvejaAI_modelo_rendimiento.pkl")
+# =====================================================
+# CARGAR BASE DE DATOS HISTÓRICA
+# =====================================================
 
+@st.cache_data
+def cargar_datos_historicos():
+    datos = pd.read_excel(
+        "Base_datos_ArvejaAI.xlsx"
+    )
+    return datos
+
+try:
+    datos_historicos = cargar_datos_historicos()
+except Exception as error:
+    st.error("No fue posible cargar la base de datos agrícola.")
+    st.exception(error)
+    st.stop()
 try:
     modelo = cargar_modelo()
 except Exception as error:
     st.error("No fue posible cargar el modelo predictivo.")
     st.exception(error)
     st.stop()
+    
+st.write("Registros históricos:", len(datos_historicos))
+st.write("Columnas:", datos_historicos.columns.tolist())
 
 # =====================================================
 # HISTORIAL TEMPORAL DE PREDICCIONES
