@@ -549,6 +549,8 @@ def crear_formulario(prefijo):
         "Tipo_suelo": tipo_suelo,
         "Mes_siembra": mes
     }])
+
+
 # =====================================================
 # FUNCION: RECOMENDACIONES AGRONOMICAS
 # =====================================================
