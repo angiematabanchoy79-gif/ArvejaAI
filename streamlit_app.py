@@ -439,18 +439,17 @@ if "historial_predicciones" not in st.session_state:
 
 municipios = ["Ipiales", "Pupiales"]
 
-veredas = [
-    "Chaguaipe",
-    "Espino Sur",
-    "Imbula Grande",
-    "José María Hernández",
-    "La Victoria",
-    "Las Lajas",
-    "Miraflores",
-    "San Juan",
-    "Santa Lucía",
-    "Yaramal"
-]
+# Obtener las veredas correspondientes a cada municipio
+veredas_por_municipio = (
+    datos_historicos[
+        ["Municipio", "Vereda"]
+    ]
+    .dropna()
+    .drop_duplicates()
+    .groupby("Municipio")["Vereda"]
+    .apply(lambda x: sorted(x.unique()))
+    .to_dict()
+)
 
 temporadas = ["Intermedia", "Primera", "Segunda"]
 
