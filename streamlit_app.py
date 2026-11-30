@@ -1319,6 +1319,200 @@ with tab4:
 
 
 # =====================================================
+# 8. EXPLORADOR AGRÍCOLA
+# =====================================================
+
+with tab5:
+
+    st.markdown("## 🌱 Explorador agrícola")
+
+    st.write(
+        "Explora los registros de producción de arveja, "
+        "consulta indicadores y compara las características "
+        "productivas de los cultivos."
+    )
+
+    st.warning(
+        "Los registros de esta base de datos son simulados "
+        "y tienen fines académicos y demostrativos. "
+        "No representan mediciones reales de productores."
+    )
+
+    # Copia de la base de datos
+    explorador = datos_historicos.copy()
+
+    # Filtros
+    st.markdown("### 🔎 Filtros de consulta")
+
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        municipios_filtro = st.multiselect(
+            "Municipio",
+            sorted(explorador["Municipio"].dropna().unique()),
+            default=sorted(explorador["Municipio"].dropna().unique()),
+            key="explorador_municipios"
+        )
+
+    with col2:
+        variedades_filtro = st.multiselect(
+            "Variedad",
+            sorted(explorador["Variedad"].dropna().unique()),
+            default=sorted(explorador["Variedad"].dropna().unique()),
+            key="explorador_variedades"
+        )
+
+    with col3:
+        suelos_filtro = st.multiselect(
+            "Tipo de suelo",
+            sorted(explorador["Tipo_suelo"].dropna().unique()),
+            default=sorted(explorador["Tipo_suelo"].dropna().unique()),
+            key="explorador_suelos"
+        )
+
+    # Aplicar filtros
+    explorador = explorador[
+        explorador["Municipio"].isin(municipios_filtro)
+        & explorador["Variedad"].isin(variedades_filtro)
+        & explorador["Tipo_suelo"].isin(suelos_filtro)
+    ]
+
+    # Indicadores generales
+    st.markdown("### 📊 Indicadores de producción")
+
+    if not explorador.empty:
+
+        total_registros = len(explorador)
+
+        rendimiento_promedio = explorador[
+            "Rendimiento_t_ha"
+        ].mean()
+
+        rendimiento_maximo = explorador[
+            "Rendimiento_t_ha"
+        ].max()
+
+        rendimiento_minimo = explorador[
+            "Rendimiento_t_ha"
+        ].min()
+
+        col1, col2, col3, col4 = st.columns(4)
+
+        col1.metric(
+            "Registros",
+            total_registros
+        )
+
+        col2.metric(
+            "Rendimiento promedio",
+            f"{rendimiento_promedio:.2f} t/ha"
+        )
+
+        col3.metric(
+            "Rendimiento máximo",
+            f"{rendimiento_maximo:.2f} t/ha"
+        )
+
+        col4.metric(
+            "Rendimiento mínimo",
+            f"{rendimiento_minimo:.2f} t/ha"
+        )
+
+        st.divider()
+
+        # Gráfico por municipio
+        st.markdown("### 📍 Rendimiento por municipio")
+
+        rendimiento_municipio = (
+            explorador.groupby("Municipio")["Rendimiento_t_ha"]
+            .mean()
+            .sort_values(ascending=False)
+        )
+
+        st.bar_chart(rendimiento_municipio)
+
+        # Gráfico por variedad
+        st.markdown("### 🌿 Rendimiento por variedad")
+
+        rendimiento_variedad = (
+            explorador.groupby("Variedad")["Rendimiento_t_ha"]
+            .mean()
+            .sort_values(ascending=False)
+        )
+
+        st.bar_chart(rendimiento_variedad)
+
+        # Gráfico por tipo de suelo
+        st.markdown("### 🌎 Rendimiento por tipo de suelo")
+
+        rendimiento_suelo = (
+            explorador.groupby("Tipo_suelo")["Rendimiento_t_ha"]
+            .mean()
+            .sort_values(ascending=False)
+        )
+
+        st.bar_chart(rendimiento_suelo)
+
+        # Rendimiento por mes de siembra
+        st.markdown("### 📅 Rendimiento según mes de siembra")
+
+        rendimiento_mes = (
+            explorador.groupby("Mes_siembra")["Rendimiento_t_ha"]
+            .mean()
+            .sort_index()
+        )
+
+        nombres_meses = {
+            1: "Enero", 2: "Febrero", 3: "Marzo",
+            4: "Abril", 5: "Mayo", 6: "Junio",
+            7: "Julio", 8: "Agosto", 9: "Septiembre",
+            10: "Octubre", 11: "Noviembre", 12: "Diciembre"
+        }
+
+        rendimiento_mes.index = [
+            nombres_meses.get(int(mes), str(mes))
+            for mes in rendimiento_mes.index
+        ]
+
+        st.bar_chart(rendimiento_mes)
+
+        # Tabla de registros
+        st.markdown("### 📋 Registros consultados")
+
+        st.dataframe(
+            explorador,
+            use_container_width=True,
+            hide_index=True
+        )
+
+        # Descargar datos filtrados
+        archivo_explorador = generar_excel(
+            explorador,
+            pd.DataFrame({
+                "Total de registros": [total_registros],
+                "Rendimiento promedio (t/ha)": [
+                    rendimiento_promedio
+                ]
+            }),
+            "Explorador agrícola"
+        )
+
+        st.download_button(
+            "📥 Descargar datos filtrados en Excel",
+            data=archivo_explorador,
+            file_name="ArvejaAI_explorador_agricola.xlsx",
+            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            key="descargar_explorador"
+        )
+
+    else:
+        st.info(
+            "No se encontraron registros con los filtros seleccionados. "
+            "Modifica los filtros para consultar los datos."
+        )
+
+
+# =====================================================
 # 11. PIE DE PAGINA
 # =====================================================
 
