@@ -885,16 +885,21 @@ with tab1:
                 f"**{rendimiento_kg:,.0f} kilogramos de arveja "
                 f"por hectárea**."
             )
+
             st.warning(
-                "⚠️ **Importante:** este resultado es una estimación "
-                "generada por un modelo de aprendizaje automático. "
-                "Su valor depende de los datos utilizados para entrenarlo "
-                "y de las características ingresadas. Como el modelo se "
-                "desarrolló con datos simulados, la predicción es "
-                "orientativa y debe validarse con registros reales "
-                "de producción antes de utilizarse para tomar decisiones "
-                "agronómicas."
-            )
+    "⚠️ **Importante:** este resultado es una estimación "
+    "generada por un modelo de aprendizaje automático. "
+    "Su comportamiento depende de la información utilizada "
+    "para entrenarlo y de las características ingresadas. "
+    "La base de datos del proyecto fue organizada a partir "
+    "de información reportada sobre variedades y algunos "
+    "datos históricos, posteriormente adaptados para fines "
+    "académicos y experimentales. Por ello, la predicción "
+    "es orientativa y requiere validación con registros "
+    "reales de producción antes de utilizarse para tomar "
+    "decisiones agronómicas."
+)
+            
             # Recomendaciones agronomicas
             st.divider()
 
