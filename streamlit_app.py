@@ -516,7 +516,7 @@ def crear_formulario(prefijo):
             key=f"{prefijo}_municipio"
         )
 
-                opciones_veredas = veredas_por_municipio.get(
+         opciones_veredas = veredas_por_municipio.get(
             municipio, []
         )
 
@@ -530,7 +530,7 @@ def crear_formulario(prefijo):
                 "Vereda",
                 opciones_veredas,
                 key=f"{prefijo}_vereda"
-            )
+            )  
 
     with col2:
         temporada = st.selectbox(
