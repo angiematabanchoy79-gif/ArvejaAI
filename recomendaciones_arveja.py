@@ -232,7 +232,6 @@ BASE_CONOCIMIENTO = {
     }
 },
 
-
     # 5. MANEJO PRODUCTIVO
     "manejo_productivo": {
 
