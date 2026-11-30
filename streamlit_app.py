@@ -398,7 +398,8 @@ def generar_pdf(datos, resultados, titulo):
 @st.cache_resource
 def cargar_modelo():
     return joblib.load("ArvejaAI_modelo_rendimiento_final.pkl")
-    
+
+
 # =====================================================
 # CARGAR BASE DE DATOS HISTÓRICA
 # =====================================================
