@@ -612,6 +612,7 @@ def generar_recomendaciones(datos, rendimiento):
             f"**Época de siembra: {nombre_mes}.** "
             f"{ficha_siembra['recomendacion']}"
         )
+        
     # 5. Sanidad vegetal
     sanidad = BASE_CONOCIMIENTO["sanidad_vegetal"]
 
