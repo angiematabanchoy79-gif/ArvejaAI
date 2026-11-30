@@ -391,17 +391,20 @@ def generar_pdf(datos, resultados, titulo):
     return salida.getvalue()
 
 
+
 # =====================================================
 # 3. CARGAR MODELO
 # =====================================================
 
 @st.cache_resource
 def cargar_modelo():
-    return joblib.load("ArvejaAI_modelo_rendimiento_final.pkl")
+    return joblib.load(
+        "ArvejaAI_modelo_rendimiento_final.pkl"
+    )
 
 
 # =====================================================
-# CARGAR BASE DE DATOS HISTÓRICA
+# 4. CARGAR BASE DE DATOS HISTÓRICA
 # =====================================================
 
 @st.cache_data
@@ -412,43 +415,9 @@ def cargar_datos_historicos():
     return datos
 
 
-try:
-    datos_historicos = cargar_datos_historicos()
-
-    # Verificar registros duplicados
-    duplicados = datos_historicos.duplicated().sum()
-
-    if duplicados > 0:
-        st.warning(
-            f"Se encontraron {duplicados} registros duplicados "
-            "en la base de datos."
-        )
-    else:
-        st.success(
-            "La base de datos no contiene registros duplicados."
-        )
-
-    # Verificar datos faltantes
-    faltantes = datos_historicos.isnull().sum()
-    total_faltantes = faltantes.sum()
-
-    if total_faltantes > 0:
-        st.warning(
-            f"Se encontraron {total_faltantes} datos faltantes."
-        )
-        st.write(faltantes[faltantes > 0])
-    else:
-        st.success(
-            "La base de datos no contiene datos faltantes."
-        )
-
-    @st.cache_data
-def cargar_datos_historicos():
-    datos = pd.read_excel(
-        "Base_datos_ArvejaAI.xlsx"
-    )
-    return datos
-
+# =====================================================
+# 5. VERIFICAR BASE DE DATOS
+# =====================================================
 
 try:
     datos_historicos = cargar_datos_historicos()
@@ -481,7 +450,9 @@ try:
         )
 
     # Mostrar categorías registradas
-    st.subheader("Revisión de categorías de la base de datos")
+    st.subheader(
+        "Revisión de categorías de la base de datos"
+    )
 
     for columna in [
         "Municipio",
@@ -492,14 +463,18 @@ try:
         "Mes_siembra"
     ]:
         st.write(f"**{columna}:**")
-        st.write(sorted(datos_historicos[columna].unique()))
+        st.write(
+            sorted(datos_historicos[columna].unique())
+        )
 
     # Verificar valores de rendimiento
     if "Rendimiento_t_ha" in datos_historicos.columns:
 
         rendimiento = datos_historicos["Rendimiento_t_ha"]
 
-        st.subheader("Revisión del rendimiento histórico")
+        st.subheader(
+            "Revisión del rendimiento histórico"
+        )
 
         st.write(
             "Cantidad de registros:",
@@ -539,18 +514,27 @@ try:
         )
 
 except Exception as error:
-    st.error("No fue posible cargar la base de datos agrícola.")
+    st.error(
+        "No fue posible cargar o verificar la base de datos agrícola."
+    )
     st.exception(error)
     st.stop()
 
+
+# =====================================================
+# 6. CARGAR MODELO PREDICTIVO
+# =====================================================
 
 try:
     modelo = cargar_modelo()
+
 except Exception as error:
-    st.error("No fue posible cargar el modelo predictivo.")
+    st.error(
+        "No fue posible cargar el modelo predictivo."
+    )
     st.exception(error)
     st.stop()
-    
+ 
 
     # Mostrar categorías registradas
     st.subheader("Revisión de categorías de la base de datos")
