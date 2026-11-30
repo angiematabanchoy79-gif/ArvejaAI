@@ -415,13 +415,19 @@ except Exception as error:
     st.error("No fue posible cargar la base de datos agrícola.")
     st.exception(error)
     st.stop()
+    
 try:
     modelo = cargar_modelo()
 except Exception as error:
     st.error("No fue posible cargar el modelo predictivo.")
     st.exception(error)
     st.stop()
-    
+
+
+# =====================================================
+# COMPROBAR CARGA DE DATOS
+# =====================================================
+
 st.write("Registros históricos:", len(datos_historicos))
 st.write("Columnas:", datos_historicos.columns.tolist())
 
