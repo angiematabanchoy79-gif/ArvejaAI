@@ -1388,10 +1388,13 @@ with tab5:
         "productivas de los cultivos."
     )
 
-    st.warning(
-        "Los registros de esta base de datos son simulados "
-        "y tienen fines académicos y demostrativos. "
-        "No representan mediciones reales de productores."
+        st.warning(
+        "⚠️ Los registros de esta base de datos fueron "
+        "organizados a partir de información reportada sobre "
+        "variedades y algunos datos históricos, y posteriormente "
+        "adaptados para fines académicos y experimentales. "
+        "No constituyen una muestra completa ni mediciones "
+        "directas de todos los productores de la región."
     )
 
     # Copia de la base de datos
