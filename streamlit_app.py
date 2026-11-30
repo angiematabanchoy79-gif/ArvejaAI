@@ -441,6 +441,116 @@ try:
             "La base de datos no contiene datos faltantes."
         )
 
+    @st.cache_data
+def cargar_datos_historicos():
+    datos = pd.read_excel(
+        "Base_datos_ArvejaAI.xlsx"
+    )
+    return datos
+
+
+try:
+    datos_historicos = cargar_datos_historicos()
+
+    # Verificar registros duplicados
+    duplicados = datos_historicos.duplicated().sum()
+
+    if duplicados > 0:
+        st.warning(
+            f"Se encontraron {duplicados} registros duplicados "
+            "en la base de datos."
+        )
+    else:
+        st.success(
+            "La base de datos no contiene registros duplicados."
+        )
+
+    # Verificar datos faltantes
+    faltantes = datos_historicos.isnull().sum()
+    total_faltantes = faltantes.sum()
+
+    if total_faltantes > 0:
+        st.warning(
+            f"Se encontraron {total_faltantes} datos faltantes."
+        )
+        st.write(faltantes[faltantes > 0])
+    else:
+        st.success(
+            "La base de datos no contiene datos faltantes."
+        )
+
+    # Mostrar categorías registradas
+    st.subheader("Revisión de categorías de la base de datos")
+
+    for columna in [
+        "Municipio",
+        "Vereda",
+        "Temporada",
+        "Variedad",
+        "Tipo_suelo",
+        "Mes_siembra"
+    ]:
+        st.write(f"**{columna}:**")
+        st.write(sorted(datos_historicos[columna].unique()))
+
+    # Verificar valores de rendimiento
+    if "Rendimiento_t_ha" in datos_historicos.columns:
+
+        rendimiento = datos_historicos["Rendimiento_t_ha"]
+
+        st.subheader("Revisión del rendimiento histórico")
+
+        st.write(
+            "Cantidad de registros:",
+            len(rendimiento)
+        )
+
+        st.write(
+            "Rendimiento mínimo:",
+            rendimiento.min(),
+            "t/ha"
+        )
+
+        st.write(
+            "Rendimiento máximo:",
+            rendimiento.max(),
+            "t/ha"
+        )
+
+        st.write(
+            "Rendimiento promedio:",
+            round(rendimiento.mean(), 2),
+            "t/ha"
+        )
+
+        if (rendimiento <= 0).any():
+            st.warning(
+                "Se encontraron rendimientos iguales o inferiores a cero."
+            )
+        else:
+            st.success(
+                "Todos los rendimientos son mayores que cero."
+            )
+
+    else:
+        st.error(
+            "No se encontró la columna Rendimiento_t_ha."
+        )
+
+except Exception as error:
+    st.error("No fue posible cargar la base de datos agrícola.")
+    st.exception(error)
+    st.stop()
+
+
+try:
+    modelo = cargar_modelo()
+except Exception as error:
+    st.error("No fue posible cargar el modelo predictivo.")
+    st.exception(error)
+    st.stop()
+    
+
     # Mostrar categorías registradas
     st.subheader("Revisión de categorías de la base de datos")
 
