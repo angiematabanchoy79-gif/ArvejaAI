@@ -441,6 +441,20 @@ try:
             "La base de datos no contiene datos faltantes."
         )
 
+    # Mostrar categorías registradas
+    st.subheader("Revisión de categorías de la base de datos")
+
+    for columna in [
+        "Municipio",
+        "Vereda",
+        "Temporada",
+        "Variedad",
+        "Tipo_suelo",
+        "Mes_siembra"
+    ]:
+        st.write(f"**{columna}:**")
+        st.write(sorted(datos_historicos[columna].unique()))
+
 except Exception as error:
     st.error("No fue posible cargar la base de datos agrícola.")
     st.exception(error)
@@ -453,6 +467,7 @@ except Exception as error:
     st.error("No fue posible cargar el modelo predictivo.")
     st.exception(error)
     st.stop()
+
 
 # =====================================================
 # HISTORIAL TEMPORAL DE PREDICCIONES
