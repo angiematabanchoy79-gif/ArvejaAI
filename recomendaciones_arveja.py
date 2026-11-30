@@ -229,7 +229,8 @@ BASE_CONOCIMIENTO = {
         "monitoreo": "Inspeccionar hojas, tallos y vainas, prestando atención a lesiones oscuras y hundidas.",
         "manejo": "Utilizar semilla sana, realizar rotación de cultivos, retirar residuos vegetales afectados y favorecer la ventilación.",
         "fuente": "Documentación fitopatológica sobre antracnosis en leguminosas; especie causal por confirmar."
-    }
+        }
+    },
     },
 
     # 5. MANEJO PRODUCTIVO
