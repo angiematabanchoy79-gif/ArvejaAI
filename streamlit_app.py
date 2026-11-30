@@ -509,7 +509,7 @@ def crear_formulario(prefijo):
 
     col1, col2 = st.columns(2)
 
-     with col1:
+    with col1:
         municipio = st.selectbox(
             "Municipio",
             municipios,
@@ -530,7 +530,7 @@ def crear_formulario(prefijo):
                 "Vereda",
                 opciones_veredas,
                 key=f"{prefijo}_vereda"
-            )  
+            )
 
     with col2:
         temporada = st.selectbox(
