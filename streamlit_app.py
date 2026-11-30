@@ -1388,7 +1388,7 @@ with tab5:
         "productivas de los cultivos."
     )
 
-        st.warning(
+    st.warning(
         "⚠️ Los registros de esta base de datos fueron "
         "organizados a partir de información reportada sobre "
         "variedades y algunos datos históricos, y posteriormente "
