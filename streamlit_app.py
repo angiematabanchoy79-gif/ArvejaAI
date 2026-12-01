@@ -1074,7 +1074,13 @@ with tab1:
             st.markdown(
                 "### 📊 Referencia del conjunto de evaluación"
             )
-
+            
+            st.caption(
+                "Este apartado compara la predicción con los valores "
+                "observados en los datos de evaluación del modelo. "
+                "No indica si el rendimiento es bueno o malo."
+            )
+            
             limite_inferior = 5.27
             limite_superior = 8.56
 
