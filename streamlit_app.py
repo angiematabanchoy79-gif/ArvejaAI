@@ -1429,8 +1429,12 @@ with tab2:
                     round(pred_A, 2),
                     round(pred_B, 2)
                 ],
+                "Producción equivalente (kg/ha)": [
+                    round(pred_A * 1000, 0),
+                    round(pred_B * 1000, 0)
+                ],
                 "Diferencia B - A (t/ha)": [
-                    round(diferencia, 2),
+                    None,
                     round(diferencia, 2)
                 ]
             })
