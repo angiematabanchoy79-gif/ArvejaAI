@@ -1543,59 +1543,6 @@ with tab3:
 
         st.divider()
 
-        st.markdown("### 📍 Categorías registradas")
-
-        for columna, valores in categorias.items():
-            st.write(f"**{columna}:**")
-            st.write(valores)
-
-        st.divider()
-
-        st.markdown("### 📊 Revisión del rendimiento histórico")
-
-        st.write("Cantidad de registros:", len(rendimiento))
-        st.write(
-            "Rendimiento mínimo:",
-            round(rendimiento.min(), 2),
-            "t/ha"
-        )
-        st.write(
-            "Rendimiento máximo:",
-            round(rendimiento.max(), 2),
-            "t/ha"
-        )
-        st.write(
-            "Rendimiento promedio:",
-            round(rendimiento.mean(), 2),
-            "t/ha"
-        )
-
-        st.markdown("### Distribución del rendimiento histórico")
-
-        st.bar_chart(
-            rendimiento.value_counts(bins=5).sort_index()
-        )
-        
-        st.markdown("### 📍 Categorías registradas")
-
-        for columna, valores in categorias.items():
-            st.write(f"**{columna}:**")
-            st.write(valores)
-
-        st.divider()
-
-        st.markdown("### 📊 Revisión del rendimiento histórico")
-
-        st.write("Cantidad de registros:", len(rendimiento))
-        st.write("Rendimiento mínimo:", round(rendimiento.min(), 2), "t/ha")
-        st.write("Rendimiento máximo:", round(rendimiento.max(), 2), "t/ha")
-        st.write("Rendimiento promedio:", round(rendimiento.mean(), 2), "t/ha")
-
-        st.markdown("### Distribución del rendimiento histórico")
-
-        st.bar_chart(
-            rendimiento.value_counts(bins=5).sort_index()
-        )
             
     st.write("""
     ArvejaAI es un proyecto de inteligencia artificial aplicada a la
