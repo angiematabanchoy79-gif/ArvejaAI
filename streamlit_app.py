@@ -1894,16 +1894,75 @@ with tab5:
 
         st.divider()
 
-        # Gráfico por municipio
-        st.markdown("### 📍 Rendimiento por municipio")
+      
+        # Gráficos comparativos en dos columnas
 
-        rendimiento_municipio = (
-            explorador.groupby("Municipio")["Rendimiento_t_ha"]
-            .mean()
-            .sort_values(ascending=False)
-        )
+        col_grafico1, col_grafico2 = st.columns(2)
 
-        st.bar_chart(rendimiento_municipio)
+        # Rendimiento por municipio
+        with col_grafico1:
+            st.markdown("### 📍 Rendimiento por municipio")
+
+            rendimiento_municipio = (
+                explorador.groupby("Municipio")["Rendimiento_t_ha"]
+                .mean()
+                .sort_values(ascending=False)
+            )
+
+            st.bar_chart(rendimiento_municipio)
+
+        # Rendimiento por variedad
+        with col_grafico2:
+            st.markdown("### 🌿 Rendimiento por variedad")
+
+            rendimiento_variedad = (
+                explorador.groupby("Variedad")["Rendimiento_t_ha"]
+                .mean()
+                .sort_values(ascending=False)
+            )
+
+            st.bar_chart(rendimiento_variedad)
+
+        st.divider()
+
+        col_grafico3, col_grafico4 = st.columns(2)
+
+        # Rendimiento por tipo de suelo
+        with col_grafico3:
+            st.markdown("### 🌎 Rendimiento por tipo de suelo")
+
+            rendimiento_suelo = (
+                explorador.groupby("Tipo_suelo")["Rendimiento_t_ha"]
+                .mean()
+                .sort_values(ascending=False)
+            )
+
+            st.bar_chart(rendimiento_suelo)
+
+        # Rendimiento por mes de siembra
+        with col_grafico4:
+            st.markdown("### 📅 Rendimiento según mes de siembra")
+
+            rendimiento_mes = (
+                explorador.groupby("Mes_siembra")["Rendimiento_t_ha"]
+                .mean()
+                .sort_index()
+            )
+
+            nombres_meses = {
+                1: "Enero", 2: "Febrero", 3: "Marzo",
+                4: "Abril", 5: "Mayo", 6: "Junio",
+                7: "Julio", 8: "Agosto", 9: "Septiembre",
+                10: "Octubre", 11: "Noviembre", 12: "Diciembre"
+            }
+
+            rendimiento_mes.index = [
+                nombres_meses.get(int(mes), str(mes))
+                for mes in rendimiento_mes.index
+            ]
+
+            st.bar_chart(rendimiento_mes)
+
 
         # Gráfico por variedad
         st.markdown("### 🌿 Rendimiento por variedad")
