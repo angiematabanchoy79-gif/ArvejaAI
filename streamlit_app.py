@@ -1497,6 +1497,9 @@ with tab2:
 
             st.markdown("### 📥 Descargar informe comparativo")
 
+            # Incorporar características al informe
+            datos_caracteristicas = tabla_caracteristicas.copy()
+            
             excel_comparacion = generar_excel(
                 datos_comparacion,
                 resultados_comparacion,
