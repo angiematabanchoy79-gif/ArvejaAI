@@ -1434,6 +1434,44 @@ with tab2:
                 hide_index=True,
                 use_container_width=True
             ) 
+
+            # Identificar variables modificadas
+            st.markdown("### 🔍 Análisis de los cambios")
+
+            variables_cambiadas = []
+            variables_iguales = []
+
+            for _, fila in tabla_caracteristicas.iterrows():
+
+                variable = fila["Variable"]
+                valor_A = fila["Escenario A"]
+                valor_B = fila["Escenario B"]
+
+                if valor_A != valor_B:
+                    variables_cambiadas.append(variable)
+                else:
+                    variables_iguales.append(variable)
+
+            col_cambios, col_iguales = st.columns(2)
+
+            with col_cambios:
+                st.markdown("**Variables modificadas**")
+
+                if variables_cambiadas:
+                    for variable in variables_cambiadas:
+                        st.markdown(f"- 🔄 {variable}")
+                else:
+                    st.info("No se modificaron características.")
+
+            with col_iguales:
+                st.markdown("**Variables sin cambios**")
+
+                if variables_iguales:
+                    for variable in variables_iguales:
+                        st.markdown(f"- ✓ {variable}")
+                else:
+                    st.info("Todas las características cambiaron.")
+                    
             grafico = pd.DataFrame({
                 "Escenario": ["Escenario A", "Escenario B"],
                 "Rendimiento estimado (t/ha)": [
