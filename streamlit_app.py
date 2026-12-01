@@ -1712,6 +1712,231 @@ with tab3:
       adicional.
     """)
 
+
+    # =====================================================
+    # ANALISIS DE INTERPRETABILIDAD DEL MODELO - SHAP
+    # =====================================================
+
+    st.divider()
+
+    st.markdown("### 🔬 Interpretabilidad del modelo: análisis SHAP")
+
+    st.write("""
+    El análisis SHAP (SHapley Additive exPlanations) permite
+    interpretar cómo contribuyen las variables predictoras
+    a las estimaciones realizadas por el modelo.
+
+    Los resultados permiten identificar qué variables tuvieron
+    mayor influencia en las predicciones del conjunto evaluado.
+    """)
+
+    st.markdown("#### 📊 Importancia de las variables predictoras")
+
+    importancia_shap = pd.DataFrame({
+        "Variable": [
+            "Mes de siembra",
+            "Tipo de suelo",
+            "Temporada",
+            "Variedad",
+            "Vereda",
+            "Municipio"
+        ],
+        "Importancia SHAP": [
+            0.291357,
+            0.251335,
+            0.131872,
+            0.095067,
+            0.033305,
+            0.000000
+        ]
+    })
+
+    importancia_shap = importancia_shap.sort_values(
+        "Importancia SHAP",
+        ascending=True
+    )
+
+    st.bar_chart(
+        importancia_shap.set_index("Variable"),
+        horizontal=True
+    )
+
+    st.dataframe(
+        importancia_shap.sort_values(
+            "Importancia SHAP",
+            ascending=False
+        ).reset_index(drop=True),
+        use_container_width=True,
+        hide_index=True
+    )
+
+    st.markdown("#### 🧭 Interpretación de los resultados")
+
+    st.write("""
+    - **Mes de siembra:** fue la variable con mayor importancia
+      SHAP en el conjunto evaluado.
+    - **Tipo de suelo:** ocupó el segundo lugar, mostrando
+      una contribución importante en las estimaciones.
+    - **Temporada:** presentó una influencia intermedia.
+    - **Variedad:** también contribuyó a las predicciones,
+      aunque en menor magnitud.
+    - **Vereda:** presentó una contribución más reducida.
+    - **Municipio:** no presentó contribuciones SHAP distintas
+      de cero en este análisis.
+    """)
+
+    st.markdown("#### 📅 Influencia del mes de siembra")
+
+    influencia_mes = pd.DataFrame({
+        "Mes": [
+            "Enero", "Febrero", "Marzo", "Agosto", "Octubre"
+        ],
+        "Registros": [1, 1, 2, 10, 10],
+        "SHAP promedio": [
+            0.193702,
+            0.190969,
+            0.155306,
+            0.170769,
+            -0.458961
+        ]
+    })
+
+    st.bar_chart(
+        influencia_mes.set_index("Mes")["SHAP promedio"],
+        horizontal=True
+    )
+
+    st.dataframe(
+        influencia_mes,
+        use_container_width=True,
+        hide_index=True
+    )
+
+    st.markdown("#### 🌱 Influencia del tipo de suelo")
+
+    influencia_suelo = pd.DataFrame({
+        "Tipo de suelo": [
+            "Franco",
+            "Orgánico",
+            "Franco arcilloso",
+            "Franco arenoso",
+            "Arcilloso"
+        ],
+        "Registros": [5, 5, 3, 4, 7],
+        "SHAP promedio": [
+            0.103061,
+            0.030665,
+            0.000000,
+            -0.001588,
+            -0.513952
+        ]
+    })
+
+    st.bar_chart(
+        influencia_suelo.set_index("Tipo de suelo")[
+            "SHAP promedio"
+        ],
+        horizontal=True
+    )
+
+    st.dataframe(
+        influencia_suelo,
+        use_container_width=True,
+        hide_index=True
+    )
+
+    st.markdown("#### 🌿 Influencia de la variedad")
+
+    influencia_variedad = pd.DataFrame({
+        "Variedad": [
+            "Obonuco Andina",
+            "Andina",
+            "San Isidro",
+            "Santa Isabel",
+            "Alcalá",
+            "ICA-Tominé"
+        ],
+        "Registros": [2, 3, 3, 7, 4, 5],
+        "SHAP promedio": [
+            0.264689,
+            0.000000,
+            0.000000,
+            -0.004847,
+            -0.135387,
+            -0.136461
+        ]
+    })
+
+    st.bar_chart(
+        influencia_variedad.set_index("Variedad")[
+            "SHAP promedio"
+        ],
+        horizontal=True
+    )
+
+    st.dataframe(
+        influencia_variedad,
+        use_container_width=True,
+        hide_index=True
+    )
+
+    st.markdown("#### 📆 Influencia de la temporada")
+
+    influencia_temporada = pd.DataFrame({
+        "Temporada": [
+            "Intermedia",
+            "Primera",
+            "Segunda"
+        ],
+        "Registros": [12, 2, 10],
+        "SHAP promedio": [
+            -0.190740,
+            0.000000,
+            0.000000
+        ]
+    })
+
+    st.bar_chart(
+        influencia_temporada.set_index("Temporada")[
+            "SHAP promedio"
+        ],
+        horizontal=True
+    )
+
+    st.dataframe(
+        influencia_temporada,
+        use_container_width=True,
+        hide_index=True
+    )
+
+    st.markdown("#### ⚠️ Consideraciones metodológicas")
+
+    st.warning("""
+    El análisis SHAP se calculó sobre el modelo de validación,
+    entrenado con 96 registros y evaluado con 24 registros
+    de prueba mediante una división cronológica.
+
+    Estos resultados no corresponden directamente al modelo
+    final de la aplicación, que fue entrenado con los 120
+    registros disponibles.
+
+    Los valores SHAP representan contribuciones del modelo
+    a sus predicciones; no demuestran relaciones causales
+    ni permiten afirmar que una característica produzca
+    por sí misma un aumento o disminución del rendimiento.
+
+    Algunas categorías tienen pocos registros en el conjunto
+    de prueba. Por ello, sus resultados deben interpretarse
+    con precaución y no como recomendaciones agronómicas
+    definitivas.
+    """)
+
+    st.caption(
+        "Fuente: análisis SHAP de ArvejaAI. "
+        "Resultados calculados sobre el conjunto de validación."
+    )
+
+
 # =====================================================
 # HISTORIAL DE PREDICCIONES
 # =====================================================
