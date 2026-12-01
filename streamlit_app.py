@@ -987,7 +987,12 @@ with tab1:
             st.markdown("### 📈 Escala visual del rendimiento")
 
             escala_maxima = 10.0
-
+            
+            st.caption(
+                "Escala visual de 0 a 10 t/ha. "
+                "La barra facilita la lectura del resultado, "
+                "pero no representa una clasificación agronómica."
+            )
             valor_visual = min(
                 max(prediccion, 0),
                 escala_maxima
