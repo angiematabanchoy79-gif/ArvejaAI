@@ -1187,8 +1187,8 @@ with tab1:
                 "No indica si el rendimiento es bueno o malo."
             )
             
-            limite_inferior = 5.27
-            limite_superior = 8.56
+            limite_inferior = rendimientos_evaluacion.min()
+            limite_superior = rendimientos_evaluacion.max()
 
             st.write(
                 f"En el conjunto de evaluación utilizado para revisar "
