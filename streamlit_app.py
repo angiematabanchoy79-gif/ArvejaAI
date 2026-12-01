@@ -452,6 +452,8 @@ try:
             "La base de datos no contiene datos faltantes."
         )
 
+with st.expander("🔎 Diagnóstico de la base de datos"):
+            
     # Mostrar categorías registradas
     st.subheader(
         "Revisión de categorías de la base de datos"
