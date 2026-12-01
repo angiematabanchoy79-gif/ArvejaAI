@@ -724,7 +724,7 @@ def crear_formulario(prefijo):
         )
 
         if mes in [2, 3]:
-        st.warning(
+            st.warning(
             "⚠️ La base de datos contiene pocos registros "
             "para el mes de siembra seleccionado. "
             "La predicción puede tener menor respaldo "
