@@ -31,14 +31,13 @@ st.set_page_config(
 )
 
 
+
 # =====================================================
 # 2. IDENTIDAD VISUAL Y ESTILOS AGTECH
 # =====================================================
 
 st.markdown("""
 <style>
-
-/* PALETA GENERAL */
 :root {
     --verde-oscuro: #174D35;
     --verde-principal: #2E8B57;
@@ -49,19 +48,16 @@ st.markdown("""
     --borde: #DCE8DE;
 }
 
-/* FONDO PRINCIPAL */
 .stApp {
     background-color: var(--fondo);
 }
 
-/* CONTENEDOR */
 .block-container {
     padding-top: 2rem;
     padding-bottom: 2rem;
     max-width: 1450px;
 }
 
-/* TITULOS */
 h1, h2, h3 {
     color: var(--verde-oscuro);
     font-weight: 700;
@@ -71,13 +67,11 @@ p, label {
     color: var(--texto);
 }
 
-/* BARRA LATERAL */
 [data-testid="stSidebar"] {
     background-color: #EAF2EB;
     border-right: 1px solid var(--borde);
 }
 
-/* BOTONES */
 .stButton > button {
     background-color: var(--verde-principal);
     color: white;
@@ -94,7 +88,6 @@ p, label {
     border: none;
 }
 
-/* TARJETAS DE METRICAS */
 [data-testid="stMetric"] {
     background-color: var(--blanco);
     border: 1px solid var(--borde);
@@ -113,7 +106,6 @@ p, label {
     font-weight: 700;
 }
 
-/* PESTAÑAS */
 .stTabs [data-baseweb="tab-list"] {
     gap: 8px;
     border-bottom: 2px solid var(--borde);
@@ -136,30 +128,25 @@ p, label {
     background-color: var(--verde-principal);
 }
 
-/* CAMPOS DE ENTRADA */
 .stSelectbox div[data-baseweb="select"] > div,
 .stTextInput input {
     border-radius: 8px;
 }
 
-/* SEPARADORES */
 hr {
     border-color: var(--borde);
 }
 
-/* EXPANDERS */
 [data-testid="stExpander"] {
     background-color: white;
     border: 1px solid var(--borde);
     border-radius: 10px;
 }
 
-/* TABLAS */
 [data-testid="stDataFrame"] {
     border: 1px solid var(--borde);
     border-radius: 10px;
 }
-
 </style>
 """, unsafe_allow_html=True)
 
@@ -246,8 +233,6 @@ st.markdown("""
 
 </div>
 """, unsafe_allow_html=True)
-
-
 
 
 # =====================================================
