@@ -80,6 +80,29 @@ hr {
     border-color: #DCE8DE;
 }
 
+/* Pestañas de navegación */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 8px;
+    border-bottom: 2px solid #DCE8DE;
+}
+
+.stTabs [data-baseweb="tab"] {
+    background-color: #E8F1E9;
+    border-radius: 8px 8px 0 0;
+    padding: 12px 18px;
+    color: #174D32;
+    font-weight: 600;
+}
+
+.stTabs [aria-selected="true"] {
+    background-color: #287A48;
+    color: white;
+}
+
+.stTabs [data-baseweb="tab-highlight"] {
+    background-color: #287A48;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
