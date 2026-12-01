@@ -1689,6 +1689,19 @@ with tab3:
     registros históricos y utilizarlos para estimar el rendimiento.
     """)
 
+    st.markdown("### 📊 Resumen de la base de datos")
+
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        st.metric("📋 Registros", "120")
+
+    with col2:
+        st.metric("🔢 Variables", "26")
+
+    with col3:
+        st.metric("📍 Municipios", "2")
+        
     variables = pd.DataFrame({
         "Variable": [
             "Municipio",
