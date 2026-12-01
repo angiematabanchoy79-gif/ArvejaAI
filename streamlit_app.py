@@ -557,7 +557,12 @@ if "historial_predicciones" not in st.session_state:
 # 4. VARIABLES DEL MODELO
 # =====================================================
 
-municipios = ["Ipiales", "Pupiales"]
+municipios = sorted(
+    datos_historicos["Municipio"]
+    .dropna()
+    .unique()
+    .tolist()
+)
 
 # Obtener las veredas correspondientes a cada municipio
 veredas_por_municipio = (
