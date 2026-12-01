@@ -507,7 +507,24 @@ try:
             st.success(
                 "Todos los rendimientos son mayores que cero."
             )
+        else:
+            st.success(
+                "Todos los rendimientos son mayores que cero."
+            )
 
+    else:
+        st.error(
+            "No se encontró la columna Rendimiento_t_ha."
+        )
+
+    # Distribución del rendimiento histórico
+    st.subheader("Distribución del rendimiento histórico")
+
+    st.bar_chart(
+        datos_historicos["Rendimiento_t_ha"]
+        .value_counts(bins=5)
+        .sort_index()
+    )
     else:
         st.error(
             "No se encontró la columna Rendimiento_t_ha."
