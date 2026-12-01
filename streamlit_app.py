@@ -83,8 +83,42 @@ hr {
 </style>
 """, unsafe_allow_html=True)
 
-st.title("🌱 ArvejaAI")
-st.caption("Sistema de apoyo a la predicción del rendimiento del cultivo de arveja")
+st.markdown(
+    """
+    <div style="
+        background: linear-gradient(120deg, #174D32, #287A48);
+        padding: 28px 30px;
+        border-radius: 16px;
+        margin-bottom: 20px;
+    ">
+        <h1 style="
+            color: white;
+            margin: 0;
+            font-size: 2.3rem;
+        ">
+            🌱 ArvejaAI
+        </h1>
+
+        <p style="
+            color: #E5F2E8;
+            font-size: 1.05rem;
+            margin: 8px 0 0 0;
+        ">
+            Sistema inteligente de apoyo a la predicción
+            del rendimiento del cultivo de arveja
+        </p>
+
+        <p style="
+            color: #C9E4D0;
+            font-size: 0.85rem;
+            margin: 8px 0 0 0;
+        ">
+            Agricultura de precisión | Ipiales y Pupiales, Nariño
+        </p>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
 
 
 # =====================================================
