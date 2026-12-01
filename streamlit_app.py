@@ -1355,8 +1355,8 @@ with tab2:
             col3.metric(
                 "Diferencia B - A",
                 f"{diferencia:+.2f} t/ha"
-            )
-
+            ) 
+                
             st.markdown("### 🌾 Producción equivalente")
 
             col_kg1, col_kg2 = st.columns(2)
@@ -1370,7 +1370,63 @@ with tab2:
                 "Producción escenario B",
                 f"{pred_B * 1000:,.0f} kg/ha"
             )  
-            
+
+            # Comparación de características de los escenarios
+            st.markdown("### 🔎 Características comparadas")
+
+            tabla_caracteristicas = pd.DataFrame({
+                "Variable": [
+                    "Municipio",
+                    "Vereda",
+                    "Temporada",
+                    "Variedad",
+                    "Tipo de suelo",
+                    "Mes de siembra"
+                ],
+                "Escenario A": [
+                    datos_A["Municipio"].iloc[0],
+                    datos_A["Vereda"].iloc[0],
+                    datos_A["Temporada"].iloc[0],
+                    datos_A["Variedad"].iloc[0],
+                    datos_A["Tipo_suelo"].iloc[0],
+                    datos_A["Mes_siembra"].iloc[0]
+                ],
+                "Escenario B": [
+                    datos_B["Municipio"].iloc[0],
+                    datos_B["Vereda"].iloc[0],
+                    datos_B["Temporada"].iloc[0],
+                    datos_B["Variedad"].iloc[0],
+                    datos_B["Tipo_suelo"].iloc[0],
+                    datos_B["Mes_siembra"].iloc[0]
+                ]
+            })
+
+            nombres_meses = [
+                "Enero", "Febrero", "Marzo", "Abril",
+                "Mayo", "Junio", "Julio", "Agosto",
+                "Septiembre", "Octubre", "Noviembre",
+                "Diciembre"
+            ]
+
+            tabla_caracteristicas.loc[
+                tabla_caracteristicas["Variable"] == "Mes de siembra",
+                "Escenario A"
+            ] = nombres_meses[
+                int(datos_A["Mes_siembra"].iloc[0]) - 1
+            ]
+
+            tabla_caracteristicas.loc[
+                tabla_caracteristicas["Variable"] == "Mes de siembra",
+                "Escenario B"
+            ] = nombres_meses[
+                int(datos_B["Mes_siembra"].iloc[0]) - 1
+            ]
+
+            st.dataframe(
+                tabla_caracteristicas,
+                hide_index=True,
+                use_container_width=True
+            ) 
             grafico = pd.DataFrame({
                 "Escenario": ["Escenario A", "Escenario B"],
                 "Rendimiento estimado (t/ha)": [
