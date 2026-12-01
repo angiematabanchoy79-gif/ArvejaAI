@@ -883,24 +883,30 @@ def generar_recomendaciones(datos, rendimiento):
 
         recomendaciones.append(
             "**Seguimiento del rendimiento:** la estimación "
-            "es inferior a 5 t/ha. Revisa los registros de "
-            "manejo y las condiciones del cultivo."
+            f"de {rendimiento:.2f} t/ha se encuentra por debajo "
+            "de 5 t/ha. Se recomienda revisar los registros "
+            "de manejo, las condiciones del cultivo y los "
+            "resultados reales de producción."
         )
 
     elif rendimiento < 7:
 
         recomendaciones.append(
             "**Seguimiento del rendimiento:** la estimación "
-            "se encuentra entre 5 y 7 t/ha. Registra las "
-            "prácticas de manejo y evalúa su comportamiento."
+            f"de {rendimiento:.2f} t/ha se encuentra entre "
+            "5 y 7 t/ha. Es conveniente registrar las prácticas "
+            "de manejo y comparar posteriormente la estimación "
+            "con la producción obtenida."
         )
 
     else:
 
         recomendaciones.append(
             "**Seguimiento del rendimiento:** la estimación "
-            "es igual o superior a 7 t/ha. Registra las "
-            "prácticas asociadas al desarrollo del cultivo."
+            f"de {rendimiento:.2f} t/ha es igual o superior "
+            "a 7 t/ha. Se recomienda documentar las prácticas "
+            "de manejo y verificar el resultado con los datos "
+            "reales de cosecha."
         )
 
     # 8. Sistemas de produccion
