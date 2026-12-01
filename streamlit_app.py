@@ -811,16 +811,6 @@ def generar_recomendaciones(datos, rendimiento):
             f"{ficha_siembra['recomendacion']}"
         )
         
-   
-    # 6. Manejo productivo
-    manejo = BASE_CONOCIMIENTO["manejo_productivo"]
-
-    for componente, informacion in manejo.items():
-        nombre = componente.replace("_", " ").capitalize()
-
-        recomendaciones.append(
-            f"**{nombre}:** {informacion['recomendacion']}"
-        )
 
     # 7. Seguimiento del rendimiento
     if rendimiento < 5:
@@ -1118,7 +1108,26 @@ with tab1:
 
             for recomendacion in recomendaciones:
                 st.markdown(f"- {recomendacion}")
-                
+
+            # Manejo productivo
+            manejo = BASE_CONOCIMIENTO["manejo_productivo"]
+
+            with st.expander("🌱 Recomendaciones de manejo productivo"):
+
+                for componente, informacion in manejo.items():
+
+                    nombre = componente.replace(
+                        "_", " "
+                    ).capitalize()
+
+                    st.markdown(f"**{nombre}:**")
+
+                    st.write(
+                        informacion["recomendacion"]
+                    )
+
+                    st.divider()
+                    
             # Comparación descriptiva con el conjunto de evaluación
             st.markdown(
                 "### 📊 Referencia del conjunto de evaluación"
