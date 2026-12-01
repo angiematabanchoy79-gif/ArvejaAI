@@ -417,6 +417,12 @@ def cargar_datos_historicos():
     )
     return datos
 
+@st.cache_data
+def cargar_rendimientos_evaluacion():
+    rendimientos = joblib.load(
+        "rendimientos_evaluacion.pkl"
+    )
+    return rendimientos
 
 # =====================================================
 # 5. VERIFICAR BASE DE DATOS
