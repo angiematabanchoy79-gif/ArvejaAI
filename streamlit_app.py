@@ -1680,6 +1680,26 @@ with tab3:
         "con 24 registros de prueba."
     )
 
+    st.markdown("### ⚠️ Limitaciones del modelo")
+
+    st.warning("""
+    - Las estimaciones dependen de la calidad y representatividad
+      de los registros históricos utilizados para entrenar el modelo.
+    - El modelo utiliza seis variables predictoras y no contempla
+      todos los factores que pueden influir en el rendimiento,
+      como condiciones climáticas, manejo agronómico o incidencia
+      de plagas y enfermedades.
+    - Los resultados son estimaciones estadísticas y no garantizan
+      el rendimiento que se obtendrá en campo.
+    - Su desempeño puede variar cuando se utiliza en condiciones
+      diferentes a las representadas en los datos de entrenamiento.
+    """)
+
+    st.caption(
+        "ArvejaAI es una herramienta de apoyo para el análisis "
+        "agrícola y no sustituye la evaluación técnica en campo."
+    )
+
     st.markdown("### 📋 Variables predictoras")
 
     st.write("""
