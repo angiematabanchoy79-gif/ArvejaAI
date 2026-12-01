@@ -1136,13 +1136,13 @@ with tab1:
             )
 
             # Advertencia metodológica
-            st.warning(
-                "Importante: ArvejaAI fue desarrollado con una base de "
-                "datos simulados. Por tanto, sus resultados son "
-                "experimentales y orientativos. Se requiere validación "
-                "con registros reales de producción de Ipiales y Pupiales "
-                "antes de utilizar las predicciones como soporte para "
-                "decisiones productivas."
+            st.info(
+                "ArvejaAI utiliza una base de datos organizada a partir "
+                "de información reportada sobre variedades y algunos "
+                "datos históricos, adaptados para fines académicos y "
+                "experimentales. Las predicciones son orientativas y "
+                "requieren validación con registros reales de producción "
+                "de Ipiales y Pupiales."
             )
 
             # Preparar resultados para los archivos
