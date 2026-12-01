@@ -30,104 +30,224 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
+
 # =====================================================
-# 2. ESTILOS VISUALES
+# 2. IDENTIDAD VISUAL Y ESTILOS AGTECH
 # =====================================================
 
 st.markdown("""
 <style>
 
-/* Fondo general */
+/* PALETA GENERAL */
+:root {
+    --verde-oscuro: #174D35;
+    --verde-principal: #2E8B57;
+    --verde-claro: #EAF4EC;
+    --fondo: #F5F7F5;
+    --blanco: #FFFFFF;
+    --texto: #26372D;
+    --borde: #DCE8DE;
+}
+
+/* FONDO PRINCIPAL */
 .stApp {
-    background-color: #F5F8F5;
+    background-color: var(--fondo);
 }
 
-/* Encabezados */
+/* CONTENEDOR */
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    max-width: 1450px;
+}
+
+/* TITULOS */
 h1, h2, h3 {
-    color: #174D32;
+    color: var(--verde-oscuro);
+    font-weight: 700;
 }
 
-/* Barra lateral */
+p, label {
+    color: var(--texto);
+}
+
+/* BARRA LATERAL */
 [data-testid="stSidebar"] {
-    background-color: #E8F1E9;
+    background-color: #EAF2EB;
+    border-right: 1px solid var(--borde);
 }
 
-/* Botones */
+/* BOTONES */
 .stButton > button {
-    background-color: #287A48;
+    background-color: var(--verde-principal);
     color: white;
-    border-radius: 9px;
     border: none;
-    padding: 0.55rem 1rem;
+    border-radius: 9px;
+    padding: 0.55rem 1.1rem;
     font-weight: 600;
+    transition: all 0.2s ease;
 }
 
 .stButton > button:hover {
-    background-color: #174D32;
+    background-color: var(--verde-oscuro);
     color: white;
+    border: none;
 }
 
-/* Métricas */
+/* TARJETAS DE METRICAS */
 [data-testid="stMetric"] {
-    background-color: white;
-    border: 1px solid #DCE8DE;
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
     border-radius: 12px;
     padding: 16px;
+    box-shadow: 0 2px 7px rgba(23, 77, 53, 0.05);
 }
 
-/* Separadores */
-hr {
-    border-color: #DCE8DE;
+[data-testid="stMetricLabel"] {
+    color: #587060;
+    font-weight: 600;
 }
 
-/* Pestañas de navegación */
+[data-testid="stMetricValue"] {
+    color: var(--verde-oscuro);
+    font-weight: 700;
+}
+
+/* PESTAÑAS */
 .stTabs [data-baseweb="tab-list"] {
     gap: 8px;
-    border-bottom: 2px solid #DCE8DE;
+    border-bottom: 2px solid var(--borde);
 }
 
 .stTabs [data-baseweb="tab"] {
-    background-color: #E8F1E9;
-    border-radius: 8px 8px 0 0;
+    background-color: var(--verde-claro);
+    border-radius: 9px 9px 0 0;
     padding: 12px 18px;
-    color: #174D32;
+    color: var(--verde-oscuro);
     font-weight: 600;
 }
 
 .stTabs [aria-selected="true"] {
-    background-color: #287A48;
+    background-color: var(--verde-principal);
     color: white;
 }
 
 .stTabs [data-baseweb="tab-highlight"] {
-    background-color: #287A48;
+    background-color: var(--verde-principal);
+}
+
+/* CAMPOS DE ENTRADA */
+.stSelectbox div[data-baseweb="select"] > div,
+.stTextInput input {
+    border-radius: 8px;
+}
+
+/* SEPARADORES */
+hr {
+    border-color: var(--borde);
+}
+
+/* EXPANDERS */
+[data-testid="stExpander"] {
+    background-color: white;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+}
+
+/* TABLAS */
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--borde);
+    border-radius: 10px;
 }
 
 </style>
 """, unsafe_allow_html=True)
 
-st.markdown(
-    """
+
+# =====================================================
+# 3. ENCABEZADO PRINCIPAL
+# =====================================================
+
+st.markdown("""
 <div style="
-    background: linear-gradient(120deg, #174D32, #287A48);
-    padding: 28px 30px;
+    background: linear-gradient(120deg, #174D35 0%, #2E8B57 100%);
+    padding: 30px 32px;
     border-radius: 16px;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 12px rgba(23, 77, 53, 0.12);
 ">
-<h1 style="color: white; margin: 0; font-size: 2.3rem;">
-🌱 ArvejaAI
-</h1>
-<p style="color: #E5F2E8; font-size: 1.05rem; margin: 8px 0 0 0;">
-Sistema inteligente de apoyo a la predicción
-del rendimiento del cultivo de arveja
-</p>
-<p style="color: #C9E4D0; font-size: 0.85rem; margin: 8px 0 0 0;">
-Agricultura de precisión | Ipiales y Pupiales, Nariño
-</p>
+
+    <div style="
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 14px;
+    ">
+        <div style="
+            background: rgba(255,255,255,0.16);
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 30px;
+        ">🌱</div>
+
+        <div>
+            <h1 style="
+                color: white;
+                margin: 0;
+                font-size: 2.4rem;
+                letter-spacing: -1px;
+            ">ArvejaAI</h1>
+
+            <p style="
+                color: #D6EBDD;
+                margin: 2px 0 0 0;
+                font-size: 0.75rem;
+                letter-spacing: 2px;
+                font-weight: 600;
+            ">AGRICULTURA INTELIGENTE</p>
+        </div>
+    </div>
+
+    <h2 style="
+        color: white;
+        font-size: 1.35rem;
+        margin: 12px 0 7px 0;
+        font-weight: 600;
+    ">
+        Sistema de estimación del rendimiento agrícola
+    </h2>
+
+    <p style="
+        color: #E5F2E8;
+        font-size: 0.98rem;
+        margin: 0;
+    ">
+        Cultivo de arveja | Ipiales y Pupiales, Nariño, Colombia
+    </p>
+
+    <div style="margin-top: 17px;">
+        <span style="
+            background: rgba(255,255,255,0.16);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            margin-right: 7px;
+        ">Machine Learning</span>
+
+        <span style="
+            background: rgba(255,255,255,0.16);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+        ">Análisis agrícola</span>
+    </div>
+
 </div>
-    """,
-    unsafe_allow_html=True
-)
+""", unsafe_allow_html=True)
+
+
 
 
 # =====================================================
