@@ -843,19 +843,7 @@ def generar_recomendaciones(datos, rendimiento):
             "reales de cosecha."
         )
 
-    # 8. Sistemas de produccion
-    sistemas = BASE_CONOCIMIENTO["sistemas_produccion"]
-
-    for sistema in sistemas.values():
-        recomendaciones.append(
-            f"**{sistema['nombre']}:** {sistema['objetivo']}"
-        )
-
-        for actividad in sistema["monitoreo"]:
-            recomendaciones.append(
-                f"- {actividad}"
-            )
-
+    
     return recomendaciones
     
 
@@ -1125,6 +1113,24 @@ with tab1:
                     st.write(
                         informacion["recomendacion"]
                     )
+
+                    st.divider()
+
+            # Sistemas de producción
+            sistemas = BASE_CONOCIMIENTO["sistemas_produccion"]
+
+            with st.expander("🚜 Sistemas de producción"):
+
+                for sistema in sistemas.values():
+
+                    st.markdown(f"### {sistema['nombre']}")
+
+                    st.write(sistema["objetivo"])
+
+                    st.markdown("**Actividades de monitoreo:**")
+
+                    for actividad in sistema["monitoreo"]:
+                        st.markdown(f"- {actividad}")
 
                     st.divider()
                     
