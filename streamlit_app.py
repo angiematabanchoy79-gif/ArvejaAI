@@ -2021,7 +2021,8 @@ with tab5:
         st.dataframe(
             explorador,
             use_container_width=True,
-            hide_index=True
+            hide_index=True,
+            height=400
         )
 
         # Descargar datos filtrados
