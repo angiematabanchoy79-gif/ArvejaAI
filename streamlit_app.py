@@ -1386,20 +1386,22 @@ with tab2:
                 y="Rendimiento estimado (t/ha)"
             )
 
-            st.markdown("### Interpretación")
+            st.markdown("### 📊 Interpretación comparativa")
 
             if diferencia > 0:
                 st.success(
-                    f"El escenario B presenta una estimación "
-                    f"{abs(diferencia):.2f} t/ha superior "
-                    "a la del escenario A."
+                    f"El escenario B presenta un rendimiento "
+                    f"estimado superior al escenario A por "
+                    f"{abs(diferencia):.2f} t/ha "
+                    f"({abs(diferencia) * 1000:,.0f} kg/ha)."
                 )
 
             elif diferencia < 0:
                 st.info(
-                    f"El escenario A presenta una estimación "
-                    f"{abs(diferencia):.2f} t/ha superior "
-                    "a la del escenario B."
+                    f"El escenario A presenta un rendimiento "
+                    f"estimado superior al escenario B por "
+                    f"{abs(diferencia):.2f} t/ha "
+                    f"({abs(diferencia) * 1000:,.0f} kg/ha)."
                 )
 
             else:
@@ -1407,6 +1409,13 @@ with tab2:
                     "Los dos escenarios presentan el mismo "
                     "rendimiento estimado."
                 )
+
+            st.caption(
+                "Esta diferencia corresponde exclusivamente "
+                "a las estimaciones del modelo. No demuestra "
+                "que las características modificadas sean "
+                "la causa de la variación del rendimiento."
+            )
 
             # Preparar los datos de ambos escenarios
             datos_comparacion = pd.concat([
