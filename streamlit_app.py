@@ -1870,27 +1870,33 @@ with tab5:
             "Rendimiento_t_ha"
         ].min()
 
+        
         col1, col2, col3, col4 = st.columns(4)
 
-        col1.metric(
-            "Registros",
-            total_registros
-        )
+        with col1:
+            st.metric(
+                label="📋 Registros",
+                value=f"{total_registros}"
+            )
 
-        col2.metric(
-            "Rendimiento promedio",
-            f"{rendimiento_promedio:.2f} t/ha"
-        )
+        with col2:
+            st.metric(
+                label="📊 Promedio",
+                value=f"{rendimiento_promedio:.2f} t/ha"
+            )
 
-        col3.metric(
-            "Rendimiento máximo",
-            f"{rendimiento_maximo:.2f} t/ha"
-        )
+        with col3:
+            st.metric(
+                label="⬆️ Máximo",
+                value=f"{rendimiento_maximo:.2f} t/ha"
+            )
 
-        col4.metric(
-            "Rendimiento mínimo",
-            f"{rendimiento_minimo:.2f} t/ha"
-        )
+        with col4:
+            st.metric(
+                label="⬇️ Mínimo",
+                value=f"{rendimiento_minimo:.2f} t/ha"
+            )
+
 
         st.divider()
 
