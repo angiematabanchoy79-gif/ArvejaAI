@@ -1654,13 +1654,20 @@ with tab3:
 
     st.write("**Resultados de la validación del modelo:**")
 
+    
     col1, col2 = st.columns(2)
 
     with col1:
-        st.metric("MAE", "0,4345 t/ha")
+        st.metric(
+            "📉 Error absoluto medio (MAE)",
+            "0,4345 t/ha"
+        )
 
     with col2:
-        st.metric("R²", "0,6159")
+        st.metric(
+            "📈 Coeficiente de determinación (R²)",
+            "0,6159"
+        )
 
     st.caption(
         "Resultados obtenidos mediante validación cronológica "
