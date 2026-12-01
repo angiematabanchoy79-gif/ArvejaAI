@@ -1640,6 +1640,12 @@ with tab3:
 
     st.markdown("### 🤖 Modelo de Machine Learning")
 
+    st.info(
+        "ArvejaAI utiliza Gradient Boosting Regressor, "
+        "un algoritmo de aprendizaje automático basado "
+        "en la combinación secuencial de árboles de decisión."
+    )
+
     st.write("""
     **Algoritmo utilizado: Gradient Boosting Regressor.**
 
