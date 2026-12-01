@@ -981,11 +981,35 @@ with tab1:
                 "Producción equivalente",
                 f"{rendimiento_kg:,.0f} kg/ha"
             )
+            
+            # Comparación con el promedio de la base de datos
+            promedio_historico = datos_historicos["Rendimiento_t_ha"].mean()
 
-            st.info(
-                f"El modelo estima una producción equivalente a "
-                f"**{rendimiento_kg:,.0f} kilogramos de arveja "
-                f"por hectárea**."
+            if prediccion > promedio_historico:
+                st.success(
+                    f"La predicción se encuentra por encima "
+                    f"del promedio de referencia de "
+                    f"{promedio_historico:.2f} t/ha de la "
+                    f"base de datos del proyecto."
+                )
+
+            elif prediccion < promedio_historico:
+                st.info(
+                    f"La predicción se encuentra por debajo "
+                    f"del promedio de referencia de "
+                    f"{promedio_historico:.2f} t/ha de la "
+                    f"base de datos del proyecto."
+                )
+
+            else:
+                st.info(
+                    "La predicción coincide con el promedio "
+                    "de referencia de la base de datos."
+                )
+
+            st.caption(
+                "Conversión de la estimación de toneladas "
+                "a kilogramos por hectárea."
             )
 
             st.warning(
