@@ -1911,7 +1911,6 @@ with tab5:
 
 
         st.divider()
-
       
         # Gráficos comparativos en dos columnas
 
@@ -1980,52 +1979,6 @@ with tab5:
             ]
 
             st.bar_chart(rendimiento_mes)
-
-
-        # Gráfico por variedad
-        st.markdown("### 🌿 Rendimiento por variedad")
-
-        rendimiento_variedad = (
-            explorador.groupby("Variedad")["Rendimiento_t_ha"]
-            .mean()
-            .sort_values(ascending=False)
-        )
-
-        st.bar_chart(rendimiento_variedad)
-
-        # Gráfico por tipo de suelo
-        st.markdown("### 🌎 Rendimiento por tipo de suelo")
-
-        rendimiento_suelo = (
-            explorador.groupby("Tipo_suelo")["Rendimiento_t_ha"]
-            .mean()
-            .sort_values(ascending=False)
-        )
-
-        st.bar_chart(rendimiento_suelo)
-
-        # Rendimiento por mes de siembra
-        st.markdown("### 📅 Rendimiento según mes de siembra")
-
-        rendimiento_mes = (
-            explorador.groupby("Mes_siembra")["Rendimiento_t_ha"]
-            .mean()
-            .sort_index()
-        )
-
-        nombres_meses = {
-            1: "Enero", 2: "Febrero", 3: "Marzo",
-            4: "Abril", 5: "Mayo", 6: "Junio",
-            7: "Julio", 8: "Agosto", 9: "Septiembre",
-            10: "Octubre", 11: "Noviembre", 12: "Diciembre"
-        }
-
-        rendimiento_mes.index = [
-            nombres_meses.get(int(mes), str(mes))
-            for mes in rendimiento_mes.index
-        ]
-
-        st.bar_chart(rendimiento_mes)
 
         # Tabla de registros
         st.markdown("### 📋 Registros consultados")
