@@ -725,11 +725,19 @@ def crear_formulario(prefijo):
 
         if mes in [2, 3]:
             st.warning(
-            "⚠️ La base de datos contiene pocos registros "
-            "para el mes de siembra seleccionado. "
-            "La predicción puede tener menor respaldo "
-            "en los datos históricos."
-        )
+                "⚠️ La base de datos contiene pocos registros "
+                "para el mes de siembra seleccionado. "
+                "La predicción puede tener menor respaldo "
+                "en los datos históricos."
+            )
+
+        elif mes in [4, 5, 6, 7, 9, 11, 12]:
+            st.error(
+                "⚠️ La base de datos no contiene registros "
+                "para este mes de siembra. La predicción "
+                "se realiza con información de otros meses "
+                "y debe interpretarse con especial cautela."
+            )            
         
         return pd.DataFrame([{
            "Municipio": municipio,
