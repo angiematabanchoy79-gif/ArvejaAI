@@ -811,63 +811,7 @@ def generar_recomendaciones(datos, rendimiento):
             f"{ficha_siembra['recomendacion']}"
         )
         
-    # 5. Sanidad vegetal
-    sanidad = BASE_CONOCIMIENTO["sanidad_vegetal"]
-
-    for plaga in sanidad["plagas"].values():
-
-        recomendaciones.append(
-            f"**{plaga['nombre']} ({plaga['nombre_cientifico']}):** "
-            f"{plaga['identificacion']}"
-        )
-
-        recomendaciones.append(
-            f"**Daños:** {plaga['danos']}"
-        )
-
-        recomendaciones.append(
-            f"**Monitoreo:** {plaga['monitoreo']}"
-        )
-
-        recomendaciones.append(
-            f"**Manejo integrado:** {plaga['manejo']}"
-        )
-
-        recomendaciones.append(
-            f"**Fuente:** {plaga['fuente']}"
-        )
-
-    for enfermedad in sanidad["enfermedades"].values():
-
-        recomendaciones.append(
-            f"**{enfermedad['nombre']} ({enfermedad['nombre_cientifico']}):** "
-            f"{enfermedad['identificacion']}"
-        )
-
-        recomendaciones.append(
-            f"**Síntomas:** {enfermedad['sintomas']}"
-        )
-
-        recomendaciones.append(
-            f"**Condiciones favorables:** {enfermedad['condiciones_favorables']}"
-        )
-
-        recomendaciones.append(
-            f"**Daños:** {enfermedad['danos']}"
-        )
-
-        recomendaciones.append(
-            f"**Monitoreo:** {enfermedad['monitoreo']}"
-        )
-
-        recomendaciones.append(
-            f"**Manejo integrado:** {enfermedad['manejo']}"
-        )
-
-        recomendaciones.append(
-            f"**Fuente:** {enfermedad['fuente']}"
-        )
-
+   
     # 6. Manejo productivo
     manejo = BASE_CONOCIMIENTO["manejo_productivo"]
 
@@ -1085,6 +1029,88 @@ with tab1:
 
             st.subheader("🌱 Recomendaciones agronómicas")
 
+            # Información sanitaria del cultivo
+            sanidad = BASE_CONOCIMIENTO["sanidad_vegetal"]
+
+            with st.expander("🐛 Manejo integrado de plagas"):
+
+                for plaga in sanidad["plagas"].values():
+
+                    st.markdown(
+                        f"### {plaga['nombre']} "
+                        f"({plaga['nombre_cientifico']})"
+                    )
+
+                    st.write(
+                        "**Identificación:**",
+                        plaga["identificacion"]
+                    )
+
+                    st.write(
+                        "**Daños:**",
+                        plaga["danos"]
+                    )
+
+                    st.write(
+                        "**Monitoreo:**",
+                        plaga["monitoreo"]
+                    )
+
+                    st.write(
+                        "**Manejo integrado:**",
+                        plaga["manejo"]
+                    )
+
+                    st.caption(
+                        f"Fuente: {plaga['fuente']}"
+                    )
+
+                    st.divider()
+
+            with st.expander("🦠 Manejo integrado de enfermedades"):
+
+                for enfermedad in sanidad["enfermedades"].values():
+
+                    st.markdown(
+                        f"### {enfermedad['nombre']} "
+                        f"({enfermedad['nombre_cientifico']})"
+                    )
+
+                    st.write(
+                        "**Identificación:**",
+                        enfermedad["identificacion"]
+                    )
+
+                    st.write(
+                        "**Síntomas:**",
+                        enfermedad["sintomas"]
+                    )
+
+                    st.write(
+                        "**Condiciones favorables:**",
+                        enfermedad["condiciones_favorables"]
+                    )
+
+                    st.write(
+                        "**Daños:**",
+                        enfermedad["danos"]
+                    )
+
+                    st.write(
+                        "**Monitoreo:**",
+                        enfermedad["monitoreo"]
+                    )
+
+                    st.write(
+                        "**Manejo integrado:**",
+                        enfermedad["manejo"]
+                    )
+
+                    st.caption(
+                        f"Fuente: {enfermedad['fuente']}"
+                    )
+
+                    st.divider()
             recomendaciones = generar_recomendaciones(
                 datos,
                 prediccion
@@ -1092,6 +1118,7 @@ with tab1:
 
             for recomendacion in recomendaciones:
                 st.markdown(f"- {recomendacion}")
+                
             # Comparación descriptiva con el conjunto de evaluación
             st.markdown(
                 "### 📊 Referencia del conjunto de evaluación"
