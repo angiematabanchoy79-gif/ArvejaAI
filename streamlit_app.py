@@ -91,7 +91,7 @@ st.caption("Sistema de apoyo a la predicción del rendimiento del cultivo de arv
 # FUNCIONES PARA EXPORTAR RESULTADOS
 # =====================================================
 
-def generar_excel(datos, resultados, titulo):
+def generar_excel(datos, resultados, titulo, caracteristicas=None):
 
     salida = BytesIO()
 
@@ -108,6 +108,14 @@ def generar_excel(datos, resultados, titulo):
             sheet_name="Resultados",
             index=False
         )
+
+        # Hoja adicional de características comparadas
+        if caracteristicas is not None:
+            caracteristicas.to_excel(
+                writer,
+                sheet_name="Características",
+                index=False
+            )
 
         # Mejorar presentación de las hojas
         for hoja in writer.sheets.values():
@@ -126,7 +134,6 @@ def generar_excel(datos, resultados, titulo):
 
     salida.seek(0)
     return salida.getvalue()
-
 
 def generar_pdf(datos, resultados, titulo):
 
@@ -1503,7 +1510,8 @@ with tab2:
             excel_comparacion = generar_excel(
                 datos_comparacion,
                 resultados_comparacion,
-                "Comparación de escenarios"
+                "Comparación de escenarios",
+                caracteristicas=datos_caracteristicas
             )
 
             pdf_comparacion = generar_pdf(
