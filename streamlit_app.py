@@ -583,6 +583,18 @@ except Exception as error:
     st.exception(error)
     st.stop()
 
+# =====================================================
+# 7. CARGAR RENDIMIENTOS DEL CONJUNTO DE EVALUACIÓN
+# =====================================================
+
+try:
+    rendimientos_evaluacion = cargar_rendimientos_evaluacion()
+except Exception as error:
+    st.error(
+        "No fue posible cargar los rendimientos del conjunto de evaluación."
+    )
+    st.exception(error)
+    st.stop()
 
 # =====================================================
 # HISTORIAL TEMPORAL DE PREDICCIONES
