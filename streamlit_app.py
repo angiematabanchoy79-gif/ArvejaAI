@@ -691,36 +691,6 @@ tipos_suelo = [
 ]
 
 # =====================================================
-# 5. ENCABEZADO
-# =====================================================
-
-st.markdown("""
-<div style="
-    background: linear-gradient(110deg, #174D32, #287A48);
-    padding: 28px;
-    border-radius: 16px;
-    margin-bottom: 20px;
-">
-    <h1 style="color:white; margin:0;">
-        🌱 ArvejaAI
-    </h1>
-    <h3 style="color:#E1F0E3; margin-top:8px;">
-        Sistema inteligente de predicción del rendimiento de arveja
-    </h3>
-    <p style="color:#F0F7F1; margin-bottom:0;">
-        Inteligencia artificial aplicada a la agricultura de
-        Ipiales y Pupiales, Nariño.
-    </p>
-</div>
-""", unsafe_allow_html=True)
-
-st.write(
-    "Herramienta basada en Machine Learning para estimar "
-    "el rendimiento del cultivo de arveja a partir de "
-    "características productivas y datos históricos."
-)
-
-# =====================================================
 # 6. FORMULARIO DE PREDICCION
 # =====================================================
 
