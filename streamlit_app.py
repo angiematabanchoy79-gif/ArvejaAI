@@ -507,10 +507,6 @@ try:
             st.success(
                 "Todos los rendimientos son mayores que cero."
             )
-        else:
-            st.success(
-                "Todos los rendimientos son mayores que cero."
-            )
 
     else:
         st.error(
