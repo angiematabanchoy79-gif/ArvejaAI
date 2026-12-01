@@ -731,14 +731,14 @@ def crear_formulario(prefijo):
             "en los datos históricos."
         )
         
-    return pd.DataFrame([{
-        "Municipio": municipio,
-        "Vereda": vereda,
-        "Temporada": temporada,
-        "Variedad": variedad,
-        "Tipo_suelo": tipo_suelo,
-        "Mes_siembra": mes
-    }])
+        return pd.DataFrame([{
+           "Municipio": municipio,
+           "Vereda": vereda,
+           "Temporada": temporada,
+           "Variedad": variedad,
+           "Tipo_suelo": tipo_suelo,
+           "Mes_siembra": mes
+        }])
 
 
 # =====================================================
