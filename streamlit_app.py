@@ -1357,6 +1357,20 @@ with tab2:
                 f"{diferencia:+.2f} t/ha"
             )
 
+            st.markdown("### 🌾 Producción equivalente")
+
+            col_kg1, col_kg2 = st.columns(2)
+
+            col_kg1.metric(
+                "Producción escenario A",
+                f"{pred_A * 1000:,.0f} kg/ha"
+            )
+
+            col_kg2.metric(
+                "Producción escenario B",
+                f"{pred_B * 1000:,.0f} kg/ha"
+            )  
+            
             grafico = pd.DataFrame({
                 "Escenario": ["Escenario A", "Escenario B"],
                 "Rendimiento estimado (t/ha)": [
