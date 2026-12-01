@@ -723,6 +723,14 @@ def crear_formulario(prefijo):
             key=f"{prefijo}_mes"
         )
 
+        if mes in [2, 3]:
+        st.warning(
+            "⚠️ La base de datos contiene pocos registros "
+            "para el mes de siembra seleccionado. "
+            "La predicción puede tener menor respaldo "
+            "en los datos históricos."
+        )
+        
     return pd.DataFrame([{
         "Municipio": municipio,
         "Vereda": vereda,
