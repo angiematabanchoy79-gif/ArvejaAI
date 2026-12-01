@@ -1543,6 +1543,54 @@ with tab3:
 
     st.header("Acerca de ArvejaAI")
 
+        with st.expander("🔎 Diagnóstico de la base de datos"):
+
+        st.markdown("### 📋 Calidad de los datos")
+
+        if duplicados > 0:
+            st.warning(
+                f"Se encontraron {duplicados} registros duplicados."
+            )
+        else:
+            st.success(
+                "La base de datos no contiene registros duplicados."
+            )
+
+        if total_faltantes > 0:
+            st.warning(
+                f"Se encontraron {total_faltantes} datos faltantes."
+            )
+            st.dataframe(
+                faltantes[faltantes > 0]
+            )
+        else:
+            st.success(
+                "La base de datos no contiene datos faltantes."
+            )
+
+        st.divider()
+
+        st.markdown("### 📍 Categorías registradas")
+
+        for columna, valores in categorias.items():
+            st.write(f"**{columna}:**")
+            st.write(valores)
+
+        st.divider()
+
+        st.markdown("### 📊 Revisión del rendimiento histórico")
+
+        st.write("Cantidad de registros:", len(rendimiento))
+        st.write("Rendimiento mínimo:", round(rendimiento.min(), 2), "t/ha")
+        st.write("Rendimiento máximo:", round(rendimiento.max(), 2), "t/ha")
+        st.write("Rendimiento promedio:", round(rendimiento.mean(), 2), "t/ha")
+
+        st.markdown("### Distribución del rendimiento histórico")
+
+        st.bar_chart(
+            rendimiento.value_counts(bins=5).sort_index()
+        )
+            
     st.write("""
     ArvejaAI es un proyecto de inteligencia artificial aplicada a la
     agricultura, enfocado en la estimación del rendimiento del cultivo
