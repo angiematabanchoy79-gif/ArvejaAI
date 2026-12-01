@@ -1028,19 +1028,10 @@ with tab1:
 
             st.markdown("### 🌾 Interpretación del rendimiento")
 
-            col_toneladas, col_kilos = st.columns(2)
-
-            with col_toneladas:
-                st.metric(
-                    "Rendimiento estimado",
-                    f"{prediccion:.2f} t/ha"
-                )
-
-            with col_kilos:
-                st.metric(
-                    "Equivalente en kilogramos",
-                    f"{rendimiento_kg:,.0f} kg/ha"
-                )
+            st.metric(
+                "Producción equivalente",
+                f"{rendimiento_kg:,.0f} kg/ha"
+            )
 
             st.info(
                 f"El modelo estima una producción equivalente a "
