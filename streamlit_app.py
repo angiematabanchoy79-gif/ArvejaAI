@@ -1541,20 +1541,20 @@ with tab2:
 
 with tab3:
 
-        st.header("Acerca de ArvejaAI")
+    st.header("Acerca de ArvejaAI")
 
-        with st.expander("🔎 Diagnóstico de la base de datos"):
+    with st.expander("🔎 Diagnóstico de la base de datos"):
 
-            st.markdown("### 📋 Calidad de los datos")
+        st.markdown("### 📋 Calidad de los datos")
 
-            if duplicados > 0:
-                st.warning(
-                    f"Se encontraron {duplicados} registros duplicados."
-                )
-            else:
-                st.success(
-                    "La base de datos no contiene registros duplicados."
-                )
+        if duplicados > 0:
+            st.warning(
+                f"Se encontraron {duplicados} registros duplicados."
+            )
+        else:
+            st.success(
+                "La base de datos no contiene registros duplicados."
+            )
 
         if total_faltantes > 0:
             st.warning(
