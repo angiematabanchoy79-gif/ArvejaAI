@@ -1742,6 +1742,11 @@ with tab4:
 
     if st.session_state.historial_predicciones:
 
+        st.metric(
+            "📊 Total de predicciones realizadas",
+            len(st.session_state.historial_predicciones)
+        )
+        
         historial = pd.concat(
             st.session_state.historial_predicciones,
             ignore_index=True
