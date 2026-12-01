@@ -83,6 +83,9 @@ hr {
 </style>
 """, unsafe_allow_html=True)
 
+st.title("🌱 ArvejaAI")
+st.caption("Sistema de apoyo a la predicción del rendimiento del cultivo de arveja")
+
 
 # =====================================================
 # FUNCIONES PARA EXPORTAR RESULTADOS
