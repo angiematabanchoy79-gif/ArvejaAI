@@ -1751,9 +1751,9 @@ with tab3:
         ]
     })
 
-     importancia_shap = importancia_shap.sort_values(
-         "Importancia SHAP",
-         ascending=False
+    importancia_shap = importancia_shap.sort_values(
+        "Importancia SHAP",
+        ascending=False
     )
 
     st.bar_chart(
