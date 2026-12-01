@@ -1358,31 +1358,31 @@ with tab2:
 
             diferencia = pred_B - pred_A
 
-           st.markdown("### 📊 Resultados comparativos")
+            st.markdown("### 📊 Resultados comparativos")
 
-           st.caption(
+            st.caption(
                "Resumen de los rendimientos estimados para cada escenario."
-           )
+            )
 
-           col1, col2, col3 = st.columns(3)
+            col1, col2, col3 = st.columns(3)
+ 
+            with col1:
+                st.metric(
+                    "🟢 Escenario A",
+                    f"{pred_A:.2f} t/ha"
+                )
 
-           with col1:
-               st.metric(
-                   "🟢 Escenario A",
-                   f"{pred_A:.2f} t/ha"
-               )
+            with col2:
+                st.metric(
+                    "🌿 Escenario B",
+                    f"{pred_B:.2f} t/ha"
+                )
 
-           with col2:
-               st.metric(
-                   "🌿 Escenario B",
-                   f"{pred_B:.2f} t/ha"
-               )
-
-           with col3:
-               st.metric(
-                   "↔️ Diferencia B - A",
-                   f"{diferencia:+.2f} t/ha"
-               )
+            with col3:
+                st.metric(
+                    "↔️ Diferencia B - A",
+                    f"{diferencia:+.2f} t/ha"
+                )
                 
             st.markdown("### 🌾 Producción equivalente")
 
