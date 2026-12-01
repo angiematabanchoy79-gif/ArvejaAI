@@ -521,10 +521,6 @@ try:
         .value_counts(bins=5)
         .sort_index()
     )
-    else:
-        st.error(
-            "No se encontró la columna Rendimiento_t_ha."
-        )
 
 except Exception as error:
     st.error(
