@@ -533,13 +533,6 @@ except Exception as error:
     st.stop()
 
 
-try:
-    modelo = cargar_modelo()
-except Exception as error:
-    st.error("No fue posible cargar el modelo predictivo.")
-    st.exception(error)
-    st.stop()
-
 # =====================================================
 # 7. CARGAR RENDIMIENTOS DEL CONJUNTO DE EVALUACIÓN
 # =====================================================
