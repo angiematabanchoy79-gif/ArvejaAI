@@ -1608,12 +1608,28 @@ div[data-testid="stButton"] button:hover span {
 
 with tab2:
 
-    st.header("Comparación de escenarios agrícolas")
+    
+    st.markdown("""
+    <div style="
+        background: linear-gradient(120deg, #174D35, #2E8B57);
+        border-radius: 14px;
+        padding: 22px 25px;
+        margin-bottom: 20px;
+    ">
+        <p style="
+            color: #FFFFFF;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin: 0;
+        ">📊 Comparación de escenarios agrícolas</p>
+        <p style="
+            color: #EAF4EC;
+            font-size: 0.95rem;
+            margin: 7px 0 0 0;
+        ">Evalúa diferentes condiciones productivas y compara los rendimientos estimados para el cultivo de arveja.</p>
+    </div>
+    """, unsafe_allow_html=True)
 
-    st.write(
-        "Evalúa dos combinaciones de características productivas "
-        "y compara sus rendimientos estimados."
-    )
 
     colA, colB = st.columns(2)
 
