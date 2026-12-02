@@ -2787,6 +2787,7 @@ with tab5:
 
         col_grafico1, col_grafico2 = st.columns(2)
 
+        
         # Rendimiento por municipio
         with col_grafico1:
             st.markdown("### 📍 Rendimiento por municipio")
@@ -2797,7 +2798,47 @@ with tab5:
                 .sort_values(ascending=False)
             )
 
-            st.bar_chart(rendimiento_municipio)
+            grafico_municipio = rendimiento_municipio.reset_index()
+
+            figura_municipio = px.bar(
+                grafico_municipio,
+                x="Municipio",
+                y="Rendimiento_t_ha",
+                text="Rendimiento_t_ha",
+                color_discrete_sequence=["#174D35"]
+            )
+
+            figura_municipio.update_traces(
+                texttemplate="%{text:.2f} t/ha",
+                textposition="outside",
+                marker_line_width=0
+            )
+
+            figura_municipio.update_layout(
+                plot_bgcolor="#FFFFFF",
+                paper_bgcolor="#FFFFFF",
+                font=dict(
+                    family="Arial",
+                    color="#174D35",
+                    size=12
+                ),
+                xaxis_title="Municipio",
+                yaxis_title="Rendimiento promedio (t/ha)",
+                yaxis=dict(
+                    rangemode="tozero",
+                    gridcolor="#EAF4EC"
+                ),
+                xaxis=dict(showgrid=False),
+                showlegend=False,
+                margin=dict(l=15, r=15, t=35, b=20),
+                height=350
+            )
+
+            st.plotly_chart(
+                figura_municipio,
+                use_container_width=True
+            )
+
 
         # Rendimiento por variedad
         with col_grafico2:
