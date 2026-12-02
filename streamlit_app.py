@@ -1889,6 +1889,7 @@ with tab2:
                 else:
                     st.info("Todas las características cambiaron.")
                     
+            
             grafico = pd.DataFrame({
                 "Escenario": ["Escenario A", "Escenario B"],
                 "Rendimiento estimado (t/ha)": [
@@ -1918,10 +1919,53 @@ with tab2:
             </div>
             """, unsafe_allow_html=True)
 
-            st.bar_chart(
+            import plotly.express as px
+
+            figura = px.bar(
                 grafico,
                 x="Escenario",
-                y="Rendimiento estimado (t/ha)"
+                y="Rendimiento estimado (t/ha)",
+                color="Escenario",
+                color_discrete_map={
+                    "Escenario A": "#174D35",
+                    "Escenario B": "#2E8B57"
+                },
+                text="Rendimiento estimado (t/ha)"
+            )
+
+            figura.update_traces(
+                texttemplate="%{text:.2f} t/ha",
+                textposition="outside",
+                marker_line_width=0
+            )
+
+            figura.update_layout(
+                plot_bgcolor="#FFFFFF",
+                paper_bgcolor="#FFFFFF",
+                font=dict(
+                    family="Arial",
+                    color="#174D35",
+                    size=13
+                ),
+                yaxis=dict(
+                    title="Rendimiento estimado (t/ha)",
+                    rangemode="tozero",
+                    showgrid=True,
+                    gridcolor="#EAF4EC",
+                    zeroline=False
+                ),
+                xaxis=dict(
+                    title="",
+                    showgrid=False
+                ),
+                showlegend=False,
+                margin=dict(l=20, r=20, t=45, b=20),
+                height=400
+            )
+
+            st.plotly_chart(
+                figura,
+                use_container_width=True
             )
 
             st.markdown("""
