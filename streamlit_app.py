@@ -2840,6 +2840,7 @@ with tab5:
             )
 
 
+        
         # Rendimiento por variedad
         with col_grafico2:
             st.markdown("### 🌿 Rendimiento por variedad")
@@ -2850,7 +2851,49 @@ with tab5:
                 .sort_values(ascending=False)
             )
 
-            st.bar_chart(rendimiento_variedad)
+            grafico_variedad = rendimiento_variedad.reset_index()
+
+            figura_variedad = px.bar(
+                grafico_variedad,
+                x="Variedad",
+                y="Rendimiento_t_ha",
+                text="Rendimiento_t_ha",
+                color_discrete_sequence=["#2E8B57"]
+            )
+
+            figura_variedad.update_traces(
+                texttemplate="%{text:.2f} t/ha",
+                textposition="outside",
+                marker_line_width=0
+            )
+
+            figura_variedad.update_layout(
+                plot_bgcolor="#FFFFFF",
+                paper_bgcolor="#FFFFFF",
+                font=dict(
+                    family="Arial",
+                    color="#174D35",
+                    size=12
+                ),
+                xaxis_title="Variedad",
+                yaxis_title="Rendimiento promedio (t/ha)",
+                yaxis=dict(
+                    rangemode="tozero",
+                    gridcolor="#EAF4EC"
+                ),
+                xaxis=dict(
+                    showgrid=False,
+                    tickangle=-25
+                ),
+                showlegend=False,
+                margin=dict(l=15, r=15, t=35, b=45),
+                height=350
+            )
+
+            st.plotly_chart(
+                figura_variedad,
+                use_container_width=True
+            )
 
         st.divider()
 
@@ -2868,6 +2911,7 @@ with tab5:
 
             st.bar_chart(rendimiento_suelo)
 
+        
         # Rendimiento por mes de siembra
         with col_grafico4:
             st.markdown("### 📅 Rendimiento según mes de siembra")
