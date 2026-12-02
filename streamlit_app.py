@@ -2640,9 +2640,53 @@ with tab3:
         ]
     })
 
-    st.bar_chart(
-        influencia_mes.set_index("Mes")["SHAP promedio"],
-        horizontal=True
+    grafico_mes_shap = px.bar(
+        influencia_mes.sort_values(
+            "SHAP promedio",
+            ascending=True
+        ),
+        x="SHAP promedio",
+        y="Mes",
+        orientation="h",
+        text="SHAP promedio",
+        color="SHAP promedio",
+        color_continuous_scale=[
+            [0, "#C65D5D"],
+            [0.5, "#F5F7F5"],
+            [1, "#2E8B57"]
+        ],
+        title="Contribución SHAP según el mes de siembra"
+    )
+
+    grafico_mes_shap.update_traces(
+        texttemplate="%{text:.3f}",
+        textposition="outside",
+        cliponaxis=False
+    )
+
+    grafico_mes_shap.update_layout(
+        plot_bgcolor="#FFFFFF",
+        paper_bgcolor="#FFFFFF",
+        font=dict(color="#26372D"),
+        title_font=dict(size=17, color="#174D35"),
+        xaxis_title="Valor SHAP promedio",
+        yaxis_title="",
+        xaxis=dict(
+            zeroline=True,
+            zerolinecolor="#174D35",
+            zerolinewidth=2,
+            showgrid=True,
+            gridcolor="#EAF4EC"
+        ),
+        yaxis=dict(showgrid=False),
+        coloraxis_showscale=False,
+        margin=dict(l=10, r=55, t=55, b=40),
+        height=350
+    )
+
+    st.plotly_chart(
+        grafico_mes_shap,
+        use_container_width=True
     )
 
     st.dataframe(
