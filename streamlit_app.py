@@ -2546,14 +2546,28 @@ with tab3:
     </div>
     """, unsafe_allow_html=True)
 
-    st.write("""
-    El análisis SHAP (SHapley Additive exPlanations) permite
-    interpretar cómo contribuyen las variables predictoras
-    a las estimaciones realizadas por el modelo.
-
-    Los resultados permiten identificar qué variables tuvieron
-    mayor influencia en las predicciones del conjunto evaluado.
-    """)
+    st.markdown("""
+    <div style="
+        background-color: #EAF4EC;
+        border-left: 5px solid #2E8B57;
+        padding: 16px 20px;
+        border-radius: 10px;
+        margin-bottom: 22px;
+    ">
+        <p style="
+            color: #26372D;
+            font-size: 0.95rem;
+            margin: 0;
+            line-height: 1.6;
+        ">
+            El análisis SHAP (SHapley Additive exPlanations)
+            permite interpretar cómo contribuyen las variables
+            predictoras a las estimaciones realizadas por el modelo.
+            Sus resultados permiten identificar cuáles tuvieron
+            mayor influencia en las predicciones del conjunto evaluado.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 
     st.markdown("#### 📊 Importancia de las variables predictoras")
 
