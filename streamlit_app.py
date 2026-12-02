@@ -1833,7 +1833,7 @@ with tab2:
             ) 
 
             # Identificar variables modificadas
-                        st.markdown("""
+            st.markdown("""
             <div style="
                 background-color: #EAF4EC;
                 border-left: 5px solid #2E8B57;
