@@ -3297,10 +3297,33 @@ with tab4:
                 st.rerun()
 
     else:
-        st.info(
-            "Todavía no hay predicciones registradas. "
-            "Realiza una predicción individual para comenzar."
-        )
+        st.markdown("""
+        <div style="
+            background-color: #EAF4EC;
+            border: 1px solid #DCE8DE;
+            border-left: 5px solid #2E8B57;
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin: 20px 0;
+        ">
+            <p style="
+                color: #174D35;
+                font-size: 1rem;
+                font-weight: 700;
+                margin: 0 0 6px 0;
+            ">
+                📋 Historial vacío
+            </p>
+            <p style="
+                color: #26372D;
+                font-size: 0.92rem;
+                margin: 0;
+            ">
+                Todavía no hay predicciones registradas.
+                Realiza una predicción individual para comenzar.
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
 
 
 # =====================================================
