@@ -3850,7 +3850,30 @@ with tab5:
 
 
         # Tabla de registros
-        st.markdown("### 📋 Registros consultados")
+        st.markdown("""
+        <div style="
+            background-color: #EAF4EC;
+            border-left: 4px solid #2E8B57;
+            padding: 11px 16px;
+            border-radius: 9px;
+            margin: 20px 0 12px 0;
+        ">
+            <h4 style="
+                color: #174D35;
+                margin: 0;
+                font-size: 1rem;
+            ">
+                📋 Registros consultados
+            </h4>
+            <p style="
+                color: #557363;
+                font-size: 0.85rem;
+                margin: 4px 0 0 0;
+            ">
+                Datos correspondientes a los filtros seleccionados.
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
 
         st.dataframe(
             explorador,
