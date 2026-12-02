@@ -3124,11 +3124,34 @@ with tab4:
 
     if st.session_state.historial_predicciones:
 
-        
-        st.metric(
-            "📊 Total de predicciones realizadas",
-            len(st.session_state.historial_predicciones)
-        )
+        st.markdown(f"""
+        <div style="
+            background-color: #FFFFFF;
+            border: 1px solid #DCE8DE;
+            border-left: 5px solid #2E8B57;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin: 15px 0 22px 0;
+            box-shadow: 0 2px 7px rgba(23, 77, 53, 0.05);
+        ">
+            <p style="
+                color: #587060;
+                font-size: 0.9rem;
+                font-weight: 600;
+                margin: 0;
+            ">
+                📊 Total de predicciones realizadas
+            </p>
+            <p style="
+                color: #174D35;
+                font-size: 2rem;
+                font-weight: 700;
+                margin: 5px 0 0 0;
+            ">
+                {len(st.session_state.historial_predicciones)}
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
 
         historial = pd.concat(
             st.session_state.historial_predicciones,
