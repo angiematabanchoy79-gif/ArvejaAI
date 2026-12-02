@@ -234,6 +234,9 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
+st.markdown("<h1 style='color:green;'>PRUEBA ARVEJAAI</h1>", unsafe_allow_html=True)
+st.write("PRUEBA DE STREAMLIT")
+
 
 # =====================================================
 # FUNCIONES PARA EXPORTAR RESULTADOS
