@@ -157,80 +157,14 @@ hr {
 
 st.markdown("""
 <div style="
-    background: linear-gradient(120deg, #174D35 0%, #2E8B57 100%);
-    padding: 30px 32px;
-    border-radius: 16px;
-    margin-bottom: 25px;
-    box-shadow: 0 4px 12px rgba(23, 77, 53, 0.12);
+    background-color: #174D35;
+    padding: 30px;
+    border-radius: 15px;
+    color: white;
 ">
-
-    <div style="
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        margin-bottom: 14px;
-    ">
-        <div style="
-            background: rgba(255,255,255,0.16);
-            border-radius: 12px;
-            padding: 10px 14px;
-            font-size: 30px;
-        ">🌱</div>
-
-        <div>
-            <h1 style="
-                color: white;
-                margin: 0;
-                font-size: 2.4rem;
-                letter-spacing: -1px;
-            ">ArvejaAI</h1>
-
-            <p style="
-                color: #D6EBDD;
-                margin: 2px 0 0 0;
-                font-size: 0.75rem;
-                letter-spacing: 2px;
-                font-weight: 600;
-            ">AGRICULTURA INTELIGENTE</p>
-        </div>
-    </div>
-
-    <h2 style="
-        color: white;
-        font-size: 1.35rem;
-        margin: 12px 0 7px 0;
-        font-weight: 600;
-    ">
-        Sistema de estimación del rendimiento agrícola
-    </h2>
-
-    <p style="
-        color: #E5F2E8;
-        font-size: 0.98rem;
-        margin: 0;
-    ">
-        Cultivo de arveja | Ipiales y Pupiales, Nariño, Colombia
-    </p>
-
-    <div style="margin-top: 17px;">
-        <span style="
-            background: rgba(255,255,255,0.16);
-            color: white;
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 0.78rem;
-            margin-right: 7px;
-        ">Machine Learning</span>
-
-        <span style="
-            background: rgba(255,255,255,0.16);
-            color: white;
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 0.78rem;
-        ">Análisis agrícola</span>
-    </div>
-
+    <h1 style="color: white;">🌱 ArvejaAI</h1>
+    <h3 style="color: white;">Sistema de estimación del rendimiento agrícola</h3>
+    <p style="color: white;">Ipiales y Pupiales, Nariño, Colombia</p>
 </div>
 """, unsafe_allow_html=True)
 
