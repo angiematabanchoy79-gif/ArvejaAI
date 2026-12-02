@@ -2954,6 +2954,7 @@ with tab5:
             )
 
         
+        
         # Rendimiento por mes de siembra
         with col_grafico4:
             st.markdown("### 📅 Rendimiento según mes de siembra")
@@ -2976,7 +2977,54 @@ with tab5:
                 for mes in rendimiento_mes.index
             ]
 
-            st.bar_chart(rendimiento_mes)
+            grafico_mes = rendimiento_mes.reset_index()
+            grafico_mes.columns = [
+                "Mes de siembra",
+                "Rendimiento_t_ha"
+            ]
+
+            figura_mes = px.bar(
+                grafico_mes,
+                x="Mes de siembra",
+                y="Rendimiento_t_ha",
+                text="Rendimiento_t_ha",
+                color_discrete_sequence=["#2E8B57"]
+            )
+
+            figura_mes.update_traces(
+                texttemplate="%{text:.2f} t/ha",
+                textposition="outside",
+                marker_line_width=0
+            )
+
+            figura_mes.update_layout(
+                plot_bgcolor="#FFFFFF",
+                paper_bgcolor="#FFFFFF",
+                font=dict(
+                    family="Arial",
+                    color="#174D35",
+                    size=11
+                ),
+                xaxis_title="Mes de siembra",
+                yaxis_title="Rendimiento promedio (t/ha)",
+                yaxis=dict(
+                    rangemode="tozero",
+                    gridcolor="#EAF4EC"
+                ),
+                xaxis=dict(
+                    showgrid=False,
+                    tickangle=-35
+                ),
+                showlegend=False,
+                margin=dict(l=15, r=15, t=35, b=65),
+                height=350
+            )
+
+            st.plotly_chart(
+                figura_mes,
+                use_container_width=True
+            )
+
 
         # Tabla de registros
         st.markdown("### 📋 Registros consultados")
