@@ -173,6 +173,36 @@ st.markdown("""
 ">
     🌱 Cultivo de arveja &nbsp; | &nbsp; 📍 Ipiales y Pupiales, Nariño, Colombia
 </p>
+<div style="margin-top: 20px;">
+
+    <span style="
+        background: rgba(255,255,255,0.16);
+        color: white;
+        padding: 7px 13px;
+        border-radius: 20px;
+        font-size: 0.80rem;
+        margin-right: 8px;
+    ">🌱 Cultivo de arveja</span>
+
+    <span style="
+        background: rgba(255,255,255,0.16);
+        color: white;
+        padding: 7px 13px;
+        border-radius: 20px;
+        font-size: 0.80rem;
+        margin-right: 8px;
+    ">🤖 Inteligencia artificial</span>
+
+    <span style="
+        background: rgba(255,255,255,0.16);
+        color: white;
+        padding: 7px 13px;
+        border-radius: 20px;
+        font-size: 0.80rem;
+    ">📊 Análisis de datos</span>
+
+</div>
+
 </div>
 """, unsafe_allow_html=True)
 
