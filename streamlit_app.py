@@ -2234,7 +2234,22 @@ with tab3:
     del cultivo y el establecimiento de la siembra.
     """)
 
-    st.markdown("### 🤖 Modelo de Machine Learning")
+        st.markdown("""
+    <div style="
+        background-color: #EAF4EC;
+        border-left: 5px solid #2E8B57;
+        border-radius: 8px;
+        padding: 10px 15px;
+        margin: 18px 0 12px 0;
+    ">
+        <p style="
+            color: #174D35;
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin: 0;
+        ">🤖 Modelo de Machine Learning</p>
+    </div>
+    """, unsafe_allow_html=True)
 
     st.info(
         "ArvejaAI utiliza Gradient Boosting Regressor, "
