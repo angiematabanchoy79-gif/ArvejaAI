@@ -2113,9 +2113,30 @@ with tab2:
 # =====================================================
 
 
+
 with tab3:
 
-    st.header("Acerca de ArvejaAI")
+    st.markdown("""
+    <div style="
+        background: linear-gradient(120deg, #174D35, #2E8B57);
+        border-radius: 14px;
+        padding: 22px 25px;
+        margin-bottom: 20px;
+    ">
+        <p style="
+            color: #FFFFFF;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin: 0;
+        ">🌱 Acerca de ArvejaAI</p>
+        <p style="
+            color: #EAF4EC;
+            font-size: 0.95rem;
+            margin: 7px 0 0 0;
+        ">Inteligencia artificial aplicada a la estimación del rendimiento del cultivo de arveja en Ipiales y Pupiales, Nariño.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
 
     with st.expander("🔎 Diagnóstico de la base de datos"):
 
