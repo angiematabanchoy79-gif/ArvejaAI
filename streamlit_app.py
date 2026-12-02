@@ -653,7 +653,6 @@ tipos_suelo = [
 # =====================================================
 
 def crear_formulario(prefijo):
-
 st.markdown("""
 <div style="
     background-color: #EAF4EC;
