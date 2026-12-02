@@ -1004,16 +1004,38 @@ div[data-testid="stButton"] button:hover span {
                 )
 
                 
+            
             # Escala visual del rendimiento
-            st.markdown("### 📈 Escala visual del rendimiento")
+            st.markdown("""
+            <div style="
+                background-color: #EAF4EC;
+                border-left: 5px solid #2E8B57;
+                border-radius: 10px;
+                padding: 12px 18px;
+                margin: 18px 0 12px 0;
+            ">
+                <p style="
+                    color: #174D35;
+                    font-size: 1.1rem;
+                    font-weight: 700;
+                    margin: 0;
+                ">📈 Escala visual del rendimiento</p>
+                <p style="
+                    color: #557363;
+                    font-size: 0.85rem;
+                    margin: 4px 0 0 0;
+                ">Representación del resultado estimado en toneladas por hectárea</p>
+            </div>
+            """, unsafe_allow_html=True)
 
             escala_maxima = 10.0
-            
+
             st.caption(
                 "Escala visual de 0 a 10 t/ha. "
                 "La barra facilita la lectura del resultado, "
                 "pero no representa una clasificación agronómica."
             )
+
             valor_visual = min(
                 max(prediccion, 0),
                 escala_maxima
@@ -1026,14 +1048,21 @@ div[data-testid="stButton"] button:hover span {
                 <div style="
                     width: 100%;
                     background-color: #DCE8DE;
-                    border-radius: 10px;
-                    height: 22px;
+                    border-radius: 12px;
+                    height: 24px;
                     overflow: hidden;
+                    margin: 10px 0 5px 0;
                 ">
                     <div style="
                         width: {porcentaje:.2f}%;
-                        background-color: #287A48;
-                        height: 22px;
+                        background: linear-gradient(
+                            90deg,
+                            #174D35,
+                            #2E8B57
+                        );
+                        height: 24px;
+                        border-radius: 12px;
+                        transition: width 0.5s ease;
                     "></div>
                 </div>
                 """,
@@ -1046,7 +1075,13 @@ div[data-testid="stButton"] button:hover span {
                 st.caption("0 t/ha")
 
             with col_escala2:
-                st.caption("10 t/ha")
+                st.markdown(
+                    "<div style='text-align: right;'>"
+                    "<span style='color: #557363; font-size: 0.85rem;'>"
+                    "10 t/ha"
+                    "</span></div>",
+                    unsafe_allow_html=True
+                )
 
             
             # Conversión del rendimiento a kg/ha
