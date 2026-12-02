@@ -2998,27 +2998,41 @@ with tab3:
         hide_index=True
     )
 
-    st.markdown("#### ⚠️ Consideraciones metodológicas")
-
-    st.warning("""
-    El análisis SHAP se calculó sobre el modelo de validación,
-    entrenado con 96 registros y evaluado con 24 registros
-    de prueba mediante una división cronológica.
-
-    Estos resultados no corresponden directamente al modelo
-    final de la aplicación, que fue entrenado con los 120
-    registros disponibles.
-
-    Los valores SHAP representan contribuciones del modelo
-    a sus predicciones; no demuestran relaciones causales
-    ni permiten afirmar que una característica produzca
-    por sí misma un aumento o disminución del rendimiento.
-
-    Algunas categorías tienen pocos registros en el conjunto
-    de prueba. Por ello, sus resultados deben interpretarse
-    con precaución y no como recomendaciones agronómicas
-    definitivas.
-    """)
+    st.markdown("""
+    <div style="
+        background-color: #FFF8E8;
+        border-left: 5px solid #D69E36;
+        border-radius: 10px;
+        padding: 16px 20px;
+        margin: 22px 0 15px 0;
+    ">
+        <h4 style="color: #805B16; margin-top: 0;">
+            ⚠️ Consideraciones metodológicas
+        </h4>
+        <p style="color: #4A4030; line-height: 1.6;">
+            El análisis SHAP se calculó sobre el modelo de validación,
+            entrenado con 96 registros y evaluado con 24 registros
+            de prueba mediante una división cronológica.
+        </p>
+        <p style="color: #4A4030; line-height: 1.6;">
+            Estos resultados no corresponden directamente al modelo
+            final de la aplicación, que fue entrenado con los 120
+            registros disponibles.
+        </p>
+        <p style="color: #4A4030; line-height: 1.6;">
+            Los valores SHAP representan contribuciones del modelo
+            a sus predicciones; no demuestran relaciones causales
+            ni permiten afirmar que una característica produzca
+            por sí misma un aumento o disminución del rendimiento.
+        </p>
+        <p style="color: #4A4030; line-height: 1.6; margin-bottom: 0;">
+            Algunas categorías tienen pocos registros en el conjunto
+            de prueba. Por ello, sus resultados deben interpretarse
+            con precaución y no como recomendaciones agronómicas
+            definitivas.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 
     st.caption(
         "Fuente: análisis SHAP de ArvejaAI. "
