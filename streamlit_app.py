@@ -906,7 +906,7 @@ with tab1:
 <style>
 div[data-testid="stButton"] button {
     background-color: #174D35 !important;
-    color: white !important;
+    color: #FFFFFF !important;
     border: 1px solid #174D35 !important;
     border-radius: 10px !important;
     font-weight: 700 !important;
