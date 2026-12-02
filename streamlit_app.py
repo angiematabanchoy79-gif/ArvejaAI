@@ -3,6 +3,7 @@ import streamlit as st
 import pandas as pd
 import joblib
 import plotly.express as px
+import shap
 from io import BytesIO
 from datetime import datetime
 
