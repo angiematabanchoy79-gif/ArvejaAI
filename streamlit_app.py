@@ -2559,9 +2559,45 @@ with tab3:
         ascending=False
     )
 
-    st.bar_chart(
-        importancia_shap.set_index("Variable"),
-        horizontal=True
+        grafico_shap = px.bar(
+        importancia_shap.sort_values(
+            "Importancia SHAP",
+            ascending=True
+        ),
+        x="Importancia SHAP",
+        y="Variable",
+        orientation="h",
+        text="Importancia SHAP",
+        color_discrete_sequence=["#2E8B57"],
+        title="Importancia global de las variables"
+    )
+
+    grafico_shap.update_traces(
+        texttemplate="%{text:.3f}",
+        textposition="outside",
+        cliponaxis=False
+    )
+
+    grafico_shap.update_layout(
+        plot_bgcolor="#FFFFFF",
+        paper_bgcolor="#FFFFFF",
+        font=dict(color="#26372D"),
+        title_font=dict(size=17, color="#174D35"),
+        xaxis_title="Importancia SHAP promedio",
+        yaxis_title="",
+        xaxis=dict(
+            showgrid=True,
+            gridcolor="#EAF4EC",
+            zeroline=False
+        ),
+        yaxis=dict(showgrid=False),
+        margin=dict(l=10, r=55, t=55, b=40),
+        height=400
+    )
+
+    st.plotly_chart(
+        grafico_shap,
+        use_container_width=True
     )
 
     st.dataframe(
