@@ -1833,7 +1833,27 @@ with tab2:
             ) 
 
             # Identificar variables modificadas
-            st.markdown("### 🔍 Análisis de los cambios")
+                        st.markdown("""
+            <div style="
+                background-color: #EAF4EC;
+                border-left: 5px solid #2E8B57;
+                border-radius: 10px;
+                padding: 12px 18px;
+                margin: 20px 0 12px 0;
+            ">
+                <p style="
+                    color: #174D35;
+                    font-size: 1.1rem;
+                    font-weight: 700;
+                    margin: 0;
+                ">🔍 Análisis de los cambios</p>
+                <p style="
+                    color: #557363;
+                    font-size: 0.85rem;
+                    margin: 4px 0 0 0;
+                ">Identificación de las características que cambiaron y las que permanecieron iguales</p>
+            </div>
+            """, unsafe_allow_html=True)
 
             variables_cambiadas = []
             variables_iguales = []
