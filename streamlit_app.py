@@ -1997,7 +1997,27 @@ with tab2:
                 ]
             })
 
-            st.markdown("### 📥 Descargar informe comparativo")
+            st.markdown("""
+            <div style="
+                background-color: #EAF4EC;
+                border-left: 5px solid #2E8B57;
+                border-radius: 10px;
+                padding: 12px 18px;
+                margin: 20px 0 12px 0;
+            ">
+                <p style="
+                    color: #174D35;
+                    font-size: 1.1rem;
+                    font-weight: 700;
+                    margin: 0;
+                ">📥 Descargar informe comparativo</p>
+                <p style="
+                    color: #557363;
+                    font-size: 0.85rem;
+                    margin: 4px 0 0 0;
+                ">Exporta los resultados y las características de ambos escenarios en formato Excel o PDF</p>
+            </div>
+            """, unsafe_allow_html=True)
 
             # Incorporar características al informe
             datos_caracteristicas = tabla_caracteristicas.copy()
