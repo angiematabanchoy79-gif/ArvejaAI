@@ -3692,7 +3692,23 @@ with tab5:
         
         # Rendimiento por tipo de suelo
         with col_grafico3:
-            st.markdown("### 🌎 Rendimiento por tipo de suelo")
+            st.markdown("""
+            <div style="
+                background-color: #EAF4EC;
+                border-left: 4px solid #2E8B57;
+                padding: 10px 14px;
+                border-radius: 9px;
+                margin-bottom: 12px;
+            ">
+                <h4 style="
+                    color: #174D35;
+                    margin: 0;
+                    font-size: 0.95rem;
+                ">
+                    🌎 Rendimiento por tipo de suelo
+                </h4>
+            </div>
+            """, unsafe_allow_html=True)
 
             rendimiento_suelo = (
                 explorador.groupby("Tipo_suelo")["Rendimiento_t_ha"]
