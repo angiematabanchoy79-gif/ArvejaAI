@@ -1409,8 +1409,29 @@ div[data-testid="stButton"] button:hover span {
             )
 
 
+            
             # Resumen de las características ingresadas
-            st.markdown("### 📋 Resumen del cultivo")
+            st.markdown("""
+            <div style="
+                background-color: #EAF4EC;
+                border-left: 5px solid #2E8B57;
+                border-radius: 10px;
+                padding: 12px 18px;
+                margin: 20px 0 12px 0;
+            ">
+                <p style="
+                    color: #174D35;
+                    font-size: 1.1rem;
+                    font-weight: 700;
+                    margin: 0;
+                ">📋 Resumen del cultivo</p>
+                <p style="
+                    color: #557363;
+                    font-size: 0.85rem;
+                    margin: 4px 0 0 0;
+                ">Características utilizadas para generar la predicción</p>
+            </div>
+            """, unsafe_allow_html=True)
 
             resumen = datos.copy()
 
@@ -1430,6 +1451,7 @@ div[data-testid="stButton"] button:hover span {
                 use_container_width=True,
                 hide_index=True
             )
+
 
             # Advertencia metodológica
             st.info(
