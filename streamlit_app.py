@@ -4,6 +4,7 @@ import pandas as pd
 import joblib
 import plotly.express as px
 import shap
+st.write("Versión de SHAP:", shap.__version__)
 from io import BytesIO
 from datetime import datetime
 
