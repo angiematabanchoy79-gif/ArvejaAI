@@ -2559,7 +2559,7 @@ with tab3:
         ascending=False
     )
 
-        grafico_shap = px.bar(
+    grafico_shap = px.bar(
         importancia_shap.sort_values(
             "Importancia SHAP",
             ascending=True
