@@ -1330,19 +1330,52 @@ div[data-testid="stButton"] button:hover span {
 
                     st.divider()
                     
-            # Comparación descriptiva con el conjunto de evaluación
-            st.markdown(
-                "### 📊 Referencia del conjunto de evaluación"
-            )
             
+            # Comparación descriptiva con el conjunto de evaluación
+            st.markdown("""
+            <div style="
+                background-color: #EAF4EC;
+                border-left: 5px solid #2E8B57;
+                border-radius: 10px;
+                padding: 12px 18px;
+                margin: 20px 0 12px 0;
+            ">
+                <p style="
+                    color: #174D35;
+                    font-size: 1.1rem;
+                    font-weight: 700;
+                    margin: 0;
+                ">📊 Referencia del conjunto de evaluación</p>
+                <p style="
+                    color: #557363;
+                    font-size: 0.85rem;
+                    margin: 4px 0 0 0;
+                ">Comparación descriptiva con los registros utilizados para evaluar el modelo</p>
+            </div>
+            """, unsafe_allow_html=True)
+
             st.caption(
                 "Este apartado compara la predicción con los valores "
                 "observados en los datos de evaluación del modelo. "
                 "No indica si el rendimiento es bueno o malo."
             )
-            
+
             limite_inferior = rendimientos_evaluacion.min()
             limite_superior = rendimientos_evaluacion.max()
+
+            col_rango1, col_rango2 = st.columns(2)
+
+            with col_rango1:
+                st.metric(
+                    label="Límite inferior observado",
+                    value=f"{limite_inferior:.2f} t/ha"
+                )
+
+            with col_rango2:
+                st.metric(
+                    label="Límite superior observado",
+                    value=f"{limite_superior:.2f} t/ha"
+                )
 
             st.write(
                 f"En el conjunto de evaluación utilizado para revisar "
@@ -1374,6 +1407,7 @@ div[data-testid="stButton"] button:hover span {
                 "de evaluación. No representa un intervalo de confianza, "
                 "un rendimiento óptimo ni un límite biológico del cultivo."
             )
+
 
             # Resumen de las características ingresadas
             st.markdown("### 📋 Resumen del cultivo")
