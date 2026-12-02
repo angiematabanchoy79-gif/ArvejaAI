@@ -3376,14 +3376,37 @@ with tab5:
     </div>
     """, unsafe_allow_html=True)
 
-    st.warning(
-        "⚠️ Los registros de esta base de datos fueron "
-        "organizados a partir de información reportada sobre "
-        "variedades y algunos datos históricos, y posteriormente "
-        "adaptados para fines académicos y experimentales. "
-        "No constituyen una muestra completa ni mediciones "
-        "directas de todos los productores de la región."
-    )
+    st.markdown("""
+    <div style="
+        background-color: #FFF8E8;
+        border: 1px solid #F0DDAA;
+        border-left: 5px solid #D69E36;
+        border-radius: 10px;
+        padding: 14px 18px;
+        margin: 15px 0 22px 0;
+    ">
+        <p style="
+            color: #795817;
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin: 0 0 6px 0;
+        ">
+            ⚠️ Consideración sobre los datos
+        </p>
+        <p style="
+            color: #5F5135;
+            font-size: 0.88rem;
+            margin: 0;
+        ">
+            Los registros de esta base de datos fueron organizados
+            a partir de información reportada sobre variedades y
+            algunos datos históricos, y posteriormente adaptados
+            para fines académicos y experimentales. No constituyen
+            una muestra completa ni mediciones directas de todos
+            los productores de la región.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 
     # Copia de la base de datos
     explorador = datos_historicos.copy()
