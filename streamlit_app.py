@@ -2522,7 +2522,29 @@ with tab3:
 
     st.divider()
 
-    st.markdown("### 🔬 Interpretabilidad del modelo: análisis SHAP")
+    st.markdown("""
+    <div style="
+        background: linear-gradient(120deg, #174D35, #2E8B57);
+        padding: 18px 24px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+    ">
+        <h3 style="
+            color: #FFFFFF;
+            margin: 0;
+            font-size: 1.25rem;
+        ">
+            🔬 Interpretabilidad del modelo
+        </h3>
+        <p style="
+            color: #E5F2E8;
+            margin: 6px 0 0 0;
+            font-size: 0.9rem;
+        ">
+            Análisis SHAP de las variables predictoras
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 
     st.write("""
     El análisis SHAP (SHapley Additive exPlanations) permite
