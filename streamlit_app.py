@@ -3227,7 +3227,24 @@ with tab4:
             use_container_width=True
         )
 
-
+        st.markdown("""
+        <div style="
+            background-color: #EAF4EC;
+            border-left: 4px solid #2E8B57;
+            padding: 11px 16px;
+            border-radius: 9px;
+            margin: 18px 0 12px 0;
+        ">
+            <h4 style="
+                color: #174D35;
+                margin: 0;
+                font-size: 1rem;
+            ">
+                📋 Registro de predicciones
+            </h4>
+        </div>
+        """, unsafe_allow_html=True)
+        
         st.dataframe(
             historial,
             use_container_width=True,
