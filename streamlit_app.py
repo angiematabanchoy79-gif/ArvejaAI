@@ -3332,13 +3332,49 @@ with tab4:
 
 with tab5:
 
-    st.markdown("## 🌱 Explorador agrícola")
+    st.markdown("""
+    <div style="
+        background: linear-gradient(120deg, #174D35, #2E8B57);
+        padding: 18px 24px;
+        border-radius: 12px;
+        margin-bottom: 18px;
+    ">
+        <h3 style="
+            color: #FFFFFF;
+            margin: 0;
+            font-size: 1.25rem;
+        ">
+            🌱 Explorador agrícola
+        </h3>
+        <p style="
+            color: #E5F2E8;
+            margin: 6px 0 0 0;
+            font-size: 0.9rem;
+        ">
+            Consulta y análisis de los registros productivos de arveja
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 
-    st.write(
-        "Explora los registros de producción de arveja, "
-        "consulta indicadores y compara las características "
-        "productivas de los cultivos."
-    )
+    st.markdown("""
+    <div style="
+        background-color: #EAF4EC;
+        border-left: 5px solid #2E8B57;
+        padding: 14px 18px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    ">
+        <p style="
+            color: #26372D;
+            margin: 0;
+            font-size: 0.92rem;
+        ">
+            Explora los registros de producción de arveja,
+            consulta indicadores y compara las características
+            productivas de los cultivos.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 
     st.warning(
         "⚠️ Los registros de esta base de datos fueron "
