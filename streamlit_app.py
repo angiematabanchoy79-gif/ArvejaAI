@@ -2676,7 +2676,13 @@ with tab3:
       de cero en este análisis.
     """)
 
-    st.markdown("#### 📅 Influencia del mes de siembra")
+    st.markdown("""
+    <div style="background-color: #EAF4EC; border-left: 4px solid #2E8B57; padding: 11px 16px; border-radius: 9px; margin: 18px 0 12px 0;">
+        <h4 style="color: #174D35; margin: 0; font-size: 1rem;">
+            📅 Influencia del mes de siembra
+        </h4>
+    </div>
+    """, unsafe_allow_html=True)
 
     influencia_mes = pd.DataFrame({
         "Mes": [
