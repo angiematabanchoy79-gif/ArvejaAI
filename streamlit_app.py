@@ -2341,7 +2341,22 @@ with tab3:
         "agrícola y no sustituye la evaluación técnica en campo."
     )
 
-    st.markdown("### 📋 Variables predictoras")
+    st.markdown("""
+    <div style="
+        background-color: #EAF4EC;
+        border-left: 5px solid #2E8B57;
+        border-radius: 8px;
+        padding: 10px 15px;
+        margin: 18px 0 12px 0;
+    ">
+        <p style="
+            color: #174D35;
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin: 0;
+        ">📋 Variables predictoras del modelo</p>
+    </div>
+    """, unsafe_allow_html=True)
 
     st.write("""
     El modelo utiliza seis variables de entrada que describen
