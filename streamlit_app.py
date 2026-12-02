@@ -2775,7 +2775,13 @@ with tab3:
         hide_index=True
     )
 
-    st.markdown("#### 🌱 Influencia del tipo de suelo")
+    st.markdown("""
+    <div style="background-color: #EAF4EC; border-left: 4px solid #2E8B57; padding: 11px 16px; border-radius: 9px; margin: 18px 0 12px 0;">
+        <h4 style="color: #174D35; margin: 0; font-size: 1rem;">
+            🌱 Influencia del tipo de suelo
+        </h4>
+    </div>
+    """, unsafe_allow_html=True)
 
     influencia_suelo = pd.DataFrame({
         "Tipo de suelo": [
@@ -2850,7 +2856,13 @@ with tab3:
         hide_index=True
     )
 
-    st.markdown("#### 🌿 Influencia de la variedad")
+    st.markdown("""
+    <div style="background-color: #EAF4EC; border-left: 4px solid #2E8B57; padding: 11px 16px; border-radius: 9px; margin: 18px 0 12px 0;">
+        <h4 style="color: #174D35; margin: 0; font-size: 1rem;">
+            🌿 Influencia de la variedad
+        </h4>
+    </div>
+    """, unsafe_allow_html=True)
 
     influencia_variedad = pd.DataFrame({
         "Variedad": [
@@ -2927,7 +2939,13 @@ with tab3:
         hide_index=True
     )
 
-    st.markdown("#### 📆 Influencia de la temporada")
+    st.markdown("""
+    <div style="background-color: #EAF4EC; border-left: 4px solid #2E8B57; padding: 11px 16px; border-radius: 9px; margin: 18px 0 12px 0;">
+        <h4 style="color: #174D35; margin: 0; font-size: 1rem;">
+            📆 Influencia de la temporada
+        </h4>
+    </div>
+    """, unsafe_allow_html=True)
 
     influencia_temporada = pd.DataFrame({
         "Temporada": [
