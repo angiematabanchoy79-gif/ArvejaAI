@@ -3251,7 +3251,23 @@ with tab4:
             hide_index=True
         )
 
-        st.markdown("### 📥 Descargar historial")
+        st.markdown("""
+        <div style="
+            background-color: #EAF4EC;
+            border-left: 4px solid #2E8B57;
+            padding: 11px 16px;
+            border-radius: 9px;
+            margin: 20px 0 12px 0;
+        ">
+            <h4 style="
+                color: #174D35;
+                margin: 0;
+                font-size: 1rem;
+            ">
+                📥 Descargar historial
+            </h4>
+        </div>
+        """, unsafe_allow_html=True) 
 
         archivo_excel = generar_excel(
             historial,
