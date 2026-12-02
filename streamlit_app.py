@@ -3617,7 +3617,23 @@ with tab5:
         
         # Rendimiento por variedad
         with col_grafico2:
-            st.markdown("### 🌿 Rendimiento por variedad")
+            st.markdown("""
+            <div style="
+                background-color: #EAF4EC;
+                border-left: 4px solid #2E8B57;
+                padding: 10px 14px;
+                border-radius: 9px;
+                margin-bottom: 12px;
+            ">
+                <h4 style="
+                    color: #174D35;
+                    margin: 0;
+                    font-size: 0.95rem;
+                ">
+                    🌿 Rendimiento por variedad
+                </h4>
+            </div>
+            """, unsafe_allow_html=True)
 
             rendimiento_variedad = (
                 explorador.groupby("Variedad")["Rendimiento_t_ha"]
