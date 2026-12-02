@@ -88,6 +88,12 @@ p, label {
     border-color: var(--verde-principal) !important;
 }
 
+.stButton > button p,
+.stButton > button span,
+.stButton > button div {
+    color: #FFFFFF !important;
+}
+
 .stButton > button:hover {
     background-color: var(--verde-oscuro);
     color: white;
