@@ -2549,15 +2549,86 @@ with tab4:
 
     if st.session_state.historial_predicciones:
 
+        
         st.metric(
             "📊 Total de predicciones realizadas",
             len(st.session_state.historial_predicciones)
         )
-        
+
         historial = pd.concat(
             st.session_state.historial_predicciones,
             ignore_index=True
         )
+
+        st.markdown("""
+        <div style="
+            background-color: #EAF4EC;
+            border-left: 5px solid #2E8B57;
+            border-radius: 10px;
+            padding: 12px 18px;
+            margin: 20px 0 12px 0;
+        ">
+            <p style="
+                color: #174D35;
+                font-size: 1.1rem;
+                font-weight: 700;
+                margin: 0;
+            ">📈 Evolución de las predicciones</p>
+            <p style="
+                color: #557363;
+                font-size: 0.85rem;
+                margin: 4px 0 0 0;
+            ">Rendimiento estimado en cada predicción realizada durante la sesión</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+        historial_grafico = historial.copy()
+        historial_grafico["N.º de predicción"] = range(
+            1, len(historial_grafico) + 1
+        )
+
+        figura_historial = px.line(
+            historial_grafico,
+            x="N.º de predicción",
+            y="Rendimiento estimado (t/ha)",
+            markers=True,
+            text="Rendimiento estimado (t/ha)"
+        )
+
+        figura_historial.update_traces(
+            line=dict(color="#2E8B57", width=3),
+            marker=dict(color="#174D35", size=9),
+            texttemplate="%{text:.2f}",
+            textposition="top center"
+        )
+
+        figura_historial.update_layout(
+            plot_bgcolor="#FFFFFF",
+            paper_bgcolor="#FFFFFF",
+            font=dict(
+                family="Arial",
+                color="#174D35",
+                size=13
+            ),
+            xaxis_title="Número de predicción",
+            yaxis_title="Rendimiento estimado (t/ha)",
+            yaxis=dict(
+                rangemode="tozero",
+                gridcolor="#EAF4EC"
+            ),
+            xaxis=dict(
+                showgrid=False
+            ),
+            showlegend=False,
+            margin=dict(l=20, r=20, t=35, b=20),
+            height=400
+        )
+
+        st.plotly_chart(
+            figura_historial,
+            use_container_width=True
+        )
+
 
         st.dataframe(
             historial,
