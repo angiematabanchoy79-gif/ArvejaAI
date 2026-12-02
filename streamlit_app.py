@@ -2234,7 +2234,7 @@ with tab3:
     del cultivo y el establecimiento de la siembra.
     """)
 
-        st.markdown("""
+    st.markdown("""
     <div style="
         background-color: #EAF4EC;
         border-left: 5px solid #2E8B57;
