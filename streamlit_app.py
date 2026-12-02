@@ -2661,20 +2661,42 @@ with tab3:
         hide_index=True
     )
 
-    st.markdown("#### 🧭 Interpretación de los resultados")
-
-    st.write("""
-    - **Mes de siembra:** fue la variable con mayor importancia
-      SHAP en el conjunto evaluado.
-    - **Tipo de suelo:** ocupó el segundo lugar, mostrando
-      una contribución importante en las estimaciones.
-    - **Temporada:** presentó una influencia intermedia.
-    - **Variedad:** también contribuyó a las predicciones,
-      aunque en menor magnitud.
-    - **Vereda:** presentó una contribución más reducida.
-    - **Municipio:** no presentó contribuciones SHAP distintas
-      de cero en este análisis.
-    """)
+        st.markdown("""
+    <div style="
+        background-color: #FFFFFF;
+        border: 1px solid #DCE8DE;
+        border-radius: 12px;
+        padding: 18px 22px;
+        margin: 20px 0;
+        box-shadow: 0 2px 7px rgba(23, 77, 53, 0.05);
+    ">
+        <h4 style="color: #174D35; margin-top: 0;">
+            🧭 Interpretación de los resultados
+        </h4>
+        <p style="color: #26372D; line-height: 1.7;">
+            <b>Mes de siembra:</b> fue la variable con mayor importancia
+            SHAP en el conjunto evaluado.
+        </p>
+        <p style="color: #26372D; line-height: 1.7;">
+            <b>Tipo de suelo:</b> ocupó el segundo lugar, mostrando
+            una contribución importante en las estimaciones.
+        </p>
+        <p style="color: #26372D; line-height: 1.7;">
+            <b>Temporada:</b> presentó una influencia intermedia.
+        </p>
+        <p style="color: #26372D; line-height: 1.7;">
+            <b>Variedad:</b> también contribuyó a las predicciones,
+            aunque en menor magnitud.
+        </p>
+        <p style="color: #26372D; line-height: 1.7;">
+            <b>Vereda:</b> presentó una contribución más reducida.
+        </p>
+        <p style="color: #26372D; line-height: 1.7; margin-bottom: 0;">
+            <b>Municipio:</b> no presentó contribuciones SHAP distintas
+            de cero en este análisis.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 
     st.markdown("""
     <div style="background-color: #EAF4EC; border-left: 4px solid #2E8B57; padding: 11px 16px; border-radius: 9px; margin: 18px 0 12px 0;">
