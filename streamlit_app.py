@@ -1306,13 +1306,38 @@ div[data-testid="stButton"] button:hover span {
                     st.divider()
 
             
+            # Recomendaciones generadas según la predicción
             recomendaciones = generar_recomendaciones(
                 datos,
                 prediccion
             )
 
+            st.markdown("""
+            <div style="
+                background-color: #EAF4EC;
+                border-left: 5px solid #2E8B57;
+                border-radius: 10px;
+                padding: 12px 18px;
+                margin: 20px 0 12px 0;
+            ">
+                <p style="
+                    color: #174D35;
+                    font-size: 1.1rem;
+                    font-weight: 700;
+                    margin: 0;
+                ">💡 Recomendaciones para el cultivo</p>
+                <p style="
+                    color: #557363;
+                    font-size: 0.85rem;
+                    margin: 4px 0 0 0;
+                ">Orientaciones generadas a partir de las características ingresadas y la estimación del modelo</p>
+            </div>
+            """, unsafe_allow_html=True)
+
             for recomendacion in recomendaciones:
                 st.markdown(f"- {recomendacion}")
+
+            
 
             # Manejo productivo
             manejo = BASE_CONOCIMIENTO["manejo_productivo"]
