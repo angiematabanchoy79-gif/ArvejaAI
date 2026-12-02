@@ -3079,12 +3079,48 @@ with tab3:
 
 with tab4:
 
-    st.markdown("## 📚 Historial de predicciones")
+    st.markdown("""
+    <div style="
+        background: linear-gradient(120deg, #174D35, #2E8B57);
+        padding: 18px 24px;
+        border-radius: 12px;
+        margin-bottom: 18px;
+    ">
+        <h3 style="
+            color: #FFFFFF;
+            margin: 0;
+            font-size: 1.25rem;
+        ">
+            📚 Historial de predicciones
+        </h3>
+        <p style="
+            color: #E5F2E8;
+            margin: 6px 0 0 0;
+            font-size: 0.9rem;
+        ">
+            Seguimiento de las estimaciones realizadas en ArvejaAI
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 
-    st.write(
-        "Consulta y descarga las predicciones individuales "
-        "realizadas durante la sesión actual de ArvejaAI."
-    )
+    st.markdown("""
+    <div style="
+        background-color: #EAF4EC;
+        border-left: 5px solid #2E8B57;
+        padding: 14px 18px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    ">
+        <p style="
+            color: #26372D;
+            margin: 0;
+            font-size: 0.92rem;
+        ">
+            Consulta y descarga las predicciones individuales
+            realizadas durante la sesión actual de ArvejaAI.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 
     if st.session_state.historial_predicciones:
 
