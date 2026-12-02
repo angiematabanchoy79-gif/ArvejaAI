@@ -926,6 +926,46 @@ div[data-testid="stButton"] button:hover p,
 div[data-testid="stButton"] button:hover span {
     color: #FFFFFF !important;
 }
+
+/* Navegación principal de ArvejaAI */
+.stTabs [data-baseweb="tab-list"] {
+    background-color: #EAF4EC !important;
+    border-radius: 12px !important;
+    padding: 6px !important;
+    gap: 5px !important;
+}
+
+/* Pestañas */
+.stTabs [data-baseweb="tab"] {
+    background-color: transparent !important;
+    border-radius: 9px !important;
+    color: #174D35 !important;
+    font-weight: 600 !important;
+    padding: 10px 14px !important;
+    border: none !important;
+}
+
+/* Texto de las pestañas */
+.stTabs [data-baseweb="tab"] p {
+    color: #174D35 !important;
+}
+
+/* Pestaña seleccionada */
+.stTabs [aria-selected="true"] {
+    background-color: #174D35 !important;
+}
+
+/* Texto de la pestaña seleccionada */
+.stTabs [aria-selected="true"] p {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+
+/* Indicador inferior */
+.stTabs [data-baseweb="tab-highlight"] {
+    background-color: #2E8B57 !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
     
