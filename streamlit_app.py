@@ -147,6 +147,44 @@ hr {
     border: 1px solid var(--borde);
     border-radius: 10px;
 }
+/* Adaptación general para pantallas pequeñas */
+@media (max-width: 768px) {
+
+    .block-container {
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    h1 {
+        font-size: 1.9rem !important;
+    }
+
+    h2 {
+        font-size: 1.4rem !important;
+    }
+
+    h3 {
+        font-size: 1.05rem !important;
+    }
+
+    .stTabs [data-baseweb="tab-list"] {
+        gap: 3px !important;
+        overflow-x: auto !important;
+        flex-wrap: nowrap !important;
+    }
+
+    .stTabs [data-baseweb="tab"] {
+        padding: 8px 10px !important;
+        white-space: nowrap !important;
+        font-size: 0.82rem !important;
+    }
+
+    [data-testid="stMetric"] {
+        padding: 10px;
+    }
+}
 </style>
 """, unsafe_allow_html=True)
 
