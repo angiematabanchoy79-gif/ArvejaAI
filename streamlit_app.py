@@ -1697,14 +1697,32 @@ with tab2:
 
             diferencia = pred_B - pred_A
 
-            st.markdown("### 📊 Resultados comparativos")
-
-            st.caption(
-               "Resumen de los rendimientos estimados para cada escenario."
-            )
+            
+            # Resultados comparativos
+            st.markdown("""
+            <div style="
+                background-color: #EAF4EC;
+                border-left: 5px solid #2E8B57;
+                border-radius: 10px;
+                padding: 12px 18px;
+                margin: 20px 0 12px 0;
+            ">
+                <p style="
+                    color: #174D35;
+                    font-size: 1.1rem;
+                    font-weight: 700;
+                    margin: 0;
+                ">📊 Resultados comparativos</p>
+                <p styl="
+                    color: #557363;
+                    font-size: 0.85rem;
+                    margin: 4px 0 0 0;
+                ">Resumen de los rendimientos estimados para cada escenario</p>
+            </div>
+            """, unsafe_allow_html=True)
 
             col1, col2, col3 = st.columns(3)
- 
+
             with col1:
                 st.metric(
                     "🟢 Escenario A",
@@ -1722,6 +1740,7 @@ with tab2:
                     "↔️ Diferencia B - A",
                     f"{diferencia:+.2f} t/ha"
                 )
+
                 
             st.markdown("### 🌾 Producción equivalente")
 
