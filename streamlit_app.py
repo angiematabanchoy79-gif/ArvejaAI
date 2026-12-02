@@ -1924,7 +1924,27 @@ with tab2:
                 y="Rendimiento estimado (t/ha)"
             )
 
-            st.markdown("### 📊 Interpretación comparativa")
+            st.markdown("""
+            <div style="
+                background-color: #EAF4EC;
+                border-left: 5px solid #2E8B57;
+                border-radius: 10px;
+                padding: 12px 18px;
+                margin: 20px 0 12px 0;
+            ">
+                <p style="
+                    color: #174D35;
+                    font-size: 1.1rem;
+                    font-weight: 700;
+                    margin: 0;
+                ">📊 Interpretación comparativa</p>
+                <p style="
+                    color: #557363;
+                    font-size: 0.85rem;
+                    margin: 4px 0 0 0;
+                ">Análisis de las diferencias entre los rendimientos estimados</p>
+            </div>
+            """, unsafe_allow_html=True)
 
             if diferencia > 0:
                 st.success(
