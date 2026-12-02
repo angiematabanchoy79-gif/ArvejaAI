@@ -171,7 +171,7 @@ st.markdown("""
     margin-top: 5px;
     margin-bottom: 0;
 ">
-    🌱 Cultivo de arveja &nbsp; | &nbsp; 📍 Ipiales y Pupiales, Nariño, Colombia
+    📍 Ipiales y Pupiales, Nariño, Colombia
 </p>
     <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px;">
     <span style="background-color: rgba(255,255,255,0.16); color: white; padding: 8px 14px; border-radius: 20px; font-size: 13px;">🌱 Cultivo de arveja</span>
