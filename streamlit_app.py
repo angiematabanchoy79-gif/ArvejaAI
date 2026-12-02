@@ -917,7 +917,7 @@ div[data-testid="stButton"] button {
 div[data-testid="stButton"] button:hover {
     background-color: #2E8B57 !important;
     border-color: #2E8B57 !important;
-    color: white !important;
+    color: #FFFFFF !important;
 }
 </style>
 """, unsafe_allow_html=True)
