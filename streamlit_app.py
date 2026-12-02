@@ -3764,7 +3764,23 @@ with tab5:
         
         # Rendimiento por mes de siembra
         with col_grafico4:
-            st.markdown("### 📅 Rendimiento según mes de siembra")
+            st.markdown("""
+            <div style="
+                background-color: #EAF4EC;
+                border-left: 4px solid #2E8B57;
+                padding: 10px 14px;
+                border-radius: 9px;
+                margin-bottom: 12px;
+            ">
+                <h4 style="
+                    color: #174D35;
+                    margin: 0;
+                    font-size: 0.95rem;
+                ">
+                    📅 Rendimiento según mes de siembra
+                </h4>
+            </div>
+            """, unsafe_allow_html=True)
 
             rendimiento_mes = (
                 explorador.groupby("Mes_siembra")["Rendimiento_t_ha"]
