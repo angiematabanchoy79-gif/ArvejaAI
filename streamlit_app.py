@@ -654,7 +654,7 @@ tipos_suelo = [
 
 def crear_formulario(prefijo):
 
-    st.markdown("""
+st.markdown("""
 <div style="
     background-color: #EAF4EC;
     padding: 12px 16px;
@@ -2210,7 +2210,22 @@ with tab3:
     </div>
     """, unsafe_allow_html=True)
 
-    st.markdown("### 🎯 Objetivo")
+    st.markdown("""
+    <div style="
+        background-color: #EAF4EC;
+        border-left: 5px solid #2E8B57;
+        border-radius: 8px;
+        padding: 10px 15px;
+        margin: 18px 0 12px 0;
+    ">
+        <p style="
+            color: #174D35;
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin: 0;
+        ">🎯 Objetivo del proyecto</p>
+    </div>
+    """, unsafe_allow_html=True)
 
     st.write("""
     Desarrollar una herramienta predictiva basada en datos históricos
