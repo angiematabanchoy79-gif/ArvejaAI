@@ -2839,7 +2839,6 @@ with tab5:
                 use_container_width=True
             )
 
-
         
         # Rendimiento por variedad
         with col_grafico2:
@@ -2899,6 +2898,7 @@ with tab5:
 
         col_grafico3, col_grafico4 = st.columns(2)
 
+        
         # Rendimiento por tipo de suelo
         with col_grafico3:
             st.markdown("### 🌎 Rendimiento por tipo de suelo")
@@ -2909,7 +2909,49 @@ with tab5:
                 .sort_values(ascending=False)
             )
 
-            st.bar_chart(rendimiento_suelo)
+            grafico_suelo = rendimiento_suelo.reset_index()
+
+            figura_suelo = px.bar(
+                grafico_suelo,
+                x="Tipo_suelo",
+                y="Rendimiento_t_ha",
+                text="Rendimiento_t_ha",
+                color_discrete_sequence=["#397D5A"]
+            )
+
+            figura_suelo.update_traces(
+                texttemplate="%{text:.2f} t/ha",
+                textposition="outside",
+                marker_line_width=0
+            )
+
+            figura_suelo.update_layout(
+                plot_bgcolor="#FFFFFF",
+                paper_bgcolor="#FFFFFF",
+                font=dict(
+                    family="Arial",
+                    color="#174D35",
+                    size=12
+                ),
+                xaxis_title="Tipo de suelo",
+                yaxis_title="Rendimiento promedio (t/ha)",
+                yaxis=dict(
+                    rangemode="tozero",
+                    gridcolor="#EAF4EC"
+                ),
+                xaxis=dict(
+                    showgrid=False,
+                    tickangle=-20
+                ),
+                showlegend=False,
+                margin=dict(l=15, r=15, t=35, b=40),
+                height=350
+            )
+
+            st.plotly_chart(
+                figura_suelo,
+                use_container_width=True
+            )
 
         
         # Rendimiento por mes de siembra
