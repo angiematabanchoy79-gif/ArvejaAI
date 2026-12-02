@@ -2,7 +2,7 @@
 import streamlit as st
 import pandas as pd
 import joblib
-
+import plotly.express as px
 from io import BytesIO
 from datetime import datetime
 
