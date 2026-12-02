@@ -902,6 +902,26 @@ with tab1:
 
     st.divider()
 
+    st.markdown("""
+<style>
+div.stButton > button[key="boton_prediccion"] {
+    background-color: #174D35;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 24px;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+div.stButton > button[key="boton_prediccion"]:hover {
+    background-color: #2E8B57;
+    color: white;
+    border: none;
+}
+</style>
+""", unsafe_allow_html=True)
+    
     if st.button(
         "🌱 Calcular rendimiento",
         type="primary",
