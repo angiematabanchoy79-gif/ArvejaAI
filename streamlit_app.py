@@ -3034,10 +3034,24 @@ with tab3:
     </div>
     """, unsafe_allow_html=True)
 
-    st.caption(
-        "Fuente: análisis SHAP de ArvejaAI. "
-        "Resultados calculados sobre el conjunto de validación."
-    )
+    st.markdown("""
+    <div style="
+        background-color: #F5F7F5;
+        border: 1px solid #DCE8DE;
+        border-radius: 8px;
+        padding: 10px 15px;
+        margin-top: 12px;
+    ">
+        <p style="
+            color: #587060;
+            font-size: 0.82rem;
+            margin: 0;
+        ">
+            📚 <b>Fuente:</b> análisis SHAP de ArvejaAI.
+            Resultados calculados sobre el conjunto de validación.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 
 
 # =====================================================
