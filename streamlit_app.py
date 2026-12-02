@@ -1532,6 +1532,7 @@ div[data-testid="stButton"] button:hover span {
                 "de Ipiales y Pupiales."
             )
 
+            
             # Preparar resultados para los archivos
             resultados_individuales = pd.DataFrame({
                 "Resultado": ["Rendimiento estimado"],
@@ -1539,7 +1540,27 @@ div[data-testid="stButton"] button:hover span {
             })
 
             # Descargas
-            st.markdown("### 📥 Descargar informe")
+            st.markdown("""
+            <div style="
+                background-color: #EAF4EC;
+                border-left: 5px solid #2E8B57;
+                border-radius: 10px;
+                padding: 12px 18px;
+                margin: 22px 0 15px 0;
+            ">
+                <p style="
+                    color: #174D35;
+                    font-size: 1.1rem;
+                    font-weight: 700;
+                    margin: 0;
+                ">📥 Descargar informe</p>
+                <p style="
+                    color: #557363;
+                    font-size: 0.85rem;
+                    margin: 4px 0 0 0;
+                ">Guarda los resultados de tu predicción para consultarlos posteriormente</p>
+            </div>
+            """, unsafe_allow_html=True)
 
             excel_individual = generar_excel(
                 datos,
@@ -1561,7 +1582,8 @@ div[data-testid="stButton"] button:hover span {
                     data=excel_individual,
                     file_name="ArvejaAI_prediccion.xlsx",
                     mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                    key="descargar_excel_individual"
+                    key="descargar_excel_individual",
+                    use_container_width=True
                 )
 
             with col_pdf:
@@ -1570,14 +1592,14 @@ div[data-testid="stButton"] button:hover span {
                     data=pdf_individual,
                     file_name="ArvejaAI_prediccion.pdf",
                     mime="application/pdf",
-                    key="descargar_pdf_individual"
+                    key="descargar_pdf_individual",
+                    use_container_width=True
                 )
 
         except Exception as error:
             st.error(
                 f"No fue posible realizar la predicción: {error}"
             )
-
 
 
 # =====================================================
