@@ -2445,7 +2445,22 @@ with tab3:
     rendimiento y facilitar la comparación de escenarios productivos.
     """)
 
-    st.markdown("### ⚠️ Consideraciones")
+    st.markdown("""
+    <div style="
+        background-color: #EAF4EC;
+        border-left: 5px solid #2E8B57;
+        border-radius: 8px;
+        padding: 10px 15px;
+        margin: 18px 0 12px 0;
+    ">
+        <p style="
+            color: #174D35;
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin: 0;
+        ">⚠️ Consideraciones de uso</p>
+    </div>
+    """, unsafe_allow_html=True)
 
     st.warning("""
     - Las predicciones se generan a partir de patrones identificados
