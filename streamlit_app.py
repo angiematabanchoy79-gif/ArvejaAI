@@ -3412,7 +3412,30 @@ with tab5:
     explorador = datos_historicos.copy()
 
     # Filtros
-    st.markdown("### 🔎 Filtros de consulta")
+    st.markdown("""
+    <div style="
+        background-color: #EAF4EC;
+        border-left: 4px solid #2E8B57;
+        padding: 11px 16px;
+        border-radius: 9px;
+        margin: 20px 0 14px 0;
+    ">
+        <h4 style="
+            color: #174D35;
+            margin: 0;
+            font-size: 1rem;
+        ">
+            🔎 Filtros de consulta
+        </h4>
+        <p style="
+            color: #557363;
+            font-size: 0.85rem;
+            margin: 4px 0 0 0;
+        ">
+            Selecciona los criterios para consultar los registros agrícolas.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 
     col1, col2, col3 = st.columns(3)
 
