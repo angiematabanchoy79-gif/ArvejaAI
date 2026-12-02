@@ -957,34 +957,6 @@ with tab1:
     datos = crear_formulario("principal")
 
     st.divider()
-
-    st.markdown("""
-<style>
-div[data-testid="stButton"] button,
-div[data-testid="stButton"] button p,
-div[data-testid="stButton"] button span {
-    background-color: #174D35 !important;
-    color: #FFFFFF !important;
-    border-color: #174D35 !important;
-    font-weight: 700 !important;
-}
-
-div[data-testid="stButton"] button {
-    border-radius: 10px !important;
-    padding: 0.65rem 1.5rem !important;
-}
-
-div[data-testid="stButton"] button:hover {
-    background-color: #2E8B57 !important;
-    border-color: #2E8B57 !important;
-}
-
-div[data-testid="stButton"] button:hover p,
-div[data-testid="stButton"] button:hover span {
-    color: #FFFFFF !important;
-}
-</style>
-""", unsafe_allow_html=True)
     
     if st.button(
         "🌱 Calcular rendimiento",
