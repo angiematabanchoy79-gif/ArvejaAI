@@ -73,13 +73,19 @@ p, label {
 }
 
 .stButton > button {
-    background-color: var(--verde-principal);
-    color: white;
-    border: none;
-    border-radius: 9px;
-    padding: 0.55rem 1.1rem;
-    font-weight: 600;
+    background-color: var(--verde-oscuro) !important;
+    color: #FFFFFF !important;
+    border: 1px solid var(--verde-oscuro) !important;
+    border-radius: 10px !important;
+    padding: 0.65rem 1.5rem !important;
+    font-weight: 700 !important;
     transition: all 0.2s ease;
+}
+
+.stButton > button:hover {
+    background-color: var(--verde-principal) !important;
+    color: #FFFFFF !important;
+    border-color: var(--verde-principal) !important;
 }
 
 .stButton > button:hover {
