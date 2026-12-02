@@ -162,7 +162,9 @@ st.markdown("""
     <p style="color: #D6EBDD; font-size: 0.75rem; letter-spacing: 2px; font-weight: 600; margin-top: 0;">
     🌾 AGRICULTURA INTELIGENTE
     </p>
-    <h3 style="color: white;">Sistema de estimación del rendimiento agrícola</h3>
+    <h3 style="color: #FFFFFF; font-size: 1.25rem; font-weight: 600; margin-top: 18px; margin-bottom: 10px;">
+    📈 Sistema de estimación del rendimiento agrícola
+    </h3>
     <p style="color: white;">🌱 Cultivo de arveja | 📍 Ipiales y Pupiales, Nariño, Colombia</p>
 </div>
 """, unsafe_allow_html=True)
