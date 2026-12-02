@@ -956,19 +956,41 @@ div[data-testid="stButton"] button:hover span {
 
             st.success("Predicción calculada correctamente")
 
-            st.markdown("### 🌱 Resultado de la predicción")
+            
+            # Resultado principal
+            st.markdown("""
+            <div style="
+                background: linear-gradient(120deg, #EAF4EC, #F5FAF5);
+                border: 1px solid #D3E7D8;
+                border-left: 6px solid #2E8B57;
+                border-radius: 14px;
+                padding: 20px 24px;
+                margin: 18px 0;
+            ">
+                <p style="
+                    color: #557363;
+                    font-size: 0.85rem;
+                    font-weight: 600;
+                    margin: 0 0 5px 0;
+                ">🌱 RESULTADO DE LA PREDICCIÓN</p>
+                <p style="
+                    color: #174D35;
+                    font-size: 1.1rem;
+                    margin: 0;
+                ">Estimación del rendimiento del cultivo de arveja</p>
+            </div>
+            """, unsafe_allow_html=True)
 
-            # Indicador principal
             col1, col2 = st.columns([1, 2])
 
             with col1:
                 st.metric(
-                    label="Rendimiento estimado",
+                    label="🌾 Rendimiento estimado",
                     value=f"{prediccion:.2f} t/ha"
                 )
 
             with col2:
-                st.markdown("#### ¿Qué significa este resultado?")
+                st.markdown("#### 📊 ¿Qué significa este resultado?")
 
                 st.write(
                     f"Para las características seleccionadas, "
@@ -980,6 +1002,7 @@ div[data-testid="stButton"] button:hover span {
                     "Es una estimación del modelo, no una garantía "
                     "de la producción que se obtendrá en campo."
                 )
+
                 
             # Escala visual del rendimiento
             st.markdown("### 📈 Escala visual del rendimiento")
