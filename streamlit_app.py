@@ -156,7 +156,7 @@ hr {
 # =====================================================
 
 st.markdown("""
-<div style="background-color: #174D35; padding: 30px; border-radius: 15px; color: white;">
+<div style="background-color: #174D35; padding: 30px; border-radius: 15px; color: white; margin-bottom: 35px;">
     <h1 style="color: white;">🌱 ArvejaAI</h1>
     <p style="color: white;">AGRICULTURA INTELIGENTE</p>
     <h3 style="color: white;">Sistema de estimación del rendimiento agrícola</h3>
