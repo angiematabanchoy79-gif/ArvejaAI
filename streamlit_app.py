@@ -3883,6 +3883,31 @@ with tab5:
         )
 
         # Descargar datos filtrados
+        st.markdown("""
+        <div style="
+            background-color: #EAF4EC;
+            border-left: 4px solid #2E8B57;
+            padding: 11px 16px;
+            border-radius: 9px;
+            margin: 20px 0 12px 0;
+        ">
+            <h4 style="
+                color: #174D35;
+                margin: 0;
+                font-size: 1rem;
+            ">
+                📥 Descargar información
+            </h4>
+            <p style="
+                color: #557363;
+                font-size: 0.85rem;
+                margin: 4px 0 0 0;
+            ">
+                Exporta los registros correspondientes a los filtros aplicados.
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
+        
         archivo_explorador = generar_excel(
             explorador,
             pd.DataFrame({
