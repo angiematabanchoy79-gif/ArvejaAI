@@ -904,20 +904,20 @@ with tab1:
 
     st.markdown("""
 <style>
-div.stButton > button[key="boton_prediccion"] {
-    background-color: #174D35;
-    color: white;
-    border: none;
-    border-radius: 10px;
-    padding: 12px 24px;
-    font-weight: 700;
-    transition: 0.2s ease;
+div[data-testid="stButton"] button {
+    background-color: #174D35 !important;
+    color: white !important;
+    border: 1px solid #174D35 !important;
+    border-radius: 10px !important;
+    font-weight: 700 !important;
+    padding: 0.65rem 1.5rem !important;
+    transition: background-color 0.2s ease;
 }
 
-div.stButton > button[key="boton_prediccion"]:hover {
-    background-color: #2E8B57;
-    color: white;
-    border: none;
+div[data-testid="stButton"] button:hover {
+    background-color: #2E8B57 !important;
+    border-color: #2E8B57 !important;
+    color: white !important;
 }
 </style>
 """, unsafe_allow_html=True)
