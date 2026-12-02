@@ -157,19 +157,52 @@ hr {
 
 st.markdown("""
 <div style="
-    background-color: #174D35;
-    padding: 30px;
-    border-radius: 15px;
+    background: linear-gradient(120deg, #174D35 0%, #2E8B57 100%);
+    padding: 30px 32px;
+    border-radius: 16px;
+    margin-bottom: 25px;
     color: white;
 ">
-    <h1 style="color: white;">🌱 ArvejaAI</h1>
-    <h3 style="color: white;">Sistema de estimación del rendimiento agrícola</h3>
-    <p style="color: white;">Ipiales y Pupiales, Nariño, Colombia</p>
+
+    <h1 style="color: white; margin: 0;">
+        🌱 ArvejaAI
+    </h1>
+
+    <p style="
+        color: #D6EBDD;
+        font-size: 0.75rem;
+        letter-spacing: 2px;
+        font-weight: 600;
+        margin: 5px 0 15px 0;
+    ">
+        AGRICULTURA INTELIGENTE
+    </p>
+
+    <h3 style="color: white; margin: 0 0 8px 0;">
+        Sistema de estimación del rendimiento agrícola
+    </h3>
+
+    <p style="color: #E5F2E8; margin: 0;">
+        Cultivo de arveja | Ipiales y Pupiales, Nariño, Colombia
+    </p>
+
+    <p style="margin: 17px 0 0 0;">
+        <span style="
+            background: rgba(255,255,255,0.16);
+            padding: 6px 12px;
+            border-radius: 20px;
+            margin-right: 7px;
+        ">Machine Learning</span>
+
+        <span style="
+            background: rgba(255,255,255,0.16);
+            padding: 6px 12px;
+            border-radius: 20px;
+        ">Análisis agrícola</span>
+    </p>
+
 </div>
 """, unsafe_allow_html=True)
-
-st.markdown("<h1 style='color:green;'>PRUEBA ARVEJAAI</h1>", unsafe_allow_html=True)
-st.write("PRUEBA DE STREAMLIT")
 
 
 # =====================================================
