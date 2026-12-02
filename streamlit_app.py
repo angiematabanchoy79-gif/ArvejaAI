@@ -152,15 +152,106 @@ hr {
 
 
 # =====================================================
-# 3. ENCABEZADO PRINCIPAL
+# 3. ENCABEZADO PRINCIPAL - ARVEJAAI
 # =====================================================
 
 st.markdown("""
-<div style="background-color: #174D35; padding: 30px; border-radius: 15px; color: white; margin-bottom: 35px;">
-    <h1 style="color: white;">🌱 ArvejaAI</h1>
-    <p style="color: white;">AGRICULTURA INTELIGENTE</p>
-    <h3 style="color: white;">Sistema de estimación del rendimiento agrícola</h3>
-    <p style="color: white;">Cultivo de arveja | Ipiales y Pupiales, Nariño, Colombia</p>
+<div style="
+    background: linear-gradient(120deg, #123D2B 0%, #1F6844 55%, #369765 100%);
+    padding: 32px 35px;
+    border-radius: 18px;
+    margin-bottom: 35px;
+    box-shadow: 0 6px 18px rgba(23, 77, 53, 0.16);
+    color: white;
+">
+
+    <div style="
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 18px;
+    ">
+        <div style="
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.22);
+            border-radius: 16px;
+            padding: 12px;
+            font-size: 34px;
+            line-height: 1;
+        ">🌿</div>
+
+        <div>
+            <h1 style="
+                color: #FFFFFF;
+                font-size: 2.5rem;
+                font-weight: 750;
+                letter-spacing: -1px;
+                margin: 0;
+            ">ArvejaAI</h1>
+
+            <p style="
+                color: #D9F0DF;
+                font-size: 0.72rem;
+                letter-spacing: 2.5px;
+                font-weight: 700;
+                margin: 4px 0 0 2px;
+            ">AGTECH · AGRICULTURA INTELIGENTE</p>
+        </div>
+    </div>
+
+    <h2 style="
+        color: #FFFFFF;
+        font-size: 1.4rem;
+        font-weight: 600;
+        margin: 0 0 9px 0;
+    ">
+        Inteligencia artificial para el cultivo de arveja
+    </h2>
+
+    <p style="
+        color: #E3F2E7;
+        font-size: 0.96rem;
+        margin: 0;
+        line-height: 1.6;
+    ">
+        Herramienta de estimación del rendimiento agrícola
+        en Ipiales y Pupiales, Nariño.
+    </p>
+
+    <div style="
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-top: 22px;
+    ">
+        <span style="
+            background: rgba(255,255,255,0.14);
+            border: 1px solid rgba(255,255,255,0.18);
+            color: white;
+            padding: 7px 13px;
+            border-radius: 22px;
+            font-size: 0.78rem;
+        ">🌱 Cultivo de arveja</span>
+
+        <span style="
+            background: rgba(255,255,255,0.14);
+            border: 1px solid rgba(255,255,255,0.18);
+            color: white;
+            padding: 7px 13px;
+            border-radius: 22px;
+            font-size: 0.78rem;
+        ">🤖 Machine Learning</span>
+
+        <span style="
+            background: rgba(255,255,255,0.14);
+            border: 1px solid rgba(255,255,255,0.18);
+            color: white;
+            padding: 7px 13px;
+            border-radius: 22px;
+            font-size: 0.78rem;
+        ">📊 Análisis agrícola</span>
+    </div>
+
 </div>
 """, unsafe_allow_html=True)
 
