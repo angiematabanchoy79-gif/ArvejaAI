@@ -966,6 +966,21 @@ div[data-testid="stButton"] button:hover span {
     background-color: #2E8B57 !important;
 }
 
+/* Adaptación de pestañas a pantallas pequeñas */
+@media (max-width: 768px) {
+    .stTabs [data-baseweb="tab-list"] {
+        gap: 3px !important;
+        overflow-x: auto !important;
+        flex-wrap: nowrap !important;
+    }
+
+    .stTabs [data-baseweb="tab"] {
+        padding: 8px 10px !important;
+        white-space: nowrap !important;
+        font-size: 0.82rem !important;
+    }
+}
+
 </style>
 """, unsafe_allow_html=True)
     
