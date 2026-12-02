@@ -1338,11 +1338,32 @@ div[data-testid="stButton"] button:hover span {
                 st.markdown(f"- {recomendacion}")
 
             
-
             # Manejo productivo
             manejo = BASE_CONOCIMIENTO["manejo_productivo"]
 
-            with st.expander("🌱 Recomendaciones de manejo productivo"):
+            st.markdown("""
+            <div style="
+                background-color: #EAF4EC;
+                border-left: 5px solid #2E8B57;
+                border-radius: 10px;
+                padding: 12px 18px;
+                margin: 20px 0 12px 0;
+            ">
+                <p style="
+                    color: #174D35;
+                    font-size: 1.1rem;
+                    font-weight: 700;
+                    margin: 0;
+                ">🌱 Manejo productivo del cultivo</p>
+                <p style="
+                    color: #557363;
+                    font-size: 0.85rem;
+                    margin: 4px 0 0 0;
+                ">Prácticas para apoyar el desarrollo y la productividad de la arveja</p>
+            </div>
+            """, unsafe_allow_html=True)
+
+            with st.expander("🌿 Consultar recomendaciones de manejo productivo"):
 
                 for componente, informacion in manejo.items():
 
@@ -1357,6 +1378,8 @@ div[data-testid="stButton"] button:hover span {
                     )
 
                     st.divider()
+
+            
 
             # Sistemas de producción
             sistemas = BASE_CONOCIMIENTO["sistemas_produccion"]
