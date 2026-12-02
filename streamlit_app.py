@@ -1073,7 +1073,7 @@ div[data-testid="stButton"] button:hover span {
             </div>
             """, unsafe_allow_html=True)
 
-            col1, col2 = st.columns([1, 2])
+            col1, col2 = st.columns([1, 2], gap="medium")
 
             with col1:
                 st.metric(
