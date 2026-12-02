@@ -2569,7 +2569,23 @@ with tab3:
     </div>
     """, unsafe_allow_html=True)
 
-    st.markdown("#### 📊 Importancia de las variables predictoras")
+    st.markdown("""
+    <div style="
+        background-color: #EAF4EC;
+        border-left: 4px solid #2E8B57;
+        padding: 11px 16px;
+        border-radius: 9px;
+        margin: 18px 0 12px 0;
+    ">
+        <h4 style="
+            color: #174D35;
+            margin: 0;
+            font-size: 1rem;
+        ">
+            📊 Importancia de las variables predictoras
+        </h4>
+    </div>
+    """, unsafe_allow_html=True)
 
     importancia_shap = pd.DataFrame({
         "Variable": [
