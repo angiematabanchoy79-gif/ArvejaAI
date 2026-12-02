@@ -2661,7 +2661,7 @@ with tab3:
         hide_index=True
     )
 
-        st.markdown("""
+    st.markdown("""
     <div style="
         background-color: #FFFFFF;
         border: 1px solid #DCE8DE;
