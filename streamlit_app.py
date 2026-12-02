@@ -654,7 +654,22 @@ tipos_suelo = [
 
 def crear_formulario(prefijo):
 
-    st.markdown("#### 📍 Ubicación del cultivo")
+    st.markdown("""
+<div style="
+    background-color: #EAF4EC;
+    padding: 12px 16px;
+    border-left: 5px solid #2E8B57;
+    border-radius: 8px;
+    margin: 15px 0 12px 0;
+">
+    <span style="font-size: 18px; font-weight: 700; color: #174D35;">
+        📍 Ubicación del cultivo
+    </span>
+    <p style="color: #557363; font-size: 13px; margin: 4px 0 0 0;">
+        Selecciona el municipio, la vereda y la temporada agrícola.
+    </p>
+</div>
+""", unsafe_allow_html=True)
 
     col1, col2 = st.columns(2)
 
@@ -688,7 +703,22 @@ def crear_formulario(prefijo):
             key=f"{prefijo}_temporada"
         )
 
-    st.markdown("#### 🌿 Características productivas")
+    st.markdown("""
+<div style="
+    background-color: #EAF4EC;
+    padding: 12px 16px;
+    border-left: 5px solid #2E8B57;
+    border-radius: 8px;
+    margin: 20px 0 12px 0;
+">
+    <span style="font-size: 18px; font-weight: 700; color: #174D35;">
+        🌿 Características productivas
+    </span>
+    <p style="color: #557363; font-size: 13px; margin: 4px 0 0 0;">
+        Define las condiciones del cultivo para estimar su rendimiento.
+    </p>
+</div>
+""", unsafe_allow_html=True)
 
     col3, col4, col5 = st.columns(3)
 
