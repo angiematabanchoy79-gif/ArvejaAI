@@ -1116,8 +1116,45 @@ div[data-testid="stButton"] button:hover span {
             )
 
             
+            
             # Comparación con el promedio de la base de datos
             promedio_historico = datos_historicos["Rendimiento_t_ha"].mean()
+
+            st.markdown("""
+            <div style="
+                background-color: #EAF4EC;
+                border-left: 5px solid #2E8B57;
+                border-radius: 10px;
+                padding: 12px 18px;
+                margin: 20px 0 12px 0;
+            ">
+                <p style="
+                    color: #174D35;
+                    font-size: 1.1rem;
+                    font-weight: 700;
+                    margin: 0;
+                ">📊 Comparación con el promedio histórico</p>
+                <p style="
+                    color: #557363;
+                    font-size: 0.85rem;
+                    margin: 4px 0 0 0;
+                ">Referencia basada en los registros de la base de datos del proyecto</p>
+            </div>
+            """, unsafe_allow_html=True)
+
+            col_prom1, col_prom2 = st.columns(2)
+
+            with col_prom1:
+                st.metric(
+                    label="Rendimiento estimado",
+                    value=f"{prediccion:.2f} t/ha"
+                )
+
+            with col_prom2:
+                st.metric(
+                    label="Promedio histórico",
+                    value=f"{promedio_historico:.2f} t/ha"
+                )
 
             if prediccion > promedio_historico:
                 st.success(
@@ -1142,23 +1179,24 @@ div[data-testid="stButton"] button:hover span {
                 )
 
             st.caption(
-                "Conversión de la estimación de toneladas "
-                "a kilogramos por hectárea."
+                "La comparación es descriptiva y utiliza el promedio "
+                "de los registros disponibles en la base de datos."
             )
 
             st.warning(
-    "⚠️ **Importante:** este resultado es una estimación "
-    "generada por un modelo de aprendizaje automático. "
-    "Su comportamiento depende de la información utilizada "
-    "para entrenarlo y de las características ingresadas. "
-    "La base de datos del proyecto fue organizada a partir "
-    "de información reportada sobre variedades y algunos "
-    "datos históricos, posteriormente adaptados para fines "
-    "académicos y experimentales. Por ello, la predicción "
-    "es orientativa y requiere validación con registros "
-    "reales de producción antes de utilizarse para tomar "
-    "decisiones agronómicas."
-)
+                "⚠️ **Importante:** este resultado es una estimación "
+                "generada por un modelo de aprendizaje automático. "
+                "Su comportamiento depende de la información utilizada "
+                "para entrenarlo y de las características ingresadas. "
+                "La base de datos del proyecto fue organizada a partir "
+                "de información reportada sobre variedades y algunos "
+                "datos históricos, posteriormente adaptados para fines "
+                "académicos y experimentales. Por ello, la predicción "
+                "es orientativa y requiere validación con registros "
+                "reales de producción antes de utilizarse para tomar "
+                "decisiones agronómicas."
+            )
+
             
             # Recomendaciones agronomicas
             st.divider()
