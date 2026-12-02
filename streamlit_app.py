@@ -106,26 +106,39 @@ p, label {
     font-weight: 700;
 }
 
+/* Navegación principal */
 .stTabs [data-baseweb="tab-list"] {
-    gap: 8px;
-    border-bottom: 2px solid var(--borde);
+    background-color: var(--verde-claro) !important;
+    border-radius: 12px !important;
+    padding: 6px !important;
+    gap: 5px !important;
+    border-bottom: none !important;
 }
 
 .stTabs [data-baseweb="tab"] {
-    background-color: var(--verde-claro);
-    border-radius: 9px 9px 0 0;
-    padding: 12px 18px;
-    color: var(--verde-oscuro);
-    font-weight: 600;
+    background-color: transparent !important;
+    border-radius: 9px !important;
+    color: var(--verde-oscuro) !important;
+    font-weight: 600 !important;
+    padding: 10px 14px !important;
+    border: none !important;
+}
+
+.stTabs [data-baseweb="tab"] p {
+    color: var(--verde-oscuro) !important;
 }
 
 .stTabs [aria-selected="true"] {
-    background-color: var(--verde-principal);
-    color: white;
+    background-color: var(--verde-oscuro) !important;
+}
+
+.stTabs [aria-selected="true"] p {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
 }
 
 .stTabs [data-baseweb="tab-highlight"] {
-    background-color: var(--verde-principal);
+    background-color: var(--verde-principal) !important;
 }
 
 .stSelectbox div[data-baseweb="select"] > div,
