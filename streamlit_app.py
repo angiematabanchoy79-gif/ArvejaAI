@@ -1084,15 +1084,37 @@ div[data-testid="stButton"] button:hover span {
                 )
 
             
+            
             # Conversión del rendimiento a kg/ha
             rendimiento_kg = prediccion * 1000
 
-            st.markdown("### 🌾 Interpretación del rendimiento")
+            st.markdown("""
+            <div style="
+                background-color: #EAF4EC;
+                border-left: 5px solid #2E8B57;
+                border-radius: 10px;
+                padding: 12px 18px;
+                margin: 20px 0 10px 0;
+            ">
+                <p style="
+                    color: #174D35;
+                    font-size: 1.1rem;
+                    font-weight: 700;
+                    margin: 0;
+                ">🌾 Interpretación del rendimiento</p>
+                <p style="
+                    color: #557363;
+                    font-size: 0.85rem;
+                    margin: 4px 0 0 0;
+                ">Equivalencia de producción por hectárea</p>
+            </div>
+            """, unsafe_allow_html=True)
 
             st.metric(
-                "Producción equivalente",
-                f"{rendimiento_kg:,.0f} kg/ha"
+                label="Producción equivalente",
+                value=f"{rendimiento_kg:,.0f} kg/ha"
             )
+
             
             # Comparación con el promedio de la base de datos
             promedio_historico = datos_historicos["Rendimiento_t_ha"].mean()
