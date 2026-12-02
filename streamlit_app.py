@@ -953,12 +953,29 @@ tab1, tab2, tab3, tab4, tab5 = st.tabs([
 
 with tab1:
 
-    st.header("Predicción del rendimiento")
-
-    st.write(
-        "Ingresa las características del cultivo para "
-        "obtener una estimación de su rendimiento."
-    )
+    st.markdown("""
+    <div style="
+        background: linear-gradient(120deg, #174D35, #2E8B57);
+        padding: 18px 24px;
+        border-radius: 12px;
+        margin-bottom: 18px;
+    ">
+        <h3 style="
+            color: #FFFFFF;
+            margin: 0;
+            font-size: 1.25rem;
+        ">
+            🔍 Predicción del rendimiento
+        </h3>
+        <p style="
+            color: #E5F2E8;
+            margin: 6px 0 0 0;
+            font-size: 0.9rem;
+        ">
+            Estimación del rendimiento del cultivo de arveja
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 
     datos = crear_formulario("principal")
 
