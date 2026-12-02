@@ -651,7 +651,6 @@ except Exception as error:
     st.exception(error)
     st.stop()
 
-    st.write("Tipo de modelo:", type(modelo).__name__)
 
 # =====================================================
 # 7. CARGAR RENDIMIENTOS DEL CONJUNTO DE EVALUACIÓN
