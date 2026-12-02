@@ -165,42 +165,10 @@ st.markdown("""
     <h3 style="color: #FFFFFF; font-size: 1.25rem; font-weight: 600; margin-top: 18px; margin-bottom: 10px;">
     📈 Sistema de estimación del rendimiento agrícola
     </h3>
-    <p style="
-    color: #E5F2E8;
-    font-size: 0.95rem;
-    margin-top: 5px;
-    margin-bottom: 0;
-">
-    🌱 Cultivo de arveja &nbsp; | &nbsp; 📍 Ipiales y Pupiales, Nariño, Colombia
-</p>
-<div style="margin-top: 20px;">
-
-    <span style="
-        background: rgba(255,255,255,0.16);
-        color: white;
-        padding: 7px 13px;
-        border-radius: 20px;
-        font-size: 0.80rem;
-        margin-right: 8px;
-    ">🌱 Cultivo de arveja</span>
-
-    <span style="
-        background: rgba(255,255,255,0.16);
-        color: white;
-        padding: 7px 13px;
-        border-radius: 20px;
-        font-size: 0.80rem;
-        margin-right: 8px;
-    ">🤖 Inteligencia artificial</span>
-
-    <span style="
-        background: rgba(255,255,255,0.16);
-        color: white;
-        padding: 7px 13px;
-        border-radius: 20px;
-        font-size: 0.80rem;
-    ">📊 Análisis de datos</span>
-
+    <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px;">
+    <span style="background-color: rgba(255,255,255,0.16); color: white; padding: 8px 14px; border-radius: 20px; font-size: 13px;">🌱 Cultivo de arveja</span>
+    <span style="background-color: rgba(255,255,255,0.16); color: white; padding: 8px 14px; border-radius: 20px; font-size: 13px;">🤖 Inteligencia artificial</span>
+    <span style="background-color: rgba(255,255,255,0.16); color: white; padding: 8px 14px; border-radius: 20px; font-size: 13px;">📊 Análisis de datos</span>
 </div>
 
 </div>
