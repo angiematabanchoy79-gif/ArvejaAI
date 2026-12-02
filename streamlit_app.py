@@ -1198,10 +1198,29 @@ div[data-testid="stButton"] button:hover span {
             )
 
             
-            # Recomendaciones agronomicas
-            st.divider()
+            # Recomendaciones agronómicas
 
-            st.subheader("🌱 Recomendaciones agronómicas")
+            st.markdown("""
+            <div style="
+                background-color: #EAF4EC;
+                border-left: 5px solid #2E8B57;
+                border-radius: 10px;
+                padding: 14px 18px;
+                margin: 22px 0 15px 0;
+            ">
+                <p style="
+                    color: #174D35;
+                    font-size: 1.2rem;
+                    font-weight: 700;
+                    margin: 0;
+                ">🌱 Recomendaciones agronómicas</p>
+                <p style="
+                    color: #557363;
+                    font-size: 0.88rem;
+                    margin: 4px 0 0 0;
+                ">Orientaciones para el manejo sanitario y productivo del cultivo de arveja</p>
+            </div>
+            """, unsafe_allow_html=True)
 
             # Información sanitaria del cultivo
             sanidad = BASE_CONOCIMIENTO["sanidad_vegetal"]
@@ -1285,6 +1304,8 @@ div[data-testid="stButton"] button:hover span {
                     )
 
                     st.divider()
+
+            
             recomendaciones = generar_recomendaciones(
                 datos,
                 prediccion
