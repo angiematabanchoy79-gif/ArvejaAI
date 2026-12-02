@@ -2181,17 +2181,34 @@ with tab3:
         st.divider()
 
             
-    st.write("""
-    ArvejaAI es un proyecto de inteligencia artificial aplicada a la
-    agricultura, enfocado en la estimación del rendimiento del cultivo
-    de arveja (*Pisum sativum L.*) en los municipios de Ipiales y
-    Pupiales, departamento de Nariño, Colombia.
-
-    La herramienta integra datos históricos de producción agrícola
-    con técnicas de aprendizaje automático para identificar patrones
-    relacionados con el rendimiento del cultivo y generar estimaciones
-    que apoyen el análisis y la toma de decisiones agrícolas.
-    """)
+        st.markdown("""
+    <div style="
+        background-color: #F5F7F5;
+        border: 1px solid #E0EAE2;
+        border-radius: 12px;
+        padding: 18px 20px;
+        margin: 12px 0 22px 0;
+    ">
+        <p style="
+            color: #174D35;
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+        ">🌱 ¿Qué es ArvejaAI?</p>
+        <p style="color: #34443A; margin: 0;">
+            ArvejaAI es un proyecto de inteligencia artificial aplicada a la
+            agricultura, enfocado en la estimación del rendimiento del cultivo
+            de arveja (<i>Pisum sativum L.</i>) en los municipios de Ipiales y
+            Pupiales, departamento de Nariño, Colombia.
+        </p>
+        <p style="color: #34443A; margin: 10px 0 0 0;">
+            La herramienta integra datos históricos de producción agrícola
+            con técnicas de aprendizaje automático para identificar patrones
+            relacionados con el rendimiento del cultivo y generar estimaciones
+            que apoyen el análisis y la toma de decisiones agrícolas.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 
     st.markdown("### 🎯 Objetivo")
 
