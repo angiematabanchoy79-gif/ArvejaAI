@@ -904,19 +904,27 @@ with tab1:
 
     st.markdown("""
 <style>
-div[data-testid="stButton"] button {
+div[data-testid="stButton"] button,
+div[data-testid="stButton"] button p,
+div[data-testid="stButton"] button span {
     background-color: #174D35 !important;
     color: #FFFFFF !important;
-    border: 1px solid #174D35 !important;
-    border-radius: 10px !important;
+    border-color: #174D35 !important;
     font-weight: 700 !important;
+}
+
+div[data-testid="stButton"] button {
+    border-radius: 10px !important;
     padding: 0.65rem 1.5rem !important;
-    transition: background-color 0.2s ease;
 }
 
 div[data-testid="stButton"] button:hover {
     background-color: #2E8B57 !important;
     border-color: #2E8B57 !important;
+}
+
+div[data-testid="stButton"] button:hover p,
+div[data-testid="stButton"] button:hover span {
     color: #FFFFFF !important;
 }
 </style>
