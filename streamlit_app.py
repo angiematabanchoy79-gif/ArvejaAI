@@ -2418,7 +2418,22 @@ with tab3:
         hide_index=True
     )
 
-    st.markdown("### 📈 Variable estimada")
+    st.markdown("""
+    <div style="
+        background-color: #EAF4EC;
+        border-left: 5px solid #2E8B57;
+        border-radius: 8px;
+        padding: 10px 15px;
+        margin: 18px 0 12px 0;
+    ">
+        <p style="
+            color: #174D35;
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin: 0;
+        ">📈 Variable estimada por ArvejaAI</p>
+    </div>
+    """, unsafe_allow_html=True)
 
     st.info("""
     **Rendimiento del cultivo de arveja, expresado en toneladas
