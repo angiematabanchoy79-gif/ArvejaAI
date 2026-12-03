@@ -2805,7 +2805,6 @@ with tab3:
     influencia_suelo = pd.DataFrame({
         "Tipo de suelo": [
             "Franco",
-            "Orgánico",
             "Franco arcilloso",
             "Franco arenoso",
             "Arcilloso"
